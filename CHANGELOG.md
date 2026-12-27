@@ -29,39 +29,6 @@ You choose the highest volume, and Settings says whether this head unit lets the
 
 ### Added
 
-- **Driver assists (Settings → Car, off by default):** short alerts over any app, from the GPS and the motion
-  sensors. Each one has its own switch, and what they learn never leaves the device
-  - **Curves:** learns the curves on your routes and how you usually brake for them, and warns you when
-    you reach one clearly too fast
-  - **Speed bumps and potholes:** feels them as you drive over them and warns you from the third pass
-  - **Speed alert:** above the speed you choose; it doesn't know the limit of each road
-  - **Lights off at night:** on units connected to the car's lights
-  - **Take a break:** after 2 hours at the wheel without a 15-minute stop
-
-### Changed
-
-- **Red speedometer:** the speed alert of 0.34.0 has this name now and sits next to the new speed alert, in
-  Settings → Car → Driver assists. Both use the same speed, and each can be on without the other
-
-### Fixed
-
-- **GPS receivers that stamp their fixes with the wrong clock** no longer leave the motion glow lit when
-  the signal is lost
-
-### Screenshots
-
-**Driver assists:** each one has its own switch. The speed alert and the red speedometer share the speed.
-
-![Driver assists in settings with the speed alert and the red speedometer on](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/driver-assists.png)
-
-**Speed alert and red speedometer:** the alert says it once, over any app; the speedometer stays red.
-
-![Home screen at 117 km/h with the Slow down alert and the speedometer in red](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/speed-alert-both.png)
-
-## [0.36.0] - 2026-12-27
-
-### Added
-
 - **Backup (Settings):** saves the home screen, the bar shortcuts and the settings to a file, and restores
   them after reinstalling or on another head unit. It checks the file, says what it holds before replacing
   anything, and the restore can be undone. Widgets that Android asks about come back in their place and are
@@ -72,13 +39,13 @@ You choose the highest volume, and Settings says whether this head unit lets the
 
 **Restore:** it says what the file holds before replacing anything.
 
-![Dialog to replace the home screen with the date, the cards and the version of the backup](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/restore.png)
+![Dialog to replace the home screen with the date, the cards and the version of the backup](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/restore.png)
 
 Widgets that need Android's permission keep their place and come back with a tap.
 
-![Home screen after a restore with a widget waiting for a tap](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/pending-widget.png)
+![Home screen after a restore with a widget waiting for a tap](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/pending-widget.png)
 
-## [0.35.0] - 2026-12-27
+## [0.36.0] - 2026-12-27
 
 ### Added
 
@@ -96,31 +63,36 @@ Widgets that need Android's permission keep their place and come back with a tap
 
 | Weather card | Possible ice announced |
 |---|---|
-| ![Weather card with the next hours and rain coming](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/weather-card.png) | ![Island and weather pill announcing possible ice](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/ice-warning.png) |
+| ![Weather card with the next hours and rain coming](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/weather-card.png) | ![Island and weather pill announcing possible ice](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/ice-warning.png) |
 
-## [0.34.0] - 2026-12-27
+## [0.35.0] - 2026-12-27
 
 ### Added
 
-- **Speed alert (Settings, off by default):** the speedometer turns red after two seconds more than
-  3 km/h over a speed you choose, and goes back when you slow down to it. It is a personal reminder: it
-  doesn't know the road's limit. It needs the speed from GPS and shows on the home screen
+- **Red speedometer (Settings → Car, off by default):** the speedometer turns red after two seconds more than
+  3 km/h over the speed you choose, and stays red until you slow down to it. It shares that speed with the
+  speed alert of the driver assists, which says it once over any app; each can be on without the other. It
+  doesn't know the road's limit, needs the speed from GPS and shows on the home screen
 
 ### Screenshots
 
-**Speed alert:** driving at 90 km/h with the alert at 80. The speedometer and the edge of the scene turn red.
+**Red speedometer:** driving at 90 km/h with the alert at 80. The speedometer and the edge of the scene turn red.
 
-![Home screen with the speed scene outlined in red at 90 km/h](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/speed-alert.png)
+![Home screen with the speed scene outlined in red at 90 km/h](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert.png)
 
 It works with every speedometer style and in the light theme.
 
-![Number speedometer on a red plate in the light theme](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/speed-alert-light.png)
+![Number speedometer on a red plate in the light theme](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert-light.png)
 
-You choose the speed in Settings.
+With the speed alert of the driver assists on too, the alert says it once and the speedometer stays red.
 
-![Speed alert switch and its speed in settings](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/speed-alert-settings.png)
+![Home screen at 117 km/h with the Slow down alert and the speedometer in red](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert-both.png)
 
-## [0.33.0] - 2026-12-27
+Both are in Settings → Car, with one speed.
+
+![Driver assists in settings with the speed alert and the red speedometer on](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert-settings.png)
+
+## [0.34.0] - 2026-12-27
 
 ### Added
 
@@ -133,13 +105,49 @@ You choose the speed in Settings.
 
 **Day / night theme:** the same place before and after sunset, without touching anything.
 
-![Home screen with the light theme at 5:45 pm, before sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-day.png)
+![Home screen with the light theme at 5:45 pm, before sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/theme-day.png)
 
-![The same home screen with the dark theme at 6:25 pm, after sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-night.png)
+![The same home screen with the dark theme at 6:25 pm, after sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/theme-night.png)
 
 **Dark with the headlights on:** the switch shows only on head units that report the headlights.
 
-![Theme options in settings with Day / night chosen and the headlights switch](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-settings.png)
+![Theme options in settings with Day / night chosen and the headlights switch](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/theme-settings.png)
+
+## [0.33.0] - 2026-12-27
+
+### Added
+
+- **Driver assists (Settings → Car, off by default):** short alerts over any app, from the GPS and the motion
+  sensors. Each one has its own switch, and what they learn never leaves the device
+  - **Curves:** learns the curves on your routes and how you usually brake for them, and warns you when
+    you reach one clearly too fast
+  - **Speed bumps and potholes:** feels them as you drive over them and warns you from the third pass
+  - **Speed alert:** above the speed you choose; it doesn't know the limit of each road
+  - **Lights off at night:** on units connected to the car's lights
+  - **Take a break:** after 2 hours at the wheel without a 15-minute stop
+
+### Fixed
+
+- **GPS receivers that stamp their fixes with the wrong clock** no longer leave the motion glow lit when
+  the signal is lost
+
+### Screenshots
+
+**Curves:** the alert appears over whatever is on screen and says how much to slow down.
+
+![Curve to the left, slow down to 50 km/h, over the home screen](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-curve.png)
+
+**Speed bumps and potholes:** in the places where you have felt them before.
+
+![Speed bump or pothole coming up, over the home screen](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-bump.png)
+
+**Take a break:** a calmer color, because there is no hurry.
+
+![Time for a break after 2 hours at the wheel, over the home screen](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-break.png)
+
+**Settings → Car:** a switch for each assist, and the speed you choose.
+
+![Driver assists in the Car page of the settings](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-settings.png)
 
 ## [0.32.0] - 2026-12-27
 
