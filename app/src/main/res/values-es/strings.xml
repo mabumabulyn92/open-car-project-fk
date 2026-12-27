@@ -451,6 +451,24 @@
     <string name="startup_custom_change">Cambiar archivo</string>
     <string name="startup_custom_error">No se puede usar ese archivo. Elige un video o una imagen.</string>
     <string name="startup_skip">Saltar la animación de encendido</string>
+    <string name="settings_wake">Al encender el auto</string>
+    <string name="settings_wake_volume">Limitar el volumen</string>
+    <string name="settings_wake_volume_desc">Lo baja si quedó más alto. Nunca lo sube.</string>
+    <string name="settings_wake_volume_max">Volumen máximo al encender</string>
+    <string name="settings_wake_music">Reproducir la música</string>
+    <string name="settings_wake_music_desc">Sigue donde estaba, salvo que canceles. Solo apps que suenan sin abrirse.</string>
+    <string name="settings_wake_check">Detección del encendido</string>
+    <string name="wake_none">Aún no se detecta ningún encendido. Apaga el auto más de 5 minutos, enciéndelo y vuelve aquí para saber si esta unidad lo permite.</string>
+    <string name="wake_started">Funciona en esta unidad. Último encendido: %1$s</string>
+    <string name="wake_short">La última vez (%1$s) la pantalla estuvo apagada menos de 5 minutos: no contó como encendido.</string>
+    <string name="wake_playing">La última vez (%1$s) ya sonaba música: no se cambió nada.</string>
+    <plurals name="wake_music_in">
+        <item quantity="one">Música en %1$d segundo</item>
+        <item quantity="many">Música en %1$d segundos</item>
+        <item quantity="other">Música en %1$d segundos</item>
+    </plurals>
+    <string name="wake_volume_lowered">Volumen bajado a %1$d %%</string>
+    <string name="cancel">Cancelar</string>
     <string name="nav_back">Atrás</string>
     <string name="nav_home">Inicio</string>
     <string name="nav_recents">Apps recientes</string>

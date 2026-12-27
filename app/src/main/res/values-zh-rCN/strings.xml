@@ -443,6 +443,22 @@
     <string name="startup_custom_change">更换文件</string>
     <string name="startup_custom_error">无法使用该文件，请选择视频或图片。</string>
     <string name="startup_skip">跳过开机动画</string>
+    <string name="settings_wake">启动汽车时</string>
+    <string name="settings_wake_volume">限制音量</string>
+    <string name="settings_wake_volume_desc">如果音量过高则调低，绝不会调高。</string>
+    <string name="settings_wake_volume_max">启动时最大音量</string>
+    <string name="settings_wake_music">播放音乐</string>
+    <string name="settings_wake_music_desc">从上次的位置继续播放，可取消。仅适用于无需打开即可播放的应用。</string>
+    <string name="settings_wake_check">启动检测</string>
+    <string name="wake_none">尚未检测到启动。请熄火超过 5 分钟后再启动，然后回到此处查看此车机是否支持。</string>
+    <string name="wake_started">此车机支持该功能。上次启动：%1$s</string>
+    <string name="wake_short">上次（%1$s）屏幕关闭不足 5 分钟，未计为启动。</string>
+    <string name="wake_playing">上次（%1$s）音乐已在播放，未做更改。</string>
+    <plurals name="wake_music_in">
+        <item quantity="other">%1$d 秒后播放音乐</item>
+    </plurals>
+    <string name="wake_volume_lowered">音量已降至 %1$d%%</string>
+    <string name="cancel">取消</string>
     <string name="nav_back">返回</string>
     <string name="nav_home">主屏幕</string>
     <string name="nav_recents">最近应用</string>

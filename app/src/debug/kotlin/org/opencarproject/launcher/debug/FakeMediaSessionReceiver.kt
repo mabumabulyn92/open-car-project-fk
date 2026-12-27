@@ -219,14 +219,18 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
         val withQueue = intent.getBooleanExtra("queue", true)
         session.setQueue(if (withQueue) QUEUE.mapIndexed { i, (t, a, c) -> queueItem(i.toLong(), t, a, c) } else null)
         session.setQueueTitle(if (withQueue) "Road trip" else null)
+        val activeId = if (withQueue) 0L else -1L
         session.setCallback(object : MediaSession.Callback() {
+            override fun onPlay() = session.setPlaybackState(state(true, 30_000, activeId))
+            override fun onPause() = session.setPlaybackState(state(false, 30_000, activeId))
+
             override fun onSkipToQueueItem(id: Long) {
                 val (t, a, c) = QUEUE[id.toInt()]
                 session.setMetadata(metadata(t, a, "Road trip", duration, c))
                 session.setPlaybackState(state(true, 0, id))
             }
         })
-        session.setPlaybackState(state(playing, intent.getLongExtra("position", 30_000), if (withQueue) 0 else -1))
+        session.setPlaybackState(state(playing, intent.getLongExtra("position", 30_000), activeId))
         session.isActive = true
     }
 

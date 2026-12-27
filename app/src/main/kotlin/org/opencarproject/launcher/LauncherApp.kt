@@ -14,6 +14,7 @@ import org.opencarproject.launcher.presentation.assist.DriverAssists
 import org.opencarproject.launcher.presentation.widget.NativeAcPopupGuard
 import org.opencarproject.launcher.presentation.widget.StartupOverlay
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
+import org.opencarproject.launcher.presentation.widget.WakeRoutineRunner
 import org.opencarproject.launcher.presentation.widget.FloatingIsland
 import org.opencarproject.launcher.presentation.common.MusicLevels
 
@@ -37,6 +38,7 @@ class LauncherApp : Application() {
             VolumeOverlay.apply(this@LauncherApp, it)
             StartupOverlay.apply(this@LauncherApp, it)
             DriverAssists.apply(this@LauncherApp, it)
+            WakeRoutineRunner.apply(this@LauncherApp, it)
             UpdateNotifier.apply(this@LauncherApp, it)
         } }
     }

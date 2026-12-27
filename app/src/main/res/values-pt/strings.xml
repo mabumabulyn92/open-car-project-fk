@@ -451,6 +451,24 @@
     <string name="startup_custom_change">Trocar arquivo</string>
     <string name="startup_custom_error">Não é possível usar esse arquivo. Escolha um vídeo ou uma imagem.</string>
     <string name="startup_skip">Pular a animação de partida</string>
+    <string name="settings_wake">Ao ligar o carro</string>
+    <string name="settings_wake_volume">Limitar o volume</string>
+    <string name="settings_wake_volume_desc">Abaixa se ficou mais alto. Nunca aumenta.</string>
+    <string name="settings_wake_volume_max">Volume máximo ao ligar</string>
+    <string name="settings_wake_music">Tocar a música</string>
+    <string name="settings_wake_music_desc">Continua de onde parou, se você não cancelar. Só apps que tocam sem abrir.</string>
+    <string name="settings_wake_check">Detecção da partida</string>
+    <string name="wake_none">Nenhuma partida detectada ainda. Desligue o carro por mais de 5 minutos, ligue e volte aqui para saber se esta central permite.</string>
+    <string name="wake_started">Funciona nesta central. Última partida: %1$s</string>
+    <string name="wake_short">Da última vez (%1$s) a tela ficou apagada menos de 5 minutos: não contou como partida.</string>
+    <string name="wake_playing">Da última vez (%1$s) já havia música tocando: nada mudou.</string>
+    <plurals name="wake_music_in">
+        <item quantity="one">Música em %1$d segundo</item>
+        <item quantity="many">Música em %1$d segundos</item>
+        <item quantity="other">Música em %1$d segundos</item>
+    </plurals>
+    <string name="wake_volume_lowered">Volume reduzido para %1$d %%</string>
+    <string name="cancel">Cancelar</string>
     <string name="nav_back">Voltar</string>
     <string name="nav_home">Início</string>
     <string name="nav_recents">Apps recentes</string>

@@ -43,6 +43,7 @@ import org.opencarproject.launcher.core.model.VehicleShape
 import org.opencarproject.launcher.core.model.WeatherPosition
 import org.opencarproject.launcher.core.pure.ModuleCornerRange
 import org.opencarproject.launcher.core.pure.RocketKmhRange
+import org.opencarproject.launcher.core.pure.WakeVolumeRange
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -115,6 +116,9 @@ class SettingsDataSource(private val context: Context) {
     private val assistSpeedLimitKey = intPreferencesKey("assist_speed_limit_kmh")
     private val assistSoundKey = booleanPreferencesKey("assist_sound")
     private val startupAnimationKey = stringPreferencesKey("startup_animation")
+    private val wakeVolumeKey = booleanPreferencesKey("wake_volume")
+    private val wakeVolumePercentKey = intPreferencesKey("wake_volume_percent")
+    private val wakeMusicKey = booleanPreferencesKey("wake_music")
     private val navBarKey = booleanPreferencesKey("nav_bar")
     private val navBarBackgroundKey = stringPreferencesKey("nav_bar_background")
     private val navIconStyleKey = stringPreferencesKey("nav_icon_style")
@@ -204,6 +208,9 @@ class SettingsDataSource(private val context: Context) {
             prefs[assistSpeedLimitKey] = next.assistSpeedLimitKmh
             prefs[assistSoundKey] = next.assistSound
             prefs[startupAnimationKey] = next.startupAnimation.name
+            prefs[wakeVolumeKey] = next.wakeVolume
+            prefs[wakeVolumePercentKey] = next.wakeVolumePercent
+            prefs[wakeMusicKey] = next.wakeMusic
             prefs[navBarKey] = next.navBar
             prefs[navBarBackgroundKey] = next.navBarBackground.name
             prefs[navIconStyleKey] = next.navIconStyle.name
@@ -295,6 +302,9 @@ class SettingsDataSource(private val context: Context) {
         assistSpeedLimitKmh = (this[assistSpeedLimitKey] ?: 110).coerceIn(RocketKmhRange),
         assistSound = this[assistSoundKey] ?: true,
         startupAnimation = enumOr(this[startupAnimationKey], StartupAnimation.OFF),
+        wakeVolume = this[wakeVolumeKey] ?: false,
+        wakeVolumePercent = (this[wakeVolumePercentKey] ?: 30).coerceIn(WakeVolumeRange),
+        wakeMusic = this[wakeMusicKey] ?: false,
         navBar = this[navBarKey] ?: false,
         navBarBackground = enumOr(this[navBarBackgroundKey], NavBarBackground.LAUNCHER),
         navIconStyle = enumOr(this[navIconStyleKey], NavIconStyle.LINE),

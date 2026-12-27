@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **When the car starts (Settings → Car, off by default):** lowers the volume if it was left louder than the
+  limit you choose, and plays the music where it was after a few seconds, with a large button that cancels
+  both. It counts as a start when the head unit boots or wakes up after more than 5 minutes, and does nothing
+  if music is already playing. Settings says whether a start has been noticed on your unit
+
 ## [0.37.0] - 2026-12-27
 
 ### Added

@@ -115,6 +115,7 @@ object BackupCodec {
         rocketKmh = rocketKmh.coerceIn(RocketKmhRange),
         assistSpeedLimitKmh = assistSpeedLimitKmh.coerceIn(RocketKmhRange),
         ultraTakeoffKmh = ultraTakeoffKmh.coerceIn(RocketKmhRange),
+        wakeVolumePercent = wakeVolumePercent.coerceIn(WakeVolumeRange),
         uiScale = uiScale.coerceIn(UiScaleRange),
         menuIconScale = menuIconScale.coerceIn(MenuIconScaleRange),
         motionGlowSensitivity = motionGlowSensitivity.coerceIn(MotionGlowSensitivityRange),

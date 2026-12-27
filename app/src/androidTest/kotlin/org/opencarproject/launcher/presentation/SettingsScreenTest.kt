@@ -119,7 +119,7 @@ class SettingsScreenTest {
         settings = LauncherSettings(
             navBar = true, floatingIsland = true, reverseOverlay = true, reverseCleanImage = true, motionGlow = true, ultraTakeoff = true,
             climateBar = true, climateBarEverywhere = true, launcherVolumeIndicator = true,
-            themeMode = ThemeMode.AUTO, speedAlert = true, weatherWarnings = true,
+            themeMode = ThemeMode.AUTO, speedAlert = true, weatherWarnings = true, wakeVolume = true, wakeMusic = true,
         )
         show()
         val last = mapOf(

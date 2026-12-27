@@ -18,6 +18,9 @@ val ModuleCornerRange = 0..32
 /** Rocket, takeoff and speed alert threshold limits, in km/h. */
 val RocketKmhRange = 20..200
 
+/** Volume limit when the car starts, in %: below it nothing is heard, above it nothing is limited. */
+val WakeVolumeRange = 10..70
+
 /** Rounds [value] to the nearest 1/[stepsPerUnit] (e.g. 20 → 5 % steps) and keeps it within [range]. */
 fun snap(value: Float, stepsPerUnit: Int, range: ClosedFloatingPointRange<Float>): Float =
     ((value * stepsPerUnit).roundToInt() / stepsPerUnit.toFloat()).coerceIn(range)

@@ -167,6 +167,11 @@ data class LauncherSettings(
     val assistSound: Boolean = true,
     /** Full-screen animation when the car turns on (needs "display over other apps"). */
     val startupAnimation: StartupAnimation = StartupAnimation.OFF,
+    /** When the car starts, lowers the volume to [wakeVolumePercent] if it was left louder. */
+    val wakeVolume: Boolean = false,
+    val wakeVolumePercent: Int = 30,
+    /** When the car starts, plays the last music where it was. */
+    val wakeMusic: Boolean = false,
     /** The launcher's own back / home / recents bar over the system's (needs its accessibility service). */
     val navBar: Boolean = false,
     /** Color behind the navigation buttons. */

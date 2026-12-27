@@ -473,6 +473,23 @@
     <string name="startup_custom_change">Change file</string>
     <string name="startup_custom_error">That file can\'t be used. Choose a video or a picture.</string>
     <string name="startup_skip">Skip the startup animation</string>
+    <string name="settings_wake">When the car starts</string>
+    <string name="settings_wake_volume">Limit the volume</string>
+    <string name="settings_wake_volume_desc">Lowers it if it was left louder. It never raises it.</string>
+    <string name="settings_wake_volume_max">Highest volume at start</string>
+    <string name="settings_wake_music">Play the music</string>
+    <string name="settings_wake_music_desc">Goes on where it was, unless you cancel. Only apps that can play without opening.</string>
+    <string name="settings_wake_check">Start detection</string>
+    <string name="wake_none">No start noticed yet. Turn the car off for more than 5 minutes, start it and come back here to see whether this unit allows it.</string>
+    <string name="wake_started">It works on this unit. Last start: %1$s</string>
+    <string name="wake_short">Last time (%1$s) the screen was off for less than 5 minutes: it didn’t count as a start.</string>
+    <string name="wake_playing">Last time (%1$s) music was already playing: nothing was changed.</string>
+    <plurals name="wake_music_in">
+        <item quantity="one">Music in %1$d second</item>
+        <item quantity="other">Music in %1$d seconds</item>
+    </plurals>
+    <string name="wake_volume_lowered">Volume lowered to %1$d %%</string>
+    <string name="cancel">Cancel</string>
     <string name="brand_kia_gt_line" translatable="false">Kia GT-Line</string>
     <string name="brand_kia" translatable="false">Kia</string>
     <string name="brand_jeep" translatable="false">Jeep</string>

@@ -451,6 +451,24 @@
     <string name="startup_custom_change">Changer de fichier</string>
     <string name="startup_custom_error">Ce fichier ne peut pas être utilisé. Choisissez une vidéo ou une image.</string>
     <string name="startup_skip">Passer l\'animation de démarrage</string>
+    <string name="settings_wake">Au démarrage de la voiture</string>
+    <string name="settings_wake_volume">Limiter le volume</string>
+    <string name="settings_wake_volume_desc">Le baisse s’il était resté plus fort. Ne l’augmente jamais.</string>
+    <string name="settings_wake_volume_max">Volume maximal au démarrage</string>
+    <string name="settings_wake_music">Lancer la musique</string>
+    <string name="settings_wake_music_desc">Reprend là où elle était, sauf si vous annulez. Seulement les applis qui jouent sans s’ouvrir.</string>
+    <string name="settings_wake_check">Détection du démarrage</string>
+    <string name="wake_none">Aucun démarrage détecté. Coupez le contact plus de 5 minutes, redémarrez et revenez ici pour savoir si cet autoradio le permet.</string>
+    <string name="wake_started">Fonctionne sur cet autoradio. Dernier démarrage : %1$s</string>
+    <string name="wake_short">La dernière fois (%1$s), l’écran est resté éteint moins de 5 minutes : cela n’a pas compté comme un démarrage.</string>
+    <string name="wake_playing">La dernière fois (%1$s), la musique jouait déjà : rien n’a été changé.</string>
+    <plurals name="wake_music_in">
+        <item quantity="one">Musique dans %1$d seconde</item>
+        <item quantity="many">Musique dans %1$d secondes</item>
+        <item quantity="other">Musique dans %1$d secondes</item>
+    </plurals>
+    <string name="wake_volume_lowered">Volume baissé à %1$d %%</string>
+    <string name="cancel">Annuler</string>
     <string name="nav_back">Retour</string>
     <string name="nav_home">Accueil</string>
     <string name="nav_recents">Applis récentes</string>

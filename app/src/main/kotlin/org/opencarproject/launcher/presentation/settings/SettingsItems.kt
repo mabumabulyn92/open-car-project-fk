@@ -576,6 +576,7 @@ private fun SettingItems.car(settings: LauncherSettings, device: SettingsDevice,
             StartupAnimationSetting(settings.startupAnimation, work) { v -> onChange { it.copy(startupAnimation = v) } }
         }
     }
+    group(R.string.settings_wake) { wakeRoutine(settings, onChange) }
 }
 
 private fun SettingItems.media(settings: LauncherSettings, device: SettingsDevice, nativeAcPopup: Boolean?, actions: SettingsActions) {
