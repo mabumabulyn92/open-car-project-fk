@@ -7,6 +7,7 @@ import org.opencarproject.launcher.core.model.Removal
 import org.opencarproject.launcher.presentation.common.SceneHeight
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.layout.absoluteOffset
 import org.opencarproject.launcher.presentation.common.rememberAmbientFloat
 import org.opencarproject.launcher.R
@@ -46,7 +47,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.navigationBarsPadding
 import org.opencarproject.launcher.core.util.requestUninstall
 import org.opencarproject.launcher.data.embed.EmbedSlot
@@ -88,6 +88,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -154,7 +155,10 @@ import org.opencarproject.launcher.presentation.grid.LocalShowAppLabels
 import org.opencarproject.launcher.presentation.grid.moduleShapeOf
 import org.opencarproject.launcher.presentation.grid.WidgetGrid
 import org.opencarproject.launcher.presentation.picker.WidgetPickerPanel
-import org.opencarproject.launcher.presentation.settings.SettingsSheet
+import org.opencarproject.launcher.presentation.settings.SettingsActions
+import org.opencarproject.launcher.presentation.settings.SettingsCategory
+import org.opencarproject.launcher.presentation.settings.SettingsDevice
+import org.opencarproject.launcher.presentation.settings.SettingsScreen
 import org.opencarproject.launcher.presentation.widget.IslandCompactHeight
 import org.opencarproject.launcher.presentation.widget.IslandMinWidth
 import org.opencarproject.launcher.presentation.widget.NotificationIsland
@@ -173,14 +177,20 @@ import kotlinx.coroutines.launch
 fun LauncherScreen(
     viewModel: LauncherViewModel,
     widgetHost: LauncherAppWidgetHost?,
-    initialSettingsOpen: Boolean = false,
+    /** Opens the settings on this page (back from the restart that applies a language or zoom). */
+    initialSettingsCategory: SettingsCategory? = null,
+    /** Settings page on screen, null when they close. */
+    onSettingsPageShown: (SettingsCategory?) -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var drawerOpen by rememberSaveable { mutableStateOf(false) }
-    var settingsOpen by rememberSaveable { mutableStateOf(initialSettingsOpen) }
-    // "Test" in settings: the sheet steps aside while the glow plays its demo, then comes back.
+    var settingsOpen by rememberSaveable { mutableStateOf(initialSettingsCategory != null) }
+    // "Test" in settings: they step aside while the glow plays its demo, then come back.
     var glowDemo by remember { mutableStateOf(false) }
-    val settingsScroll = rememberScrollState()
+    var settingsCategory by rememberSaveable { mutableStateOf(initialSettingsCategory) }
+    SideEffect { onSettingsPageShown(if (settingsOpen) settingsCategory ?: SettingsCategory.APPEARANCE else null) }
+    // A new page starts at its top; the open one keeps its position while the settings are closed.
+    val settingsList = rememberSaveable(settingsCategory, saver = LazyListState.Saver) { LazyListState() }
     var notificationsOpen by rememberSaveable { mutableStateOf(false) }
     // Free room in the top bar: the island never covers its side elements nor a centered speedometer.
     var islandSpot by remember { mutableStateOf(IslandSpot()) }
@@ -209,6 +219,15 @@ fun LauncherScreen(
         if (missing.isNotEmpty()) permissionLauncher.launch(missing.toTypedArray())
     }
 
+    // Asked again on every opening, but the last answer stays: their settings are there at once.
+    var settingsDevice by remember { mutableStateOf(SettingsDevice()) }
+    var nativeAcPopup by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(settingsOpen) {
+        if (!settingsOpen) return@LaunchedEffect
+        launch { settingsDevice = SettingsDevice.load(context) }
+        ClimateSource.nativePopup(context).collect { nativeAcPopup = it }
+    }
+
     // On the home screen "back" does nothing: without this Android sends the launcher to the background and
     // reveals the previous app. It is registered first so the following ones (editing, apps page)
     // take priority when they apply.
@@ -226,7 +245,9 @@ fun LauncherScreen(
 
     // Decorative loops tick together on one low-rate clock (see AmbientClock). Under a phone that
     // covers nearly everything they freeze: each tick redraws the whole window.
-    if (!phoneCoversTopBar) AmbientClockEffect(smooth = settings.smoothAnimations)
+    // Nor behind the settings, except for the assistant buttons drawn on their bars page.
+    val hiddenBySettings = settingsOpen && settingsCategory != SettingsCategory.BARS
+    if (!phoneCoversTopBar && !hiddenBySettings) AmbientClockEffect(smooth = settings.smoothAnimations)
 
     // Ultra speed: the whole screen takes off. Never over the phone's screen, while editing or
     // behind the settings; one of those showing up cuts it short.
@@ -512,47 +533,51 @@ fun LauncherScreen(
             }
 
             if (settingsOpen) {
-                val nativeAcPopup by remember(context) { ClimateSource.nativePopup(context) }.collectAsStateWithLifecycle(null)
-                SettingsSheet(
+                SettingsScreen(
                     settings = settings,
                     // Settings are in visible cells; the layout uses half cells.
                     grid = state.grid.copy(columns = state.grid.columns / LayoutDefinition.COLUMN_SCALE),
                     gridError = gridError,
-                    onChange = viewModel::onSettingsChange,
-                    onWeatherPositionChange = viewModel::onWeatherPositionChange,
-                    onSpeedDialPositionChange = viewModel::onSpeedDialPositionChange,
-                    onSpeedSceneChange = viewModel::onSpeedSceneChange,
-                    onRocketKmhChange = viewModel::onRocketKmhChange,
-                    onUltraTakeoffKmhChange = viewModel::onUltraTakeoffKmhChange,
-                    onUltraTakeoffTest = {
-                        // Unlike the glow's demo, it lands on the home screen, not back in settings.
-                        settingsOpen = false
-                        scope.launch { pagerState.scrollToPage(HOME_PAGE) }
-                        takeoff.start(demoKmh = settings.ultraTakeoffKmh)
-                    },
-                    onUiScaleChange = viewModel::onUiScaleChange,
-                    onMenuIconScaleChange = viewModel::onMenuIconScaleChange,
-                    onMotionGlowSensitivityChange = viewModel::onMotionGlowSensitivityChange,
-                    onMotionGlowSmoothnessChange = viewModel::onMotionGlowSmoothnessChange,
-                    onMotionGlowTest = {
-                        settingsOpen = false
-                        glowDemo = true
-                    },
-                    onElementVisibilityChange = viewModel::onElementVisibilityChange,
-                    onLockLayoutChange = viewModel::onLockLayoutChange,
-                    onEditHome = {
-                        settingsOpen = false
-                        scope.launch { pagerState.scrollToPage(HOME_PAGE) }
-                        viewModel.enterEditMode()
-                    },
-                    onGridChange = { viewModel.onGridChange(it.copy(columns = it.columns * LayoutDefinition.COLUMN_SCALE)) },
-                    onDismiss = { settingsOpen = false },
+                    device = settingsDevice,
                     nativeAcPopup = nativeAcPopup,
-                    onNativeAcPopupChange = { show ->
-                        ClimateSource.setNativePopup(context, show)
-                        viewModel.onSettingsChange { it.copy(hideNativeAcPopup = !show) }
-                    },
-                    scrollState = settingsScroll,
+                    category = settingsCategory,
+                    onCategoryChange = { settingsCategory = it },
+                    list = settingsList,
+                    onDismiss = { settingsOpen = false },
+                    actions = SettingsActions(
+                        onChange = viewModel::onSettingsChange,
+                        onWeatherPositionChange = viewModel::onWeatherPositionChange,
+                        onSpeedDialPositionChange = viewModel::onSpeedDialPositionChange,
+                        onSpeedSceneChange = viewModel::onSpeedSceneChange,
+                        onRocketKmhChange = viewModel::onRocketKmhChange,
+                        onUltraTakeoffKmhChange = viewModel::onUltraTakeoffKmhChange,
+                        onUltraTakeoffTest = {
+                            // Unlike the glow's demo, it lands on the home screen, not back in settings.
+                            settingsOpen = false
+                            scope.launch { pagerState.scrollToPage(HOME_PAGE) }
+                            takeoff.start(demoKmh = settings.ultraTakeoffKmh)
+                        },
+                        onUiScaleChange = viewModel::onUiScaleChange,
+                        onMenuIconScaleChange = viewModel::onMenuIconScaleChange,
+                        onMotionGlowSensitivityChange = viewModel::onMotionGlowSensitivityChange,
+                        onMotionGlowSmoothnessChange = viewModel::onMotionGlowSmoothnessChange,
+                        onMotionGlowTest = {
+                            settingsOpen = false
+                            glowDemo = true
+                        },
+                        onElementVisibilityChange = viewModel::onElementVisibilityChange,
+                        onLockLayoutChange = viewModel::onLockLayoutChange,
+                        onEditHome = {
+                            settingsOpen = false
+                            scope.launch { pagerState.scrollToPage(HOME_PAGE) }
+                            viewModel.enterEditMode()
+                        },
+                        onGridChange = { viewModel.onGridChange(it.copy(columns = it.columns * LayoutDefinition.COLUMN_SCALE)) },
+                        onNativeAcPopupChange = { show ->
+                            ClimateSource.setNativePopup(context, show)
+                            viewModel.onSettingsChange { it.copy(hideNativeAcPopup = !show) }
+                        },
+                    ),
                 )
             }
 
