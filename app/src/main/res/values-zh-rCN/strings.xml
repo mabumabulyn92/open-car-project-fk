@@ -107,6 +107,8 @@
     <string name="position_center">中</string>
     <string name="position_right">右</string>
     <string name="settings_weather_center_unavailable">启用速度场景时无法使用中间位置。</string>
+    <string name="settings_weather_warnings">雨雪结冰提醒</string>
+    <string name="settings_weather_warnings_desc">预报未来 3 小时内有雨、雪或可能结冰时提醒您。没有提醒并不代表道路安全。</string>
     <string name="settings_speed_source">速度来源</string>
     <string name="speed_source_gps">GPS（精确）</string>
     <string name="speed_source_sensors">传感器（近似）</string>
@@ -295,6 +297,12 @@
     <string name="weather_snow">雪</string>
     <string name="weather_thunderstorm">雷暴</string>
     <string name="weather_unknown">天气</string>
+    <string name="weather_possible_ice">可能结冰</string>
+    <string name="weather_warning_soon">即将有%1$s</string>
+    <string name="weather_warning_in">约 %2$d 小时后%1$s</string>
+    <string name="weather_chance">%1$d%%</string>
+    <string name="weather_updated">%1$s · Open-Meteo</string>
+    <string name="module_weather">天气</string>
 
     <string name="hotspot_active">热点已开启</string>
     <string name="vehicle_headlights_on">大灯已开启</string>

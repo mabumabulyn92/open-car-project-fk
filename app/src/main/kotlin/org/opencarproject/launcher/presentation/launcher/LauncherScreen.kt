@@ -477,6 +477,7 @@ fun LauncherScreen(
                 },
                 atBottom = showPhone,
                 onShownChange = { islandShown = it },
+                weatherWarnings = settings.weatherWarnings,
             )
 
             // What was just removed can be put back for a few seconds; each removal starts the wait again.
@@ -679,7 +680,7 @@ private fun TopBar(
                 .padding(end = editEndPadding)
                 .side("weather"),
         ) {
-            WeatherIndicator(unit = temperatureUnit)
+            WeatherIndicator(unit = temperatureUnit, showWarnings = settings.weatherWarnings)
         }
         // Speed scene on the side opposite the weather (never when the weather is centered).
         val sceneOnRight = weatherPosition == WeatherPosition.LEFT

@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Rain and ice warnings (Settings, off by default):** when the forecast has rain, snow, a storm or
+  possible ice in the next 3 hours, the weather in the top bar says so and the island announces it once.
+  A forecast older than 3 hours warns of nothing. Having no warning doesn't mean the road is clear
+- **Weather card:** the weather now and the next hours, with the chance of rain and how old the forecast is
+
+### Changed
+
+- **Weather after starting the car:** the last forecast is kept, if it is less than 3 hours old, so it
+  shows before there is internet
+
 ## [0.33.0] - 2026-12-27
 
 ### Added

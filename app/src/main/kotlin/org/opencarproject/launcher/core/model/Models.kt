@@ -73,6 +73,8 @@ sealed interface Removal {
 /** Launcher settings (persisted separately from the layout). */
 data class LauncherSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    /** Rain, snow or possible ice coming in the forecast: a line in the weather pill and an alert on the island. */
+    val weatherWarnings: Boolean = false,
     /** With [ThemeMode.AUTO], turning the headlights on also makes the theme dark (off for cars that keep them always on). */
     val themeFollowsHeadlights: Boolean = true,
     /** Hides the system status and navigation bars (revealed by swiping from the edge). */
@@ -225,7 +227,27 @@ data class Weather(
     /** Where it was fetched, to refetch once the car has moved far enough. */
     val latitude: Double = 0.0,
     val longitude: Double = 0.0,
+    /** When it was fetched (Unix milliseconds): old forecasts say so, and don't warn. */
+    val fetchedAtMs: Long = 0,
+    /** Today's and tomorrow's hours, past ones included; empty if the service didn't send them. */
+    val hours: List<HourForecast> = emptyList(),
 )
+
+/** One hour of the forecast. */
+data class HourForecast(
+    val timeSeconds: Long,
+    val celsius: Double,
+    val condition: WeatherCondition,
+    /** Freezing rain or drizzle: it turns to ice as it lands. */
+    val freezing: Boolean,
+    /** Chance of rain or snow; null if unknown. */
+    val chancePercent: Int?,
+    /** Rain and melted snow fallen during the hour before [timeSeconds]. */
+    val precipitationMm: Double,
+)
+
+/** Something in the forecast worth a warning, [inHours] from now (0: less than half an hour). */
+data class WeatherWarning(val kind: WeatherWarningKind, val atSeconds: Long, val inHours: Int)
 
 /** Device connected to the hotspot (only visible if the launcher is a system app). */
 data class HotspotClient(val name: String?, val ip: String?, val mac: String?)
@@ -300,6 +322,7 @@ object BuiltinKeys {
     const val NOTIFICATIONS = "builtin/notifications"
     const val CLIMATE = "builtin/climate"
     const val EMBEDDED_MAP = "builtin/embedded_map"
+    const val WEATHER = "builtin/weather"
 }
 
 /**

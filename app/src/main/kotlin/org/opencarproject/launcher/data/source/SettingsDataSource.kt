@@ -54,6 +54,7 @@ private val Context.settingsDataStore by preferencesDataStore(
 /** Launcher settings in Preferences DataStore. */
 class SettingsDataSource(private val context: Context) {
     private val themeKey = stringPreferencesKey("theme_mode")
+    private val weatherWarningsKey = booleanPreferencesKey("weather_warnings")
     private val themeHeadlightsKey = booleanPreferencesKey("theme_follows_headlights")
     private val fullscreenKey = booleanPreferencesKey("fullscreen")
     private val temperatureUnitKey = stringPreferencesKey("temperature_unit")
@@ -141,6 +142,7 @@ class SettingsDataSource(private val context: Context) {
         context.settingsDataStore.edit { prefs ->
             val next = transform(prefs.toSettings())
             prefs[themeKey] = next.themeMode.name
+            prefs[weatherWarningsKey] = next.weatherWarnings
             prefs[themeHeadlightsKey] = next.themeFollowsHeadlights
             prefs[fullscreenKey] = next.fullscreen
             prefs[temperatureUnitKey] = next.temperatureUnit.name
@@ -226,6 +228,7 @@ class SettingsDataSource(private val context: Context) {
 
     private fun Preferences.toSettings() = LauncherSettings(
         themeMode = enumOr(this[themeKey], ThemeMode.SYSTEM),
+        weatherWarnings = this[weatherWarningsKey] ?: false,
         themeFollowsHeadlights = this[themeHeadlightsKey] ?: true,
         fullscreen = this[fullscreenKey] ?: false,
         temperatureUnit = enumOr(this[temperatureUnitKey], TemperatureUnit.AUTO),

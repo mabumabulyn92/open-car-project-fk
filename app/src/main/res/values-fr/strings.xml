@@ -107,6 +107,8 @@
     <string name="position_center">Centre</string>
     <string name="position_right">Droite</string>
     <string name="settings_weather_center_unavailable">Le centre n\'est pas disponible quand la scène de vitesse est active.</string>
+    <string name="settings_weather_warnings">Alertes pluie et verglas</string>
+    <string name="settings_weather_warnings_desc">Prévient quand la pluie, la neige ou du verglas sont prévus dans les 3 prochaines heures. L’absence d’alerte ne veut pas dire que la route est dégagée.</string>
     <string name="settings_speed_source">Source de la vitesse</string>
     <string name="speed_source_gps">GPS (précis)</string>
     <string name="speed_source_sensors">Capteurs (approximatif)</string>
@@ -297,6 +299,12 @@
     <string name="weather_snow">Neige</string>
     <string name="weather_thunderstorm">Orage</string>
     <string name="weather_unknown">Météo</string>
+    <string name="weather_possible_ice">Verglas possible</string>
+    <string name="weather_warning_soon">%1$s bientôt</string>
+    <string name="weather_warning_in">%1$s dans environ %2$d h</string>
+    <string name="weather_chance">%1$d %%</string>
+    <string name="weather_updated">%1$s · Open-Meteo</string>
+    <string name="module_weather">Météo</string>
 
     <string name="hotspot_active">Point d\'accès actif</string>
     <string name="vehicle_headlights_on">Phares allumés</string>

@@ -61,6 +61,7 @@ class SystemCatalogSource(
         builtin(CatalogItemKind.MAP, BuiltinKeys.MAP, "Navegación", "Próximo giro de Google Maps o Waze"),
         builtin(CatalogItemKind.MEDIA, BuiltinKeys.MEDIA, "Reproductor", "Controla la música en curso"),
         builtin(CatalogItemKind.NOTIFICATIONS, BuiltinKeys.NOTIFICATIONS, "Notificaciones", "Notificaciones activas"),
+        builtin(CatalogItemKind.WEATHER, BuiltinKeys.WEATHER, "Tiempo", "Pronóstico de las próximas horas"),
         builtin(CatalogItemKind.CLIMATE, BuiltinKeys.CLIMATE, "Clima", "Temperatura y modos del aire acondicionado")
             .takeIf { ClimateSource.isAvailable(context) },
         builtin(CatalogItemKind.EMBEDDED_MAP, BuiltinKeys.EMBEDDED_MAP, "Mapa integrado", "Google Maps dentro de la tarjeta (requiere adb root)"),

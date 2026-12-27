@@ -107,6 +107,8 @@
     <string name="position_center">Centro</string>
     <string name="position_right">Direita</string>
     <string name="settings_weather_center_unavailable">O centro não está disponível com a cena de velocidade ativa.</string>
+    <string name="settings_weather_warnings">Avisos de chuva e gelo</string>
+    <string name="settings_weather_warnings_desc">Avisa quando a previsão traz chuva, neve ou possível gelo nas próximas 3 horas. A falta de aviso não significa que a via esteja livre.</string>
     <string name="settings_speed_source">Fonte de velocidade</string>
     <string name="speed_source_gps">GPS (preciso)</string>
     <string name="speed_source_sensors">Sensores (aproximado)</string>
@@ -297,6 +299,12 @@
     <string name="weather_snow">Neve</string>
     <string name="weather_thunderstorm">Tempestade</string>
     <string name="weather_unknown">Clima</string>
+    <string name="weather_possible_ice">Possível gelo</string>
+    <string name="weather_warning_soon">%1$s em breve</string>
+    <string name="weather_warning_in">%1$s em cerca de %2$d h</string>
+    <string name="weather_chance">%1$d %%</string>
+    <string name="weather_updated">%1$s · Open-Meteo</string>
+    <string name="module_weather">Tempo</string>
 
     <string name="hotspot_active">Hotspot ativo</string>
     <string name="vehicle_headlights_on">Faróis acesos</string>

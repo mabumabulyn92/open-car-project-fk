@@ -296,6 +296,10 @@ fun SettingsSheet(
                 note = if (settings.speedScene) stringResource(R.string.settings_weather_center_unavailable) else null,
             )
 
+            SwitchRow(stringResource(R.string.settings_weather_warnings), stringResource(R.string.settings_weather_warnings_desc), settings.weatherWarnings) { v ->
+                onChange { it.copy(weatherWarnings = v) }
+            }
+
             AnimatedVisibility(settings.speedScene || settings.showSpeedDial) {
                 Choice(
                     title = stringResource(R.string.settings_speed_source),

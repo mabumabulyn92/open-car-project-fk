@@ -119,6 +119,8 @@
     <string name="position_center">Center</string>
     <string name="position_right">Right</string>
     <string name="settings_weather_center_unavailable">Center isn\'t available while the speed scene is on.</string>
+    <string name="settings_weather_warnings">Rain and ice warnings</string>
+    <string name="settings_weather_warnings_desc">Tells you when the forecast has rain, snow or possible ice in the next 3 hours. No warning doesn’t mean the road is clear.</string>
     <string name="settings_speed_source">Speed source</string>
     <string name="speed_source_gps">GPS (accurate)</string>
     <string name="speed_source_sensors">Sensors (approximate)</string>
@@ -320,6 +322,12 @@
     <string name="weather_snow">Snow</string>
     <string name="weather_thunderstorm">Thunderstorm</string>
     <string name="weather_unknown">Weather</string>
+    <string name="weather_possible_ice">Possible ice</string>
+    <string name="weather_warning_soon">%1$s soon</string>
+    <string name="weather_warning_in">%1$s in about %2$d h</string>
+    <string name="weather_chance">%1$d %%</string>
+    <string name="weather_updated">%1$s · Open-Meteo</string>
+    <string name="module_weather">Weather</string>
 
     <!-- Hotspot -->
     <string name="hotspot_active">Hotspot on</string>

@@ -10,6 +10,8 @@ import org.opencarproject.launcher.core.model.ClimateState
 import org.opencarproject.launcher.core.model.ClimateTemp
 import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.DoorSource
+import org.opencarproject.launcher.data.source.WeatherStore
+import org.opencarproject.launcher.core.pure.WeatherReport
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
 import org.opencarproject.launcher.data.source.SettingsDataSource
 import android.content.BroadcastReceiver
@@ -47,6 +49,8 @@ import org.opencarproject.launcher.data.source.ReverseSource
  *
  * Launcher volume indicator on/off, or a fake change: ... -a org.opencarproject.launcher.DEBUG_VOLUME [--ez enable true] [--ei level 60]
  *
+ * Fake forecast (weather pill, card and warnings): ... -a org.opencarproject.launcher.DEBUG_WEATHER --es kind rain|ice|clear [--ei ageMinutes 5]
+ *
  * Any setting by its field name: ... -a org.opencarproject.launcher.DEBUG_SETTING --es set "navBar=true,themeMode=LIGHT"
  *
  * adb shell am broadcast -n org.opencarproject.launcher/.debug.FakeMediaSessionReceiver \
@@ -57,6 +61,25 @@ import org.opencarproject.launcher.data.source.ReverseSource
  * plays it (`--ez queue false` publishes none).
  */
 class FakeMediaSessionReceiver : BroadcastReceiver() {
+
+    /** An answer like Open-Meteo's: [kind] starts in about two hours. */
+    private fun fakeForecast(kind: String, now: Long): String {
+        val hour = now - now % 3600
+        val ice = kind == "ice"
+        val rain = kind == "rain"
+        val offsets = -6..18
+        val midnight = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0)
+        }.timeInMillis / 1000
+        fun series(value: (Int) -> Any) = offsets.joinToString(",", "[", "]") { value(it).toString() }
+        return """{"current":{"temperature_2m":${if (ice) 2.1 else 21.3},"weather_code":2,"is_day":1},
+            "daily":{"sunrise":[${midnight + 25_800}],"sunset":[${midnight + 65_400}]},
+            "hourly":{"time":${series { hour + it * 3600L }},
+            "temperature_2m":${series { if (ice) 2.5 - it else 21.0 - kotlin.math.abs(it) * 0.6 }},
+            "precipitation_probability":${series { if (rain && it in 3..6) 85 - it * 5 else if (ice && it < 0) 60 else 5 }},
+            "precipitation":${series { if (rain && it in 3..6) 1.4 else if (ice && it < 0) 0.4 else 0.0 }},
+            "weather_code":${series { if (rain && it in 3..6) (if (it == 4) 95 else 61) else if (ice && it > 2) 0 else 2 }}}}"""
+    }
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == "org.opencarproject.launcher.DEBUG_RADAR") {
@@ -72,6 +95,19 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
                     rear = zones("rear", "-1,0,0,0,0,-1"),
                     left = zones("left", "-1,-1,-1,-1"),
                     right = zones("right", "-1,-1,-1,-1"),
+                ),
+            )
+            return
+        }
+        if (intent.action == "org.opencarproject.launcher.DEBUG_WEATHER") {
+            val nowMs = System.currentTimeMillis()
+            WeatherStore.debugShow(
+                WeatherReport(
+                    response = fakeForecast(intent.getStringExtra("kind") ?: "rain", nowMs / 1000),
+                    latitude = 19.4,
+                    longitude = -99.1,
+                    city = "Toluca",
+                    fetchedAtMs = nowMs - intent.getIntExtra("ageMinutes", 0) * 60_000L,
                 ),
             )
             return

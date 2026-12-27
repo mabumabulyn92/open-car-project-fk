@@ -58,6 +58,7 @@ import org.opencarproject.launcher.core.model.SpeedSource
 import org.opencarproject.launcher.core.model.VehicleShape
 import org.opencarproject.launcher.core.pure.LaunchMath
 import org.opencarproject.launcher.core.pure.SpeedUnits
+import org.opencarproject.launcher.data.source.WeatherStore
 import kotlin.math.PI
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -87,7 +88,7 @@ fun SpeedScene(
     // Only the switch recomposes; the speed itself is read while drawing.
     val rocket by remember(vehicleSpeed, rocketKmh) { derivedStateOf { vehicleSpeed.rawKmh >= rocketKmh } }
     // Sky based on local time and current weather (recomputed every minute).
-    val weather by CurrentWeather.collectAsStateWithLifecycle()
+    val weather by WeatherStore.current.collectAsStateWithLifecycle()
     val hour by produceState(currentHour()) {
         while (true) {
             kotlinx.coroutines.delay(60_000)

@@ -17,6 +17,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -31,11 +32,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,88 +47,35 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import org.opencarproject.launcher.core.model.TemperatureUnit
 import org.opencarproject.launcher.core.model.Weather
 import org.opencarproject.launcher.core.model.WeatherCondition
+import org.opencarproject.launcher.core.model.WeatherWarning
+import org.opencarproject.launcher.core.model.WeatherWarningKind
 import org.opencarproject.launcher.core.pure.Temperature
 import org.opencarproject.launcher.core.pure.WeatherSchedule
-import org.opencarproject.launcher.data.source.GpsFixes
-import org.opencarproject.launcher.data.source.NetworkEvents
+import org.opencarproject.launcher.core.pure.WeatherWarnings
 import org.opencarproject.launcher.data.source.WeatherSource
+import org.opencarproject.launcher.data.source.WeatherStore
 import org.opencarproject.launcher.presentation.widget.rememberOnResume
-import android.location.Location
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
-
-/** Last fetched weather (survives recompositions and theme changes). */
-private var cached: Weather? = null
-private var cachedAt = 0L
-
-/** Last known weather, for other views (the speed scene) to use. */
-val CurrentWeather = kotlinx.coroutines.flow.MutableStateFlow<Weather?>(null)
 
 /**
  * Top-bar weather: animated condition icon, temperature and city. Refreshes every 15 min, on
  * returning to the launcher, as soon as the internet is back after a failure, and when the car
- * has driven to another area; tapping it forces a refresh. Day or night follows the clock and
- * the local sunrise/sunset, not the last fetch. Without location permission, prompts for it.
+ * has driven to another area (see [WeatherStore]); tapping it forces a refresh. Day or night follows
+ * the clock and the local sunrise/sunset, not the last fetch. With [showWarnings], rain or possible
+ * ice coming shows under the city. Without location permission, prompts for it.
  */
 @Composable
-fun WeatherIndicator(unit: TemperatureUnit, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val source = remember { WeatherSource(context.applicationContext) }
-    val hasPermission = rememberOnResume { source.hasPermission() }
-    var weather by remember { mutableStateOf(cached) }
-    var refreshKey by remember { mutableIntStateOf(0) }
+fun WeatherIndicator(unit: TemperatureUnit, modifier: Modifier = Modifier, showWarnings: Boolean = false) {
+    val hasPermission = rememberWeatherAccess()
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-
-    LaunchedEffect(hasPermission, refreshKey) {
-        if (!hasPermission) return@LaunchedEffect
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            // Events that cut the wait short: internet back, or the car reached another area.
-            val wake = Channel<Unit>(Channel.CONFLATED)
-            var lastAttemptFailed = false
-            var movedAway = false
-            launch { NetworkEvents.internetAvailable(context).collect { if (lastAttemptFailed) wake.trySend(Unit) } }
-            launch {
-                GpsFixes.get(context).collect { fix ->
-                    val at = cached ?: return@collect
-                    val meters = FloatArray(1).also { Location.distanceBetween(at.latitude, at.longitude, fix.latitude, fix.longitude, it) }[0]
-                    if (!movedAway && WeatherSchedule.hasMovedFarEnough(meters)) {
-                        movedAway = true
-                        wake.trySend(Unit)
-                    }
-                }
-            }
-            var force = refreshKey > 0 && System.currentTimeMillis() - cachedAt > 5_000
-            while (true) {
-                // No city yet (the geocoder timed out or failed): retry on the next pass.
-                val stale = cached?.city == null || System.currentTimeMillis() - cachedAt > WeatherSchedule.FRESH_MS
-                if (force || stale || lastAttemptFailed || movedAway) {
-                    val fresh = source.current()
-                    lastAttemptFailed = fresh == null
-                    if (fresh != null) {
-                        // A failed lookup keeps the last known city instead of falling back to the condition.
-                        val it = if (fresh.city == null) fresh.copy(city = cached?.city) else fresh
-                        cached = it
-                        cachedAt = System.currentTimeMillis()
-                        CurrentWeather.value = it
-                        weather = it
-                        movedAway = false
-                    }
-                }
-                force = false
-                withTimeoutOrNull(WeatherSchedule.nextWaitMs(lastAttemptFailed)) { wake.receive() }
-            }
-        }
-    }
-
-    val current = weather
+    val current by WeatherStore.current.collectAsStateWithLifecycle()
+    val warning = rememberWeatherWarning(showWarnings)
     // Day or night by the clock and the local sun times, rechecked every minute.
     val isDay by produceState(current?.isDayNow() ?: true, current) {
         while (true) {
@@ -172,7 +117,7 @@ fun WeatherIndicator(unit: TemperatureUnit, modifier: Modifier = Modifier) {
                 if (storm && flashPhase.value in 0.02f..0.06f) drawRect(Color.White.copy(alpha = 0.25f))
             }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
-                if (hasPermission) refreshKey++ else permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                if (hasPermission) WeatherStore.refresh() else permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
             }
             .height(SceneHeight)
             .padding(horizontal = 18.dp),
@@ -210,18 +155,72 @@ fun WeatherIndicator(unit: TemperatureUnit, modifier: Modifier = Modifier) {
                 color = onColor,
             )
         }
-        Text(
-            text = when {
-                !hasPermission -> stringResource(R.string.weather_enable)
-                current == null -> stringResource(R.string.weather_loading)
-                else -> current.city ?: stringResource(current.condition.labelRes())
-            },
-            style = MaterialTheme.typography.titleMedium,
-            color = onColorDim,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 320.dp),
-        )
+        Column(Modifier.widthIn(max = 320.dp)) {
+            Text(
+                text = when {
+                    !hasPermission -> stringResource(R.string.weather_enable)
+                    current == null -> stringResource(R.string.weather_loading)
+                    else -> current?.city ?: stringResource((current?.condition ?: WeatherCondition.UNKNOWN).labelRes())
+                },
+                style = MaterialTheme.typography.titleMedium,
+                color = onColorDim,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (warning != null) {
+                Text(
+                    text = warning.text(),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = onColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+/** Keeps [WeatherStore] up to date while the caller is on screen; returns whether it may read the location. */
+@Composable
+fun rememberWeatherAccess(): Boolean {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val hasPermission = rememberOnResume { WeatherSource.hasPermission(this) }
+    LaunchedEffect(hasPermission, lifecycleOwner) {
+        if (hasPermission) lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { WeatherStore.follow(context) }
+    }
+    return hasPermission
+}
+
+/** What the forecast warns about now, rechecked every minute (null: nothing, or [enabled] is off). */
+@Composable
+fun rememberWeatherWarning(enabled: Boolean = true): WeatherWarning? {
+    val weather by WeatherStore.current.collectAsStateWithLifecycle()
+    val warning by produceState<WeatherWarning?>(null, weather, enabled) {
+        while (true) {
+            value = weather?.takeIf { enabled }?.let { WeatherWarnings.next(it, System.currentTimeMillis()) }
+            delay(60_000)
+        }
+    }
+    return warning
+}
+
+/** "Rain in about 2 h", "Snow soon", "Possible ice". */
+@Composable
+fun WeatherWarning.text(): String {
+    val what = stringResource(
+        when (kind) {
+            WeatherWarningKind.RAIN -> R.string.weather_rain
+            WeatherWarningKind.STORM -> R.string.weather_thunderstorm
+            WeatherWarningKind.SNOW -> R.string.weather_snow
+            WeatherWarningKind.ICE -> R.string.weather_possible_ice
+        },
+    )
+    return when {
+        inHours > 0 -> stringResource(R.string.weather_warning_in, what, inHours)
+        kind == WeatherWarningKind.ICE -> what
+        else -> stringResource(R.string.weather_warning_soon, what)
     }
 }
 
@@ -230,7 +229,7 @@ fun Weather.isDayNow(nowMs: Long = System.currentTimeMillis()): Boolean =
     WeatherSchedule.isDay(nowMs / 1000, sunriseSeconds, sunsetSeconds, fallback = isDay)
 
 /** Two-tone gradient based on weather and daytime; dark so white text stays readable. */
-private fun Weather.gradient(isDay: Boolean): Pair<Color, Color> = when (condition) {
+internal fun Weather.gradient(isDay: Boolean): Pair<Color, Color> = when (condition) {
     WeatherCondition.CLEAR -> if (isDay) Color(0xFF1976D2) to Color(0xFFBF360C) else Color(0xFF1A237E) to Color(0xFF4A148C)
     WeatherCondition.PARTLY_CLOUDY -> if (isDay) Color(0xFF1976D2) to Color(0xFF607D8B) else Color(0xFF283593) to Color(0xFF37474F)
     WeatherCondition.CLOUDY, WeatherCondition.UNKNOWN -> Color(0xFF455A64) to Color(0xFF78909C)
@@ -242,7 +241,7 @@ private fun Weather.gradient(isDay: Boolean): Pair<Color, Color> = when (conditi
 }
 
 /** Short name to show when the city is unknown. */
-private fun WeatherCondition.labelRes(): Int = when (this) {
+internal fun WeatherCondition.labelRes(): Int = when (this) {
     WeatherCondition.CLEAR -> R.string.weather_clear
     WeatherCondition.PARTLY_CLOUDY -> R.string.weather_partly_cloudy
     WeatherCondition.CLOUDY -> R.string.weather_cloudy

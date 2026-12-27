@@ -71,13 +71,19 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import org.opencarproject.launcher.core.pure.IslandIndicator
 import org.opencarproject.launcher.core.pure.IslandResting
+import org.opencarproject.launcher.core.model.WeatherWarning
 import org.opencarproject.launcher.core.pure.RouteStep
+import org.opencarproject.launcher.core.pure.WeatherWarnings
 import org.opencarproject.launcher.core.util.appIcon
 import org.opencarproject.launcher.presentation.common.AudioBars
 import org.opencarproject.launcher.core.util.appLabel
 import org.opencarproject.launcher.data.source.LauncherNotificationListener
 import org.opencarproject.launcher.data.source.MediaSessionSource
 import org.opencarproject.launcher.data.source.NowPlaying
+import org.opencarproject.launcher.data.source.WeatherStore
+import org.opencarproject.launcher.presentation.common.rememberWeatherAccess
+import org.opencarproject.launcher.presentation.common.rememberWeatherWarning
+import org.opencarproject.launcher.presentation.common.text
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -142,6 +148,7 @@ fun NotificationIsland(
     maxWidth: Dp = Dp.Unspecified,
     atBottom: Boolean = false,
     onShownChange: (Boolean) -> Unit = {},
+    weatherWarnings: Boolean = false,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -195,6 +202,19 @@ fun NotificationIsland(
             launch { LauncherNotificationListener.posted.collect { enqueue(context.toIslandItem(it)) } }
             // Song change: the island shows the new one with its cover art.
             launch { MediaSessionSource.trackChanged.collect { enqueue(context.toIslandItem(it)) } }
+        }
+    }
+
+    // Rain or possible ice coming: once per event, however many times the forecast repeats it.
+    if (weatherWarnings) {
+        rememberWeatherAccess()
+        val warning = rememberWeatherWarning()
+        val item = warning?.let { weatherItem(it) }
+        LaunchedEffect(warning) {
+            if (warning == null || item == null) return@LaunchedEffect
+            if (lastWeatherWarning?.let { WeatherWarnings.isSameEvent(it, warning) } == true) return@LaunchedEffect
+            lastWeatherWarning = warning
+            queue += item
         }
     }
 
@@ -523,6 +543,27 @@ private fun Context.toIslandItem(
 private fun Context.toRouteItem(sbn: StatusBarNotification): IslandItem {
     val item = toIslandItem(sbn, IslandIndicator.ROUTE, R.string.nav_navigating)
     return item.withId(ROUTE_ID + RouteStep.id(item.title, item.text))
+}
+
+/** Last one announced; the island comes and goes with the home screen, this doesn't. */
+private var lastWeatherWarning: WeatherWarning? = null
+
+@Composable
+private fun weatherItem(warning: WeatherWarning): IslandItem {
+    val weather by WeatherStore.current.collectAsStateWithLifecycle()
+    return IslandItem(
+        key = "weather",
+        id = "weather:${warning.kind}:${warning.atSeconds}",
+        appName = stringResource(R.string.module_weather),
+        label = stringResource(R.string.island_now),
+        appIcon = null,
+        avatar = null,
+        title = warning.text(),
+        text = listOfNotNull(weather?.city, weather?.updatedText()).joinToString(stringResource(R.string.separator)),
+        picture = null,
+        onOpen = {},
+        indicator = IslandIndicator.NOTIFICATION,
+    )
 }
 
 private fun Context.toIslandItem(track: NowPlaying): IslandItem {
