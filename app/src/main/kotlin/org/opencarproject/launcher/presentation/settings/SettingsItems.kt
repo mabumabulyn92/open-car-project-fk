@@ -93,7 +93,6 @@ class SettingsActions(
     val onSpeedDialPositionChange: (WeatherPosition) -> Unit,
     val onSpeedSceneChange: (Boolean) -> Unit,
     val onRocketKmhChange: (Int) -> Unit,
-    val onSpeedAlertKmhChange: (Int) -> Unit,
     val onUltraTakeoffKmhChange: (Int) -> Unit,
     val onUltraTakeoffTest: () -> Unit,
     val onUiScaleChange: (Float) -> Unit,
@@ -507,23 +506,6 @@ private fun SettingItems.speed(settings: LauncherSettings, actions: SettingsActi
         ) { v -> onChange { it.copy(speedSource = v) } }
     }
     group {
-        // It shows on the speedometer and the scene, and needs a real speed.
-        val shown = settings.speedScene || dial
-        val measured = settings.speedSource == SpeedSource.GPS
-        switch(
-            R.string.settings_speed_alert,
-            if (measured) R.string.settings_speed_alert_desc else R.string.settings_speed_alert_needs_gps,
-            settings.speedAlert && measured,
-            parent = R.string.settings_speed_dial,
-            nested = false,
-            visible = shown,
-            enabled = measured,
-        ) { v -> onChange { it.copy(speedAlert = v) } }
-        item(R.string.settings_speed_alert_from, titleArg = speedUnit, parent = R.string.settings_speed_alert, visible = shown && settings.speedAlert && measured) {
-            SpeedThreshold(R.string.settings_speed_alert_from, settings.speedAlertKmh, settings.speedUnit, actions.onSpeedAlertKmhChange)
-        }
-    }
-    group {
         val glow = settings.motionGlow
         switch(
             R.string.settings_motion_glow, R.string.settings_motion_glow_desc, glow,
@@ -562,6 +544,7 @@ private fun SettingItems.speed(settings: LauncherSettings, actions: SettingsActi
 
 private fun SettingItems.car(settings: LauncherSettings, device: SettingsDevice, nativeAcPopup: Boolean?, actions: SettingsActions, work: SettingsWork) {
     val onChange = actions.onChange
+    group { driverAssists(settings, device, onChange) }
     group { reverseCamera(settings, device, onChange) }
     if (nativeAcPopup != null) {
         group(R.string.settings_climate) {

@@ -113,7 +113,7 @@ object BackupCodec {
     /** The limits the settings screen applies: a zoom of 0 would leave no way to fix it. */
     private fun LauncherSettings.withinLimits() = copy(
         rocketKmh = rocketKmh.coerceIn(RocketKmhRange),
-        speedAlertKmh = speedAlertKmh.coerceIn(RocketKmhRange),
+        assistSpeedLimitKmh = assistSpeedLimitKmh.coerceIn(RocketKmhRange),
         ultraTakeoffKmh = ultraTakeoffKmh.coerceIn(RocketKmhRange),
         uiScale = uiScale.coerceIn(UiScaleRange),
         menuIconScale = menuIconScale.coerceIn(MenuIconScaleRange),

@@ -153,10 +153,9 @@
     <string name="settings_speed_scene">Scène de vitesse</string>
     <string name="settings_speed_scene_desc">Une voiture qui devient fusée quand vous roulez vite. Elle est du côté opposé à la météo.</string>
     <string name="settings_rocket_from">Fusée à partir de (%1$s)</string>
-    <string name="settings_speed_alert">Alerte de vitesse</string>
-    <string name="settings_speed_alert_desc">Le compteur passe au rouge. Il ne connaît pas la limite de la route.</string>
+    <string name="settings_speed_alert">Compteur rouge</string>
+    <string name="settings_speed_alert_desc">Tant que vous dépassez cette vitesse, sur l’écran d’accueil</string>
     <string name="settings_speed_alert_needs_gps">Nécessite la vitesse du GPS : les capteurs ne font que l’estimer.</string>
-    <string name="settings_speed_alert_from">Alerter au-delà de (%1$s)</string>
     <string name="speed_alert_over">Au-delà de la vitesse choisie</string>
     <string name="settings_ultra_takeoff">Décollage à ultra-vitesse</string>
     <string name="settings_ultra_takeoff_desc">Tout l\'écran décolle et affiche votre vitesse en grand quand vous atteignez celle choisie. Touchez pour passer.</string>
@@ -509,4 +508,38 @@
     <string name="color_dark_green">Vert foncé</string>
     <string name="color_dark_red">Rouge foncé</string>
     <string name="color_dark_purple">Violet foncé</string>
+
+    <!-- Driver assists -->
+    <string name="settings_assists">Aides à la conduite</string>
+    <string name="settings_assists_desc">Alertes par-dessus toutes les apps grâce au GPS et aux capteurs de mouvement. Ce sont des aides : elles peuvent se tromper ou manquer quelque chose, fiez-vous toujours à la route.</string>
+    <string name="settings_assist_speed">Alerte de vitesse</string>
+    <string name="settings_assist_speed_desc">Vous avertit si vous restez au-dessus de la vitesse choisie. Elle ne connaît pas la limite de chaque route.</string>
+    <string name="settings_assist_speed_limit">Avertir au-dessus de (%1$s)</string>
+    <string name="settings_assist_break">Faites une pause</string>
+    <string name="settings_assist_break_desc">Après 2 heures au volant sans arrêt de 15 minutes, puis toutes les demi-heures</string>
+    <string name="settings_assist_bump">Ralentisseurs et nids-de-poule</string>
+    <string name="settings_assist_bump_desc">Apprend où ils sont quand vous roulez dessus et vous avertit dès le troisième passage</string>
+    <string name="settings_assist_curve">Virages</string>
+    <string name="settings_assist_curve_desc">Apprend les virages de vos trajets et vous avertit si vous arrivez trop vite pour freiner en douceur</string>
+    <string name="settings_assist_headlights">Feux éteints la nuit</string>
+    <string name="settings_assist_headlights_desc">Uniquement sur les autoradios reliés aux feux de la voiture : fonctionne après les avoir vus allumés une fois</string>
+    <string name="settings_assist_sound">Son à chaque alerte</string>
+    <string name="settings_assist_sound_desc">Un bip court au volume de votre musique</string>
+    <string name="settings_assist_location">Autoriser la position</string>
+    <string name="settings_assist_needs_overlay">Autorisez d\'abord l\'affichage par-dessus les autres apps</string>
+    <string name="settings_assist_forget">Oublier les lieux appris</string>
+    <string name="settings_assist_forgotten">Ralentisseurs et virages appris supprimés</string>
+    <string name="assist_running">Surveille la vitesse et la route. Tout reste sur cet appareil</string>
+    <string name="assist_curve_left">Virage à gauche</string>
+    <string name="assist_curve_right">Virage à droite</string>
+    <string name="assist_curve_detail">Ralentissez à %1$s</string>
+    <string name="assist_bump_title">Ralentisseur ou nid-de-poule</string>
+    <string name="assist_bump_detail">Juste devant : ralentissez</string>
+    <string name="assist_speed_title">Ralentissez</string>
+    <string name="assist_speed_detail">Vous dépassez %1$s</string>
+    <string name="assist_headlights_title">Allumez vos feux</string>
+    <string name="assist_headlights_detail">Il fait nuit et ils sont éteints</string>
+    <string name="assist_break_title">C\'est l\'heure d\'une pause</string>
+    <string name="assist_break_detail">%1$d h %2$d min au volant</string>
+    <string name="assist_speed_value">%1$d %2$s</string>
 </resources>

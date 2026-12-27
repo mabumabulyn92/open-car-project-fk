@@ -68,7 +68,7 @@ fun rememberVehicleSpeed(source: SpeedSource): VehicleSpeed {
  * sensors only tell slow from fast.
  */
 val LauncherSettings.activeSpeedAlertKmh: Int?
-    get() = speedAlertKmh.takeIf { speedAlert && speedSource == SpeedSource.GPS }
+    get() = assistSpeedLimitKmh.takeIf { speedAlert && speedSource == SpeedSource.GPS }
 
 /** Whether the driver is over [limitKmh] (see [SpeedAlert]); it watches nothing while slower or hidden. */
 @Composable

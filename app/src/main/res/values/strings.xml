@@ -165,10 +165,9 @@
     <string name="settings_speed_scene">Speed scene</string>
     <string name="settings_speed_scene_desc">A car that turns into a rocket when you go fast. It sits opposite the weather.</string>
     <string name="settings_rocket_from">Rocket from (%1$s)</string>
-    <string name="settings_speed_alert">Speed alert</string>
-    <string name="settings_speed_alert_desc">Turns the speedometer red. It doesn’t know the road’s limit.</string>
+    <string name="settings_speed_alert">Red speedometer</string>
+    <string name="settings_speed_alert_desc">While you are above that speed, on the home screen</string>
     <string name="settings_speed_alert_needs_gps">Needs the speed from GPS: the sensors only estimate it.</string>
-    <string name="settings_speed_alert_from">Alert over (%1$s)</string>
     <string name="speed_alert_over">Over your chosen speed</string>
     <string name="settings_ultra_takeoff">Takeoff at ultra speed</string>
     <string name="settings_ultra_takeoff_desc">The whole screen takes off and shows your speed in big numbers when you reach the speed you choose. Tap to skip it.</string>
@@ -540,4 +539,38 @@
     <string name="color_dark_green">Dark green</string>
     <string name="color_dark_red">Dark red</string>
     <string name="color_dark_purple">Dark purple</string>
+
+    <!-- Driver assists -->
+    <string name="settings_assists">Driver assists</string>
+    <string name="settings_assists_desc">Alerts over any app from your GPS and motion sensors. They are an aid: they can miss things or be wrong, so always go by the road.</string>
+    <string name="settings_assist_speed">Speed alert</string>
+    <string name="settings_assist_speed_desc">Warns you when you stay above the speed you choose. It doesn\'t know the limit of each road.</string>
+    <string name="settings_assist_speed_limit">Warn above (%1$s)</string>
+    <string name="settings_assist_break">Take a break</string>
+    <string name="settings_assist_break_desc">After 2 hours at the wheel without a 15-minute stop, and every half hour after that</string>
+    <string name="settings_assist_bump">Speed bumps and potholes</string>
+    <string name="settings_assist_bump_desc">Learns where they are as you drive over them and warns you from the third time you pass</string>
+    <string name="settings_assist_curve">Curves</string>
+    <string name="settings_assist_curve_desc">Learns the curves on your routes and warns you if you reach one too fast to brake gently</string>
+    <string name="settings_assist_headlights">Lights off at night</string>
+    <string name="settings_assist_headlights_desc">Only on units connected to the car\'s lights: it starts working once it has seen them on</string>
+    <string name="settings_assist_sound">Sound with each alert</string>
+    <string name="settings_assist_sound_desc">A short tone at your music volume</string>
+    <string name="settings_assist_location">Allow location</string>
+    <string name="settings_assist_needs_overlay">Allow displaying over other apps first</string>
+    <string name="settings_assist_forget">Forget learned places</string>
+    <string name="settings_assist_forgotten">Learned speed bumps and curves deleted</string>
+    <string name="assist_running">Watching speed and road. Everything stays on this device</string>
+    <string name="assist_curve_left">Curve to the left</string>
+    <string name="assist_curve_right">Curve to the right</string>
+    <string name="assist_curve_detail">Slow down to %1$s</string>
+    <string name="assist_bump_title">Speed bump or pothole</string>
+    <string name="assist_bump_detail">Coming up: slow down</string>
+    <string name="assist_speed_title">Slow down</string>
+    <string name="assist_speed_detail">You are above %1$s</string>
+    <string name="assist_headlights_title">Turn on your lights</string>
+    <string name="assist_headlights_detail">It is dark and they are off</string>
+    <string name="assist_break_title">Time for a break</string>
+    <string name="assist_break_detail">%1$d h %2$d min at the wheel</string>
+    <string name="assist_speed_value">%1$d %2$s</string>
 </resources>

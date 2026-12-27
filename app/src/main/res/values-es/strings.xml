@@ -153,10 +153,9 @@
     <string name="settings_speed_scene">Escena de velocidad</string>
     <string name="settings_speed_scene_desc">Un coche que se vuelve cohete al ir rápido. Va del lado contrario al clima.</string>
     <string name="settings_rocket_from">Cohete desde (%1$s)</string>
-    <string name="settings_speed_alert">Alerta de velocidad</string>
-    <string name="settings_speed_alert_desc">Pone rojo el velocímetro. No conoce el límite de la vía.</string>
+    <string name="settings_speed_alert">Velocímetro en rojo</string>
+    <string name="settings_speed_alert_desc">Mientras vayas por encima de esa velocidad, en la pantalla de inicio</string>
     <string name="settings_speed_alert_needs_gps">Necesita la velocidad del GPS: los sensores solo la estiman.</string>
-    <string name="settings_speed_alert_from">Avisar al pasar de (%1$s)</string>
     <string name="speed_alert_over">Por encima de la velocidad que elegiste</string>
     <string name="settings_ultra_takeoff">Despegue a velocidad ultra</string>
     <string name="settings_ultra_takeoff_desc">Toda la pantalla despega y muestra tu velocidad en grande al llegar a la que elijas. Toca para saltarlo.</string>
@@ -509,4 +508,38 @@
     <string name="color_dark_green">Verde oscuro</string>
     <string name="color_dark_red">Rojo oscuro</string>
     <string name="color_dark_purple">Morado oscuro</string>
+
+    <!-- Driver assists -->
+    <string name="settings_assists">Asistencias de conducción</string>
+    <string name="settings_assists_desc">Avisos sobre cualquier app con tu GPS y los sensores de movimiento. Son una ayuda: pueden fallar u omitir algo, guíate siempre por el camino.</string>
+    <string name="settings_assist_speed">Aviso de velocidad</string>
+    <string name="settings_assist_speed_desc">Te avisa si te mantienes por encima de la velocidad que elijas. No conoce el límite de cada vía.</string>
+    <string name="settings_assist_speed_limit">Avisar por encima de (%1$s)</string>
+    <string name="settings_assist_break">Tómate un descanso</string>
+    <string name="settings_assist_break_desc">Tras 2 horas al volante sin una parada de 15 minutos, y cada media hora después</string>
+    <string name="settings_assist_bump">Topes y baches</string>
+    <string name="settings_assist_bump_desc">Aprende dónde están cuando pasas por ellos y te avisa a partir de la tercera vez</string>
+    <string name="settings_assist_curve">Curvas</string>
+    <string name="settings_assist_curve_desc">Aprende las curvas de tus rutas y te avisa si llegas demasiado rápido para frenar con suavidad</string>
+    <string name="settings_assist_headlights">Luces apagadas de noche</string>
+    <string name="settings_assist_headlights_desc">Solo en equipos conectados a las luces del auto: empieza a funcionar cuando las ha visto encendidas</string>
+    <string name="settings_assist_sound">Sonido en cada aviso</string>
+    <string name="settings_assist_sound_desc">Un tono corto al volumen de tu música</string>
+    <string name="settings_assist_location">Permitir ubicación</string>
+    <string name="settings_assist_needs_overlay">Primero permite mostrar sobre otras apps</string>
+    <string name="settings_assist_forget">Olvidar lugares aprendidos</string>
+    <string name="settings_assist_forgotten">Topes y curvas aprendidos borrados</string>
+    <string name="assist_running">Atento a la velocidad y el camino. Todo se queda en este equipo</string>
+    <string name="assist_curve_left">Curva a la izquierda</string>
+    <string name="assist_curve_right">Curva a la derecha</string>
+    <string name="assist_curve_detail">Baja a %1$s</string>
+    <string name="assist_bump_title">Tope o bache</string>
+    <string name="assist_bump_detail">Ya viene: baja la velocidad</string>
+    <string name="assist_speed_title">Baja la velocidad</string>
+    <string name="assist_speed_detail">Vas a más de %1$s</string>
+    <string name="assist_headlights_title">Enciende las luces</string>
+    <string name="assist_headlights_detail">Está oscuro y van apagadas</string>
+    <string name="assist_break_title">Hora de un descanso</string>
+    <string name="assist_break_detail">%1$d h %2$d min al volante</string>
+    <string name="assist_speed_value">%1$d %2$s</string>
 </resources>

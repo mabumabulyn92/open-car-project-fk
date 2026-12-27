@@ -10,6 +10,7 @@ import org.opencarproject.launcher.presentation.reverse.ReverseOverlay
 import org.opencarproject.launcher.presentation.update.UpdateNotifier
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
 import org.opencarproject.launcher.presentation.widget.DoorOverlay
+import org.opencarproject.launcher.presentation.assist.DriverAssists
 import org.opencarproject.launcher.presentation.widget.NativeAcPopupGuard
 import org.opencarproject.launcher.presentation.widget.StartupOverlay
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
@@ -35,6 +36,7 @@ class LauncherApp : Application() {
             DoorOverlay.apply(this@LauncherApp, it)
             VolumeOverlay.apply(this@LauncherApp, it)
             StartupOverlay.apply(this@LauncherApp, it)
+            DriverAssists.apply(this@LauncherApp, it)
             UpdateNotifier.apply(this@LauncherApp, it)
         } }
     }

@@ -22,6 +22,7 @@ import kotlinx.coroutines.withContext
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.pure.AppVersion
 import org.opencarproject.launcher.data.source.AppRelease
+import org.opencarproject.launcher.data.source.DriveReader
 import org.opencarproject.launcher.data.source.PhoneLinkSource
 import org.opencarproject.launcher.data.source.StartupMediaSource
 import org.opencarproject.launcher.data.source.UpdateSource
@@ -38,6 +39,7 @@ class SettingsDevice(
     /** The head unit says whether the headlights are on. */
     val reportsHeadlights: Boolean = false,
     val cameraIds: List<String> = emptyList(),
+    val hasAccelerometer: Boolean = false,
     /** Installed version of the launcher. */
     val version: String = "",
 ) {
@@ -49,6 +51,7 @@ class SettingsDevice(
                 hasZLink = context.packageManager.getLaunchIntentForPackage(PhoneLinkSource.ZLINK) != null,
                 reportsHeadlights = VehicleSignals.reportsHeadlights(),
                 cameraIds = runCatching { context.getSystemService(CameraManager::class.java).cameraIdList.toList() }.getOrDefault(emptyList()),
+                hasAccelerometer = DriveReader.hasAccelerometer(context),
                 version = UpdateSource.currentVersion(context),
             )
         }

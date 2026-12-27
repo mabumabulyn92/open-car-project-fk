@@ -554,7 +554,6 @@ fun LauncherScreen(
                         onSpeedDialPositionChange = viewModel::onSpeedDialPositionChange,
                         onSpeedSceneChange = viewModel::onSpeedSceneChange,
                         onRocketKmhChange = viewModel::onRocketKmhChange,
-                        onSpeedAlertKmhChange = viewModel::onSpeedAlertKmhChange,
                         onUltraTakeoffKmhChange = viewModel::onUltraTakeoffKmhChange,
                         onUltraTakeoffTest = {
                             // Unlike the glow's demo, it lands on the home screen, not back in settings.

@@ -423,7 +423,6 @@ class LauncherViewModel(
 
     fun onRocketKmhChange(kmh: Int) = onSettingsChange { it.copy(rocketKmh = kmh.coerceIn(RocketKmhRange)) }
 
-    fun onSpeedAlertKmhChange(kmh: Int) = onSettingsChange { it.copy(speedAlertKmh = kmh.coerceIn(RocketKmhRange)) }
 
     fun onUltraTakeoffKmhChange(kmh: Int) = onSettingsChange { it.copy(ultraTakeoffKmh = kmh.coerceIn(RocketKmhRange)) }
 
