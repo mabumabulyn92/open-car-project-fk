@@ -8,6 +8,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.39.0] - 2026-12-27
 
+Published together with 0.34.0 to 0.38.0, which have no download of their own. New since 0.33.0:
+
+- **0.34.0:** day / night theme that follows the sun and the headlights
+- **0.35.0:** red speedometer above the speed you choose
+- **0.36.0:** rain and ice warnings, and a weather card with the next hours
+- **0.37.0:** backup and restore to a file
+- **0.38.0:** volume limit and music when the car starts
+- **0.39.0:** shortcuts to screens inside apps
+
 ### Added
 
 - **Shortcuts to screens inside apps:** "Add to desktop" has **App screens**, to put a card that opens, for
@@ -25,7 +34,7 @@ Each shortcut has the name you give it and opens that screen directly.
 
 ![Home screen with a shortcut to the offline maps of the demo app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.39.0/shortcut.png)
 
-## [0.38.0] - 2026-12-27
+## 0.38.0 - 2026-12-27
 
 ### Added
 
@@ -44,7 +53,7 @@ You choose the highest volume, and Settings says whether this head unit lets the
 
 ![Settings to limit the volume and play the music when the car starts](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.38.0/settings.png)
 
-## [0.37.0] - 2026-12-27
+## 0.37.0 - 2026-12-27
 
 ### Added
 
@@ -64,7 +73,7 @@ Widgets that need Android's permission keep their place and come back with a tap
 
 ![Home screen after a restore with a widget waiting for a tap](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/pending-widget.png)
 
-## [0.36.0] - 2026-12-27
+## 0.36.0 - 2026-12-27
 
 ### Added
 
@@ -84,7 +93,7 @@ Widgets that need Android's permission keep their place and come back with a tap
 |---|---|
 | ![Weather card with the next hours and rain coming](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/weather-card.png) | ![Island and weather pill announcing possible ice](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/ice-warning.png) |
 
-## [0.35.0] - 2026-12-27
+## 0.35.0 - 2026-12-27
 
 ### Added
 
@@ -111,7 +120,7 @@ Both are in Settings → Car, with one speed.
 
 ![Driver assists in settings with the speed alert and the red speedometer on](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert-settings.png)
 
-## [0.34.0] - 2026-12-27
+## 0.34.0 - 2026-12-27
 
 ### Added
 
@@ -1205,12 +1214,7 @@ First public release.
   builds.
 
 [Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.39.0...develop
-[0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.38.0...v0.39.0
-[0.38.0]: https://github.com/maldos23/open-car-project/compare/v0.37.0...v0.38.0
-[0.37.0]: https://github.com/maldos23/open-car-project/compare/v0.36.0...v0.37.0
-[0.36.0]: https://github.com/maldos23/open-car-project/compare/v0.35.0...v0.36.0
-[0.35.0]: https://github.com/maldos23/open-car-project/compare/v0.34.0...v0.35.0
-[0.34.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.34.0
+[0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.39.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/maldos23/open-car-project/compare/v0.30.0...v0.31.0
