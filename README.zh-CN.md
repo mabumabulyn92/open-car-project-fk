@@ -20,7 +20,7 @@
 <p align="center">
   <img src="docs/screenshots/motion-glow-turn.png" width="32%" alt="左转时的运动光效">
   <img src="docs/screenshots/notification-bubble.png" width="32%" alt="通知气泡">
-  <img src="docs/screenshots/settings.png" width="32%" alt="设置：语言与缩放">
+  <img src="docs/screenshots/settings.png" width="32%" alt="按分类整理的设置，带搜索框">
 </p>
 
 ## 功能

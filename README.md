@@ -27,7 +27,7 @@ Built with **Kotlin + Jetpack Compose (Material 3)**, native Android APIs (`AppW
 <p align="center">
   <img src="docs/screenshots/motion-glow-turn.png" width="32%" alt="Motion glow in a left turn">
   <img src="docs/screenshots/notification-bubble.png" width="32%" alt="Notification bubble">
-  <img src="docs/screenshots/settings.png" width="32%" alt="Settings: language and zoom">
+  <img src="docs/screenshots/settings.png" width="32%" alt="Settings by category, with a search box">
 </p>
 
 ## Features

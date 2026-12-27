@@ -30,7 +30,7 @@ de Clean Architecture.
 <p align="center">
   <img src="docs/screenshots/motion-glow-turn.png" width="32%" alt="Brillo de movimiento en una vuelta a la izquierda">
   <img src="docs/screenshots/notification-bubble.png" width="32%" alt="Burbuja de notificaciones">
-  <img src="docs/screenshots/settings.png" width="32%" alt="Configuración: idioma y zoom">
+  <img src="docs/screenshots/settings.png" width="32%" alt="Ajustes por categorías, con buscador">
 </p>
 
 ## Funciones
