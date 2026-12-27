@@ -1,6 +1,8 @@
 package org.opencarproject.launcher.presentation
 
 import org.opencarproject.launcher.domain.usecase.ReleaseRemovedWidgets
+import org.opencarproject.launcher.domain.usecase.RebindWidget
+import org.opencarproject.launcher.domain.usecase.RestoreBackup
 import org.opencarproject.launcher.domain.usecase.RestoreItem
 import org.opencarproject.launcher.domain.usecase.UpdateSettings
 import org.opencarproject.launcher.domain.usecase.ObserveSettings
@@ -71,6 +73,7 @@ private class FakeWidgetHost : WidgetHostGateway {
     private var nextId = 100
     override fun allocateAppWidgetId(): Int = nextId++
     override fun bindWidgetIfAllowed(appWidgetId: Int, provider: String): Boolean = true
+    override fun isBound(appWidgetId: Int, provider: String): Boolean = true
     override fun deleteWidget(appWidgetId: Int) = Unit
     override fun launchApp(component: String) = true
     override fun launchAssistant() = Unit
@@ -180,6 +183,8 @@ class DragGestureTest {
             observeSettings = ObserveSettings(settingsRepo),
             updateSettings = UpdateSettings(settingsRepo),
             changeGridSize = ChangeGridSize(layoutRepo),
+            rebindWidget = RebindWidget(host, layoutRepo),
+            restoreBackup = RestoreBackup(host, layoutRepo, settingsRepo),
         )
     }
 }

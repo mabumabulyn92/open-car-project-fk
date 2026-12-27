@@ -212,18 +212,33 @@ object MediaSessionSource {
      * Apps without a media-button receiver are just opened.
      */
     fun play(context: Context) {
-        controller?.let { return it.transportControls.play() }
+        if (resume(context)) return
         val pkg = last?.packageName ?: return
-        val button = Intent(Intent.ACTION_MEDIA_BUTTON).setPackage(pkg)
-        if (context.packageManager.queryBroadcastReceivers(button, 0).isEmpty()) {
-            context.packageManager.getLaunchIntentForPackage(pkg)?.let {
-                runCatching { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            }
-            return
+        context.packageManager.getLaunchIntentForPackage(pkg)?.let {
+            runCatching { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
+    }
+
+    /** Whether [resume] has something to play: it never opens an app over what the driver is looking at. */
+    fun canResume(context: Context): Boolean = controller != null || mediaButton(context) != null
+
+    /** Like [play], but false instead of opening an app that can't be woken up in the background. */
+    fun resume(context: Context): Boolean {
+        controller?.let {
+            it.transportControls.play()
+            return true
+        }
+        val button = mediaButton(context) ?: return false
         for (action in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
             context.sendBroadcast(Intent(button).putExtra(Intent.EXTRA_KEY_EVENT, KeyEvent(action, KeyEvent.KEYCODE_MEDIA_PLAY)))
         }
+        return true
+    }
+
+    /** The button press the app of the remembered track listens to; null without a track or such an app. */
+    private fun mediaButton(context: Context): Intent? {
+        val button = Intent(Intent.ACTION_MEDIA_BUTTON).setPackage(lastTrack()?.packageName ?: return null)
+        return button.takeIf { context.packageManager.queryBroadcastReceivers(it, 0).isNotEmpty() }
     }
 
     /** The track last seen playing, persisted in the app's data so it survives restarts and updates. */

@@ -5,6 +5,9 @@ import org.opencarproject.launcher.core.model.WeatherCondition
 /** Maps the WMO codes returned by Open-Meteo (`weather_code`) to a condition. */
 object WeatherCodes {
 
+    /** Freezing drizzle and freezing rain. */
+    fun isFreezing(wmoCode: Int): Boolean = wmoCode in setOf(56, 57, 66, 67)
+
     fun condition(wmoCode: Int): WeatherCondition = when (wmoCode) {
         0 -> WeatherCondition.CLEAR
         1, 2 -> WeatherCondition.PARTLY_CLOUDY

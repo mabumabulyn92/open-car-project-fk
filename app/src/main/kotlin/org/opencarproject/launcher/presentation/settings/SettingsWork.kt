@@ -26,6 +26,7 @@ import org.opencarproject.launcher.data.source.DriveReader
 import org.opencarproject.launcher.data.source.PhoneLinkSource
 import org.opencarproject.launcher.data.source.StartupMediaSource
 import org.opencarproject.launcher.data.source.UpdateSource
+import org.opencarproject.launcher.data.source.VehicleSignals
 import org.opencarproject.launcher.presentation.navbar.NavBarService
 import org.opencarproject.launcher.presentation.navbar.RootResult
 import org.opencarproject.launcher.presentation.widget.installedNavigationApps
@@ -35,6 +36,8 @@ class SettingsDevice(
     /** Package and name of each navigation app. */
     val navApps: List<Pair<String, String>> = emptyList(),
     val hasZLink: Boolean = false,
+    /** The head unit says whether the headlights are on. */
+    val reportsHeadlights: Boolean = false,
     val cameraIds: List<String> = emptyList(),
     val hasAccelerometer: Boolean = false,
     /** Installed version of the launcher. */
@@ -46,6 +49,7 @@ class SettingsDevice(
             SettingsDevice(
                 navApps = runCatching { context.installedNavigationApps().map { it.packageName to it.label } }.getOrDefault(emptyList()),
                 hasZLink = context.packageManager.getLaunchIntentForPackage(PhoneLinkSource.ZLINK) != null,
+                reportsHeadlights = VehicleSignals.reportsHeadlights(),
                 cameraIds = runCatching { context.getSystemService(CameraManager::class.java).cameraIdList.toList() }.getOrDefault(emptyList()),
                 hasAccelerometer = DriveReader.hasAccelerometer(context),
                 version = UpdateSource.currentVersion(context),
@@ -59,7 +63,7 @@ class SettingsDevice(
  * scrolling away or opening another category doesn't cancel a download; closing the settings does.
  */
 @Stable
-internal class SettingsWork(private val context: Context, private val scope: CoroutineScope) {
+internal class SettingsWork(private val context: Context, val scope: CoroutineScope) {
 
     // ---- Updates ----
 

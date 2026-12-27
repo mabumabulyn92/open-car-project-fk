@@ -81,6 +81,12 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING
 adb shell settings put secure enabled_accessibility_services $P/$P.presentation.navbar.NavBarService
 ```
 
+Weather pill, card and warnings, without internet (`rain`, `ice` or `clear`; a real fetch replaces it):
+
+```bash
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_WEATHER --es kind rain --ei ageMinutes 5
+```
+
 ## Notifications
 
 ```bash

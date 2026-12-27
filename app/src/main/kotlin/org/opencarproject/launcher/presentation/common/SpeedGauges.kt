@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.SpeedDialStyle
 import org.opencarproject.launcher.core.pure.DialMath
@@ -71,6 +72,9 @@ internal fun gaugeWidth(style: SpeedDialStyle): Float? = when (style) {
 
 /** Rectangular gauges need room at the scene's rounded end, which would clip their corners. */
 internal fun isBoxyGauge(style: SpeedDialStyle): Boolean = (gaugeWidth(style) ?: 0f) > DesignHeight
+
+/** Corner of the alert outline: round for the circular gauges and the inline pill. */
+internal fun gaugeCorner(style: SpeedDialStyle): Dp = if (isBoxyGauge(style)) 12.dp else SceneHeight / 2
 
 /**
  * Speedometer drawn entirely on a Canvas in one of the gauge styles. The scale's red zone starts at

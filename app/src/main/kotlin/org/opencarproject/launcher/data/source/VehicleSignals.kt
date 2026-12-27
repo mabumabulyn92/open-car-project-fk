@@ -16,13 +16,20 @@ import kotlinx.coroutines.flow.flowOn
  */
 object VehicleSignals {
 
+    private const val HEADLIGHTS = "sys.qf.vehicle.headlight_state"
+
+    /** Whether this head unit reports the headlights at all; elsewhere [headlightsOn] is always false. */
+    fun reportsHeadlights(): Boolean = systemProperty(HEADLIGHTS) in setOf("true", "false")
+
+    fun headlightsOn(): Boolean = systemProperty(HEADLIGHTS) == "true"
+
     data class State(val headlights: Boolean = false, val reverse: Boolean = false)
 
     fun observe(): Flow<State> = flow {
         while (true) {
             emit(
                 State(
-                    headlights = systemProperty("sys.qf.vehicle.headlight_state") == "true",
+                    headlights = headlightsOn(),
                     reverse = systemProperty("sys.qf.backcar_state") == "true",
                 ),
             )

@@ -27,7 +27,9 @@ import org.opencarproject.launcher.domain.usecase.LoadLayout
 import org.opencarproject.launcher.domain.usecase.MoveItem
 import org.opencarproject.launcher.domain.usecase.ObserveCatalog
 import org.opencarproject.launcher.domain.usecase.ObserveSettings
+import org.opencarproject.launcher.domain.usecase.RebindWidget
 import org.opencarproject.launcher.domain.usecase.RemoveItem
+import org.opencarproject.launcher.domain.usecase.RestoreBackup
 import org.opencarproject.launcher.domain.usecase.ResizeItem
 import org.opencarproject.launcher.domain.usecase.UpdateSettings
 import kotlinx.coroutines.Dispatchers
@@ -68,6 +70,7 @@ private const val GONE = "pkg/gone"
 private open class NoopHost : WidgetHostGateway {
     override fun allocateAppWidgetId() = 1
     override fun bindWidgetIfAllowed(appWidgetId: Int, provider: String) = true
+    override fun isBound(appWidgetId: Int, provider: String) = false
     override fun deleteWidget(appWidgetId: Int) = Unit
     override fun launchApp(component: String) = component != GONE
     override fun launchAssistant() = Unit
@@ -285,6 +288,24 @@ class LauncherViewModelTest {
         assertEquals(1, vm.removals.value.size)
     }
 
+    @Test
+    fun `a widget restored without its permission is added in its card once the user allows it`() = runTest(dispatcher) {
+        val pending = widget(-1, 2).copy(id = "widget-pending-0")
+        val repo = SlowLayoutRepository(LayoutDefinition(items = listOf(app("a", 0), pending)))
+        val asks = object : NoopHost() { override fun bindWidgetIfAllowed(appWidgetId: Int, provider: String) = false }
+        val vm = viewModel(repo, host = asks)
+        advanceUntilIdle()
+
+        vm.onTapItem(pending)
+        advanceUntilIdle()
+        assertEquals(-1, repo.state.value.items[1].widgetId)
+
+        vm.onWidgetPicked(1, pending.componentKey)
+        advanceUntilIdle()
+        assertEquals(1, repo.state.value.items[1].widgetId)
+        assertEquals(pending.cell, repo.state.value.items[1].cell)
+    }
+
     private fun widget(id: Int, column: Int) = app("w", column).copy(id = "widget-$id", kind = CatalogItemKind.WIDGET, widgetId = id)
 
     private fun viewModel(
@@ -308,6 +329,8 @@ class LauncherViewModelTest {
             deleteWidgetId = DeleteWidgetId(NoopHost),
             removeItem = RemoveItem(repo),
             restoreItem = RestoreItem(repo),
+            rebindWidget = RebindWidget(host, repo),
+            restoreBackup = RestoreBackup(host, repo, settings),
             releaseRemovedWidgets = ReleaseRemovedWidgets(host, repo),
             moveItem = MoveItem(repo),
             resizeItem = ResizeItem(repo),

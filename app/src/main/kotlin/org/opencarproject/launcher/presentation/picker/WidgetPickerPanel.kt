@@ -1,7 +1,5 @@
 package org.opencarproject.launcher.presentation.picker
 
-import org.opencarproject.launcher.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -19,13 +18,14 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.AcUnit
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -33,13 +33,20 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.CatalogItem
 import org.opencarproject.launcher.core.model.CatalogItemKind
 import org.opencarproject.launcher.presentation.common.rememberAppIcon
@@ -61,6 +68,13 @@ fun WidgetPickerPanel(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         tonalElevation = 6.dp,
     ) {
+        var pickingScreen by rememberSaveable { mutableStateOf(false) }
+        if (pickingScreen) {
+            Box(Modifier.fillMaxSize().padding(18.dp)) {
+                AppScreensPicker(catalog, onSelect, onBack = { pickingScreen = false }, onClose = onClose)
+            }
+            return@Surface
+        }
         Column(Modifier.fillMaxSize().padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -69,6 +83,9 @@ fun WidgetPickerPanel(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.weight(1f))
+                TextButton(onClick = { pickingScreen = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.screens_open))
+                }
                 IconButton(onClick = onClose) {
                     Icon(imageVector = Icons.Rounded.Close, contentDescription = stringResource(R.string.close))
                 }
@@ -83,17 +100,22 @@ fun WidgetPickerPanel(
                     )
                 }
             } else {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(4),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.fillMaxSize(),
-                ) {
-                    items(catalog, key = { it.key }) { item ->
-                        CatalogTile(item = item, onClick = { onSelect(item) })
-                    }
-                }
+                CatalogGrid(catalog, onSelect)
             }
+        }
+    }
+}
+
+@Composable
+internal fun CatalogGrid(items: List<CatalogItem>, onSelect: (CatalogItem) -> Unit, modifier: Modifier = Modifier) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(4),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = modifier.fillMaxSize(),
+    ) {
+        items(items, key = { it.key }) { item ->
+            CatalogTile(item = item, onClick = { onSelect(item) })
         }
     }
 }
@@ -108,6 +130,7 @@ private fun CatalogTile(item: CatalogItem, onClick: () -> Unit) {
         CatalogItemKind.NOTIFICATIONS -> stringResource(R.string.notifications)
         CatalogItemKind.CLIMATE -> stringResource(R.string.module_climate)
         CatalogItemKind.EMBEDDED_MAP -> stringResource(R.string.module_embedded_map)
+        CatalogItemKind.WEATHER -> stringResource(R.string.module_weather)
         else -> item.title
     }
     val appIcon = if (item.kind == CatalogItemKind.APP) rememberAppIcon(item.key) else null
@@ -138,6 +161,7 @@ private fun CatalogTile(item: CatalogItem, onClick: () -> Unit) {
                         CatalogItemKind.NOTIFICATIONS -> Icons.Rounded.Notifications
                         CatalogItemKind.CLIMATE -> Icons.Rounded.AcUnit
                         CatalogItemKind.EMBEDDED_MAP -> Icons.Rounded.Map
+                        CatalogItemKind.WEATHER -> Icons.Rounded.WbSunny
                         CatalogItemKind.WIDGET -> Icons.Rounded.Widgets
                         else -> Icons.Rounded.Apps
                     },

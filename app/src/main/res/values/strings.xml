@@ -55,6 +55,7 @@
     <string name="app_missing">App not available</string>
     <string name="app_missing_desc">It may have been uninstalled or disabled. Remove its shortcuts from the home screen and the bar?</string>
     <string name="app_missing_remove">Remove</string>
+    <string name="widget_add_again">Tap to add it again</string>
     <!-- Shown in the speedometer when location permission is missing; tap to grant it. -->
     <string name="speed_needs_gps">GPS</string>
     <!-- Speed and its unit, read aloud by screen readers. -->
@@ -80,6 +81,15 @@
 
     <!-- Widget picker -->
     <string name="picker_title">Add to desktop</string>
+    <string name="screens_open">App screens</string>
+    <string name="screens_pick_app">Shortcut to a screen inside which app?</string>
+    <string name="screens_of">Screens in %1$s</string>
+    <string name="screens_hint">Try a screen before adding it: some only work when opened from inside the app.</string>
+    <string name="screens_none">This app doesn’t let other apps open any of its screens</string>
+    <string name="screens_failed">Can’t be opened</string>
+    <string name="screens_try">Try</string>
+    <string name="screens_add">Add</string>
+    <string name="screens_name">Name of the shortcut</string>
     <string name="picker_empty">No items available</string>
 
     <!-- Settings -->
@@ -91,6 +101,10 @@
     <string name="settings_theme">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="theme_auto">Day / night</string>
+    <string name="settings_theme_auto_note">Dark from sunset to sunrise where you are, even offline. Without a location, from 7 pm to 7 am.</string>
+    <string name="settings_theme_headlights">Dark with the headlights on</string>
+    <string name="settings_theme_headlights_desc">Turn it off if your car always drives with its lights on.</string>
     <string name="settings_accent">Accent color</string>
     <string name="accent_blue">Blue</string>
     <string name="accent_teal">Teal</string>
@@ -115,6 +129,8 @@
     <string name="position_center">Center</string>
     <string name="position_right">Right</string>
     <string name="settings_weather_center_unavailable">Center isn\'t available while the speed scene is on.</string>
+    <string name="settings_weather_warnings">Rain and ice warnings</string>
+    <string name="settings_weather_warnings_desc">Rain, snow or possible ice in the next 3 hours. No warning doesn’t mean the road is clear.</string>
     <string name="settings_speed_source">Speed source</string>
     <string name="speed_source_gps">GPS (accurate)</string>
     <string name="speed_source_sensors">Sensors (approximate)</string>
@@ -158,6 +174,10 @@
     <string name="settings_speed_scene">Speed scene</string>
     <string name="settings_speed_scene_desc">A car that turns into a rocket when you go fast. It sits opposite the weather.</string>
     <string name="settings_rocket_from">Rocket from (%1$s)</string>
+    <string name="settings_speed_alert">Red speedometer</string>
+    <string name="settings_speed_alert_desc">While you are above that speed, on the home screen</string>
+    <string name="settings_speed_alert_needs_gps">Needs the speed from GPS: the sensors only estimate it.</string>
+    <string name="speed_alert_over">Over your chosen speed</string>
     <string name="settings_ultra_takeoff">Takeoff at ultra speed</string>
     <string name="settings_ultra_takeoff_desc">The whole screen takes off and shows your speed in big numbers when you reach the speed you choose. Tap to skip it.</string>
     <string name="settings_ultra_takeoff_from">Take off from (%1$s)</string>
@@ -311,6 +331,12 @@
     <string name="weather_snow">Snow</string>
     <string name="weather_thunderstorm">Thunderstorm</string>
     <string name="weather_unknown">Weather</string>
+    <string name="weather_possible_ice">Possible ice</string>
+    <string name="weather_warning_soon">%1$s soon</string>
+    <string name="weather_warning_in">%1$s in about %2$d h</string>
+    <string name="weather_chance">%1$d %%</string>
+    <string name="weather_updated">%1$s · Open-Meteo</string>
+    <string name="module_weather">Weather</string>
 
     <!-- Hotspot -->
     <string name="hotspot_active">Hotspot on</string>
@@ -397,6 +423,27 @@
     <string name="settings_updates">Updates</string>
     <string name="settings_updates_version">Installed version %1$s</string>
     <string name="settings_updates_keep">Updating keeps your settings and layout.</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_backup_desc">Home screen, shortcuts and settings in one file. It doesn’t include places, trips or accounts.</string>
+    <string name="backup_moving">Available when the car is stopped.</string>
+    <string name="backup_save">Save to a file</string>
+    <string name="backup_restore">Restore from a file</string>
+    <string name="backup_undo">Undo the restore</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_saved_in">Saved in %1$s. Copy it somewhere else: it is deleted if the launcher is uninstalled.</string>
+    <string name="backup_save_error">It couldn’t be saved. Nothing has changed.</string>
+    <string name="backup_none">There are no backups. Put the file in %1$s and try again.</string>
+    <string name="backup_unreadable">That file isn’t a backup of this launcher, or it is damaged.</string>
+    <string name="backup_newer">The backup is from a newer version. Update the launcher first.</string>
+    <string name="backup_restored">Restored.</string>
+    <string name="backup_undone">Everything is as it was.</string>
+    <plurals name="backup_cards">
+        <item quantity="one">%1$d card</item>
+        <item quantity="other">%1$d cards</item>
+    </plurals>
+    <string name="backup_confirm">Replace the home screen and settings?</string>
+    <string name="backup_confirm_desc">You can undo it afterwards. Some widgets will need a tap to be added again.</string>
+    <string name="backup_replace">Replace</string>
     <string name="settings_updates_check">Check for updates</string>
     <string name="settings_updates_checking">Checking…</string>
     <string name="settings_updates_latest">You have the latest version</string>
@@ -435,6 +482,23 @@
     <string name="startup_custom_change">Change file</string>
     <string name="startup_custom_error">That file can\'t be used. Choose a video or a picture.</string>
     <string name="startup_skip">Skip the startup animation</string>
+    <string name="settings_wake">When the car starts</string>
+    <string name="settings_wake_volume">Limit the volume</string>
+    <string name="settings_wake_volume_desc">Lowers it if it was left louder. It never raises it.</string>
+    <string name="settings_wake_volume_max">Highest volume at start</string>
+    <string name="settings_wake_music">Play the music</string>
+    <string name="settings_wake_music_desc">Goes on where it was, unless you cancel. Only apps that can play without opening.</string>
+    <string name="settings_wake_check">Start detection</string>
+    <string name="wake_none">No start noticed yet. Turn the car off for more than 5 minutes, start it and come back here to see whether this unit allows it.</string>
+    <string name="wake_started">It works on this unit. Last start: %1$s</string>
+    <string name="wake_short">Last time (%1$s) the screen was off for less than 5 minutes: it didn’t count as a start.</string>
+    <string name="wake_playing">Last time (%1$s) music was already playing: nothing was changed.</string>
+    <plurals name="wake_music_in">
+        <item quantity="one">Music in %1$d second</item>
+        <item quantity="other">Music in %1$d seconds</item>
+    </plurals>
+    <string name="wake_volume_lowered">Volume lowered to %1$d %%</string>
+    <string name="cancel">Cancel</string>
     <string name="brand_kia_gt_line" translatable="false">Kia GT-Line</string>
     <string name="brand_kia" translatable="false">Kia</string>
     <string name="brand_jeep" translatable="false">Jeep</string>

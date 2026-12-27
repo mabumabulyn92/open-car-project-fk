@@ -62,7 +62,13 @@ enum class CatalogItemKind {
 
     /** Maps app running inside the card on a virtual display (needs root adb on the device). */
     EMBEDDED_MAP,
+
+    /** Weather outside, hour by hour ([CLIMATE] is the cabin's). */
+    WEATHER,
 }
+
+/** What the forecast warns about. */
+enum class WeatherWarningKind { RAIN, STORM, SNOW, ICE }
 
 /** Weather condition (groups Open-Meteo WMO codes). */
 enum class WeatherCondition {
@@ -254,6 +260,8 @@ enum class ThemeMode {
     SYSTEM,
     LIGHT,
     DARK,
+    /** Dark at night: by the headlights where the head unit reports them, the sun, or fixed hours. */
+    AUTO,
 }
 
 /**

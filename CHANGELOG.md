@@ -6,6 +6,141 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-12-27
+
+Published together with 0.34.0 to 0.38.0, which have no download of their own. New since 0.33.0:
+
+- **0.34.0:** day / night theme that follows the sun and the headlights
+- **0.35.0:** red speedometer above the speed you choose
+- **0.36.0:** rain and ice warnings, and a weather card with the next hours
+- **0.37.0:** backup and restore to a file
+- **0.38.0:** volume limit and music when the car starts
+- **0.39.0:** shortcuts to screens inside apps
+
+### Added
+
+- **Shortcuts to screens inside apps:** "Add to desktop" has **App screens**, to put a card that opens, for
+  example, the offline maps of your navigation app. It lists the screens each app lets others open; try them
+  before adding one, and give it the name you want. If an update of the app removes that screen, tapping
+  the card says so and offers to remove it
+
+### Screenshots
+
+**Shortcuts to screens inside apps:** the screens a demo app lets others open, to try or add.
+
+![List of the screens of an app with Try and Add buttons](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.39.0/app-screens.png)
+
+Each shortcut has the name you give it and opens that screen directly.
+
+![Home screen with a shortcut to the offline maps of the demo app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.39.0/shortcut.png)
+
+## 0.38.0 - 2026-12-27
+
+### Added
+
+- **When the car starts (Settings → Car, off by default):** lowers the volume if it was left louder than the
+  limit you choose, and plays the music where it was after a few seconds, with a large button that cancels
+  both. It counts as a start when the head unit boots or wakes up after more than 5 minutes, and does nothing
+  if music is already playing. Settings says whether a start has been noticed on your unit
+
+### Screenshots
+
+**When the car starts:** a few seconds to cancel before the music plays. Cancel also brings the volume back.
+
+![Home screen in Spanish with a notice counting down to the music and a Cancel button](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.38.0/notice-light.png)
+
+You choose the highest volume, and Settings says whether this head unit lets the launcher notice a start.
+
+![Settings to limit the volume and play the music when the car starts](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.38.0/settings.png)
+
+## 0.37.0 - 2026-12-27
+
+### Added
+
+- **Backup (Settings):** saves the home screen, the bar shortcuts and the settings to a file, and restores
+  them after reinstalling or on another head unit. It checks the file, says what it holds before replacing
+  anything, and the restore can be undone. Widgets that Android asks about come back in their place and are
+  added again with a tap. It has no places, trips or accounts, and another head unit model keeps its own
+  reverse camera settings. Without the system's file picker it uses the launcher's folder and says where
+
+### Screenshots
+
+**Restore:** it says what the file holds before replacing anything.
+
+![Dialog to replace the home screen with the date, the cards and the version of the backup](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/restore.png)
+
+Widgets that need Android's permission keep their place and come back with a tap.
+
+![Home screen after a restore with a widget waiting for a tap](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/pending-widget.png)
+
+## 0.36.0 - 2026-12-27
+
+### Added
+
+- **Rain and ice warnings (Settings, off by default):** when the forecast has rain, snow, a storm or
+  possible ice in the next 3 hours, the weather in the top bar says so and the island announces it once.
+  A forecast older than 3 hours warns of nothing. Having no warning doesn't mean the road is clear
+- **Weather card:** the weather now and the next hours, with the chance of rain and how old the forecast is
+
+### Changed
+
+- **Weather after starting the car:** the last forecast is kept, if it is less than 3 hours old, so it
+  shows before there is internet
+
+### Screenshots
+
+| Weather card | Possible ice announced |
+|---|---|
+| ![Weather card with the next hours and rain coming](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/weather-card.png) | ![Island and weather pill announcing possible ice](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/ice-warning.png) |
+
+## 0.35.0 - 2026-12-27
+
+### Added
+
+- **Red speedometer (Settings → Car, off by default):** the speedometer turns red after two seconds more than
+  3 km/h over the speed you choose, and stays red until you slow down to it. It shares that speed with the
+  speed alert of the driver assists, which says it once over any app; each can be on without the other. It
+  doesn't know the road's limit, needs the speed from GPS and shows on the home screen
+
+### Screenshots
+
+**Red speedometer:** driving at 90 km/h with the alert at 80. The speedometer and the edge of the scene turn red.
+
+![Home screen with the speed scene outlined in red at 90 km/h](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert.png)
+
+It works with every speedometer style and in the light theme.
+
+![Number speedometer on a red plate in the light theme](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert-light.png)
+
+With the speed alert of the driver assists on too, the alert says it once and the speedometer stays red.
+
+![Home screen at 117 km/h with the Slow down alert and the speedometer in red](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert-both.png)
+
+Both are in Settings → Car, with one speed.
+
+![Driver assists in settings with the speed alert and the red speedometer on](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/speed-alert-settings.png)
+
+## 0.34.0 - 2026-12-27
+
+### Added
+
+- **Day / night theme (Settings, off by default):** a fourth theme option that turns dark at sunset and
+  light at sunrise wherever the car is, even without internet. On head units that report the headlights,
+  turning them on also makes it dark, with a switch for cars that always drive with their lights on. A
+  short tunnel doesn't change it
+
+### Screenshots
+
+**Day / night theme:** the same place before and after sunset, without touching anything.
+
+![Home screen with the light theme at 5:45 pm, before sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/theme-day.png)
+
+![The same home screen with the dark theme at 6:25 pm, after sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/theme-night.png)
+
+**Dark with the headlights on:** the switch shows only on head units that report the headlights.
+
+![Theme options in settings with Day / night chosen and the headlights switch](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/theme-settings.png)
+
 ## [0.33.0] - 2026-12-27
 
 ### Added
@@ -1078,7 +1213,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.33.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.39.0...develop
+[0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.39.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/maldos23/open-car-project/compare/v0.30.0...v0.31.0

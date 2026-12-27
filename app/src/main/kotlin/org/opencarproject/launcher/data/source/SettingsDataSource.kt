@@ -43,6 +43,7 @@ import org.opencarproject.launcher.core.model.VehicleShape
 import org.opencarproject.launcher.core.model.WeatherPosition
 import org.opencarproject.launcher.core.pure.ModuleCornerRange
 import org.opencarproject.launcher.core.pure.RocketKmhRange
+import org.opencarproject.launcher.core.pure.WakeVolumeRange
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -56,6 +57,8 @@ private val Context.settingsDataStore by preferencesDataStore(
 /** Launcher settings in Preferences DataStore. */
 class SettingsDataSource(private val context: Context) {
     private val themeKey = stringPreferencesKey("theme_mode")
+    private val weatherWarningsKey = booleanPreferencesKey("weather_warnings")
+    private val themeHeadlightsKey = booleanPreferencesKey("theme_follows_headlights")
     private val fullscreenKey = booleanPreferencesKey("fullscreen")
     private val temperatureUnitKey = stringPreferencesKey("temperature_unit")
     private val timeFormatKey = stringPreferencesKey("time_format")
@@ -66,6 +69,7 @@ class SettingsDataSource(private val context: Context) {
     private val particlesKey = booleanPreferencesKey("gradient_particles")
     private val speedSourceKey = stringPreferencesKey("speed_source")
     private val rocketKmhKey = intPreferencesKey("rocket_kmh")
+    private val speedAlertKey = booleanPreferencesKey("speed_alert")
     private val ultraTakeoffKey = booleanPreferencesKey("ultra_takeoff")
     private val ultraTakeoffKmhKey = intPreferencesKey("ultra_takeoff_kmh")
     private val speedDialKey = booleanPreferencesKey("show_speed_dial")
@@ -112,6 +116,9 @@ class SettingsDataSource(private val context: Context) {
     private val assistSpeedLimitKey = intPreferencesKey("assist_speed_limit_kmh")
     private val assistSoundKey = booleanPreferencesKey("assist_sound")
     private val startupAnimationKey = stringPreferencesKey("startup_animation")
+    private val wakeVolumeKey = booleanPreferencesKey("wake_volume")
+    private val wakeVolumePercentKey = intPreferencesKey("wake_volume_percent")
+    private val wakeMusicKey = booleanPreferencesKey("wake_music")
     private val navBarKey = booleanPreferencesKey("nav_bar")
     private val navBarBackgroundKey = stringPreferencesKey("nav_bar_background")
     private val navIconStyleKey = stringPreferencesKey("nav_icon_style")
@@ -143,6 +150,8 @@ class SettingsDataSource(private val context: Context) {
         context.settingsDataStore.edit { prefs ->
             val next = transform(prefs.toSettings())
             prefs[themeKey] = next.themeMode.name
+            prefs[weatherWarningsKey] = next.weatherWarnings
+            prefs[themeHeadlightsKey] = next.themeFollowsHeadlights
             prefs[fullscreenKey] = next.fullscreen
             prefs[temperatureUnitKey] = next.temperatureUnit.name
             prefs[timeFormatKey] = next.timeFormat.name
@@ -153,6 +162,7 @@ class SettingsDataSource(private val context: Context) {
             prefs[particlesKey] = next.gradientParticles
             prefs[speedSourceKey] = next.speedSource.name
             prefs[rocketKmhKey] = next.rocketKmh
+            prefs[speedAlertKey] = next.speedAlert
             prefs[ultraTakeoffKey] = next.ultraTakeoff
             prefs[ultraTakeoffKmhKey] = next.ultraTakeoffKmh
             prefs[speedDialKey] = next.showSpeedDial
@@ -198,6 +208,9 @@ class SettingsDataSource(private val context: Context) {
             prefs[assistSpeedLimitKey] = next.assistSpeedLimitKmh
             prefs[assistSoundKey] = next.assistSound
             prefs[startupAnimationKey] = next.startupAnimation.name
+            prefs[wakeVolumeKey] = next.wakeVolume
+            prefs[wakeVolumePercentKey] = next.wakeVolumePercent
+            prefs[wakeMusicKey] = next.wakeMusic
             prefs[navBarKey] = next.navBar
             prefs[navBarBackgroundKey] = next.navBarBackground.name
             prefs[navIconStyleKey] = next.navIconStyle.name
@@ -228,6 +241,8 @@ class SettingsDataSource(private val context: Context) {
 
     private fun Preferences.toSettings() = LauncherSettings(
         themeMode = enumOr(this[themeKey], ThemeMode.SYSTEM),
+        weatherWarnings = this[weatherWarningsKey] ?: false,
+        themeFollowsHeadlights = this[themeHeadlightsKey] ?: true,
         fullscreen = this[fullscreenKey] ?: false,
         temperatureUnit = enumOr(this[temperatureUnitKey], TemperatureUnit.AUTO),
         timeFormat = enumOr(this[timeFormatKey], TimeFormat.SYSTEM),
@@ -238,6 +253,7 @@ class SettingsDataSource(private val context: Context) {
         gradientParticles = this[particlesKey] ?: true,
         speedSource = enumOr(this[speedSourceKey], SpeedSource.GPS),
         rocketKmh = this[rocketKmhKey] ?: 90,
+        speedAlert = this[speedAlertKey] ?: false,
         ultraTakeoff = this[ultraTakeoffKey] ?: false,
         ultraTakeoffKmh = this[ultraTakeoffKmhKey] ?: 120,
         showSpeedDial = this[speedDialKey] ?: true,
@@ -286,6 +302,9 @@ class SettingsDataSource(private val context: Context) {
         assistSpeedLimitKmh = (this[assistSpeedLimitKey] ?: 110).coerceIn(RocketKmhRange),
         assistSound = this[assistSoundKey] ?: true,
         startupAnimation = enumOr(this[startupAnimationKey], StartupAnimation.OFF),
+        wakeVolume = this[wakeVolumeKey] ?: false,
+        wakeVolumePercent = (this[wakeVolumePercentKey] ?: 30).coerceIn(WakeVolumeRange),
+        wakeMusic = this[wakeMusicKey] ?: false,
         navBar = this[navBarKey] ?: false,
         navBarBackground = enumOr(this[navBarBackgroundKey], NavBarBackground.LAUNCHER),
         navIconStyle = enumOr(this[navIconStyleKey], NavIconStyle.LINE),
