@@ -13,6 +13,10 @@
     <!-- Speed scene: GPS (precise location) provides the vehicle's actual speed. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
+    <!-- Driver assists: GPS and sensors keep working while another app is in front. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
     <!-- Signal indicator (Wi-Fi / cellular) in the bottom dock. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -118,6 +122,12 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/nav_bar_service" />
         </service>
+
+        <!-- Driver assists over any app (Settings, off by default). -->
+        <service
+            android:name=".presentation.assist.AssistService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
 
         <!--
           Sample widgets bundled with the APK: they ensure the test environment

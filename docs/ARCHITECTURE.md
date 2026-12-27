@@ -40,15 +40,17 @@ directly by composables; that is a deliberate simplification over a full reposit
 |---|---|---|
 | `core.model` | Persisted/shared DTOs and enums | `Models.kt` (`PlacedItem`, `LayoutDefinition`, `LauncherSettings`), `Enums.kt` |
 | `core.pure` | Pure Kotlin logic, fully unit-tested | `GridMath`, `JsonLayoutCodec`, `AccentPalette`, `SpeedMath`, `SpeedUnits`, `Temperature`, `WeatherCodes`, `NetworkLabels`, `VibrantColor`, `TextSearch` |
+| `core.pure.assist` | Driver assists: what to warn about and when, one detector each | `AssistEngine` (priority, one alert at a time), `RoadMemory` (learned bumps and curves), `JoltDetector`, `CurveLearner`, `RoadAheadDetectors`, `SpeedLimitDetector`, `HeadlightsDetector`, `BreakDetector` |
 | `core.ui.theme` | Material 3 theme, accent colors | `Theme.kt`, `Dimens.kt` |
 | `domain.repository` | Contracts | `LayoutRepository`, `SettingsRepository`, `CatalogRepository`, `WidgetHostGateway` |
 | `domain.usecase` | One operation per class | `AddItem`, `MoveItem`, `ResizeItem`, `ChangeGridSize`, `UpdateSettings`, … |
-| `data.source` | System I/O and persistence | `LayoutDataSource`, `SettingsDataSource` (DataStore), `SystemCatalogSource`, `LauncherNotificationListener`, `MediaSessionSource`, `WeatherSource`, `SpeedReader`, `HotspotSource` |
+| `data.source` | System I/O and persistence | `LayoutDataSource`, `SettingsDataSource` (DataStore), `SystemCatalogSource`, `LauncherNotificationListener`, `MediaSessionSource`, `WeatherSource`, `SpeedReader`, `HotspotSource`, `DriveReader` (one sample per GPS fix), `AssistStore` (learned places, outside backups) |
 | `data.widget` | Widget host | `LauncherAppWidgetHost` |
 | `presentation.launcher` | Activity, ViewModel, root screen, bars | `LauncherActivity`, `LauncherViewModel`, `LauncherScreen` |
 | `presentation.grid` | Grid, cards, gestures, haptics | `WidgetGrid`, `PlacedItemCard`, `Haptics` |
 | `presentation.widget` | Built-in modules & widget bridge | `NavigationCard`, `MediaPlayerCard`, `NotificationsCard`, `NotificationIsland`, `GlassWidgetHostView` |
 | `presentation.common` | Top/bottom bar pieces | `WeatherIndicator`, `SpeedScene`, `SpeedGauges` (speedometer styles), `StatusIndicators`, `VolumeControl`, `DockFavorites`, `GoogleAssistantButton` |
+| `presentation.assist` | Driver assists over any app | `DriverAssists` (wiring), `AssistService` (location foreground service), `AssistOverlay` (the alert) |
 | `presentation.navbar` | The launcher's back / home / recents over the system's bar, through an accessibility service | `NavBarService`, `NavBarWindow` (finds and covers the system's bar), `NavBar`, `NavGlyph` |
 | `presentation.drawer` / `settings` / `picker` | App menu, settings, add panel | `AppDrawerSheet`, `AppsPage`, `SettingsScreen`, `WidgetPickerPanel` |
 | `debug` (debug source set) | Test-only helpers | `FakeMediaSessionReceiver` |
@@ -111,5 +113,6 @@ outside an item's lambda.
 | Speed always 0 | `data/source/SpeedReader.kt` |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |
+| Driver assists silent | Needs location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |
 | Navigation bar missing or misplaced | `presentation/navbar/NavBarWindow.kt` (`measure`), `core/pure/NavBarMath.kt`; needs the accessibility service |
 | Theme/colors | `core/ui/theme/Theme.kt`, `core/pure/AccentPalette.kt` |

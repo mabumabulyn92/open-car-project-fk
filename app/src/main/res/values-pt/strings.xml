@@ -469,4 +469,38 @@
     <string name="color_dark_green">Verde-escuro</string>
     <string name="color_dark_red">Vermelho-escuro</string>
     <string name="color_dark_purple">Roxo-escuro</string>
+
+    <!-- Driver assists -->
+    <string name="settings_assists">Assistências de direção</string>
+    <string name="settings_assists_desc">Alertas sobre qualquer app com seu GPS e os sensores de movimento. São uma ajuda: podem falhar ou deixar passar algo, guie-se sempre pela via.</string>
+    <string name="settings_assist_speed">Alerta de velocidade</string>
+    <string name="settings_assist_speed_desc">Avisa quando você se mantém acima da velocidade escolhida. Não conhece o limite de cada via.</string>
+    <string name="settings_assist_speed_limit">Avisar acima de (%1$s)</string>
+    <string name="settings_assist_break">Faça uma pausa</string>
+    <string name="settings_assist_break_desc">Após 2 horas ao volante sem uma parada de 15 minutos, e a cada meia hora depois</string>
+    <string name="settings_assist_bump">Lombadas e buracos</string>
+    <string name="settings_assist_bump_desc">Aprende onde ficam quando você passa por eles e avisa a partir da terceira vez</string>
+    <string name="settings_assist_curve">Curvas</string>
+    <string name="settings_assist_curve_desc">Aprende as curvas das suas rotas e avisa se você chegar rápido demais para frear com suavidade</string>
+    <string name="settings_assist_headlights">Faróis apagados à noite</string>
+    <string name="settings_assist_headlights_desc">Só em centrais ligadas às luzes do carro: começa a funcionar depois de vê-las acesas</string>
+    <string name="settings_assist_sound">Som em cada alerta</string>
+    <string name="settings_assist_sound_desc">Um tom curto no volume da sua música</string>
+    <string name="settings_assist_location">Permitir localização</string>
+    <string name="settings_assist_needs_overlay">Primeiro permita a exibição sobre outros apps</string>
+    <string name="settings_assist_forget">Esquecer lugares aprendidos</string>
+    <string name="settings_assist_forgotten">Lombadas e curvas aprendidas apagadas</string>
+    <string name="assist_running">Atento à velocidade e à via. Tudo fica neste aparelho</string>
+    <string name="assist_curve_left">Curva à esquerda</string>
+    <string name="assist_curve_right">Curva à direita</string>
+    <string name="assist_curve_detail">Reduza para %1$s</string>
+    <string name="assist_bump_title">Lombada ou buraco</string>
+    <string name="assist_bump_detail">Logo à frente: reduza</string>
+    <string name="assist_speed_title">Reduza a velocidade</string>
+    <string name="assist_speed_detail">Você está acima de %1$s</string>
+    <string name="assist_headlights_title">Acenda os faróis</string>
+    <string name="assist_headlights_detail">Está escuro e eles estão apagados</string>
+    <string name="assist_break_title">Hora de uma pausa</string>
+    <string name="assist_break_detail">%1$d h %2$d min ao volante</string>
+    <string name="assist_speed_value">%1$d %2$s</string>
 </resources>
