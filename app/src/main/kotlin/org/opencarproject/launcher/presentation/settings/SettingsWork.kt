@@ -22,6 +22,7 @@ import kotlinx.coroutines.withContext
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.pure.AppVersion
 import org.opencarproject.launcher.data.source.AppRelease
+import org.opencarproject.launcher.data.source.DriveReader
 import org.opencarproject.launcher.data.source.PhoneLinkSource
 import org.opencarproject.launcher.data.source.StartupMediaSource
 import org.opencarproject.launcher.data.source.UpdateSource
@@ -35,6 +36,7 @@ class SettingsDevice(
     val navApps: List<Pair<String, String>> = emptyList(),
     val hasZLink: Boolean = false,
     val cameraIds: List<String> = emptyList(),
+    val hasAccelerometer: Boolean = false,
     /** Installed version of the launcher. */
     val version: String = "",
 ) {
@@ -45,6 +47,7 @@ class SettingsDevice(
                 navApps = runCatching { context.installedNavigationApps().map { it.packageName to it.label } }.getOrDefault(emptyList()),
                 hasZLink = context.packageManager.getLaunchIntentForPackage(PhoneLinkSource.ZLINK) != null,
                 cameraIds = runCatching { context.getSystemService(CameraManager::class.java).cameraIdList.toList() }.getOrDefault(emptyList()),
+                hasAccelerometer = DriveReader.hasAccelerometer(context),
                 version = UpdateSource.currentVersion(context),
             )
         }

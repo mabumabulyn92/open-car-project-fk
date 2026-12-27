@@ -528,6 +528,7 @@ private fun SettingItems.speed(settings: LauncherSettings, actions: SettingsActi
 
 private fun SettingItems.car(settings: LauncherSettings, device: SettingsDevice, nativeAcPopup: Boolean?, actions: SettingsActions, work: SettingsWork) {
     val onChange = actions.onChange
+    group { driverAssists(settings, device, onChange) }
     group { reverseCamera(settings, device, onChange) }
     if (nativeAcPopup != null) {
         group(R.string.settings_climate) {
