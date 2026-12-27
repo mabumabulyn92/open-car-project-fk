@@ -175,7 +175,7 @@ revisar y probar todo lo que produzca un asistente.
 | 🧪 | `run-tests` | skill | terminas cualquier cambio de código: pruebas de JVM, compilación, lint, prueba instrumentada de arrastre (desinstala la app) |
 | 🎛️ | `debug-tools` | skill | pruebas la tarjeta multimedia, la isla de notificaciones, la escena de velocidad, el clima o la navegación con entradas falsas en lugar de apps reales o un auto |
 | 🧱 | `add-builtin-module` | skill | agregas una tarjeta/módulo/mosaico nuevo que se pueda colocar, mover y redimensionar en la cuadrícula |
-| ⚙️ | `add-setting` | skill | una función necesita un interruptor u opción, desde el modelo pasando por DataStore y el ViewModel hasta la hoja de ajustes |
+| ⚙️ | `add-setting` | skill | una función necesita un interruptor u opción, desde el modelo pasando por DataStore y el ViewModel hasta la pantalla de ajustes |
 | 🔍 | `android-reviewer` | agente · Read/Grep/Glob/Bash | después de implementar, antes de un PR: capas, errores de Compose/estado, fugas de ciclo de vida, interfaz para conducir, comentarios en inglés |
 | 👀 | `emulator-verifier` | agente · Read/Bash/Glob/Grep | verificas un cambio de interfaz de punta a punta: instala, ejecuta el escenario con adb, reporta capturas |
 | 🌐 | `docs-translator` | agente · Read/Write/Edit/Glob/Grep | cambió un documento en inglés (README, CONTRIBUTING, DEVELOPMENT) y las copias `.es.md`/`.zh-CN.md` deben ponerse al día |

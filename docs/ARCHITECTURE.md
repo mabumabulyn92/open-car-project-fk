@@ -50,7 +50,7 @@ directly by composables; that is a deliberate simplification over a full reposit
 | `presentation.widget` | Built-in modules & widget bridge | `NavigationCard`, `MediaPlayerCard`, `NotificationsCard`, `NotificationIsland`, `GlassWidgetHostView` |
 | `presentation.common` | Top/bottom bar pieces | `WeatherIndicator`, `SpeedScene`, `SpeedGauges` (speedometer styles), `StatusIndicators`, `VolumeControl`, `DockFavorites`, `GoogleAssistantButton` |
 | `presentation.navbar` | The launcher's back / home / recents over the system's bar, through an accessibility service | `NavBarService`, `NavBarWindow` (finds and covers the system's bar), `NavBar`, `NavGlyph` |
-| `presentation.drawer` / `settings` / `picker` | App menu, settings sheet, add panel | `AppDrawerSheet`, `AppsPage`, `SettingsSheet`, `WidgetPickerPanel` |
+| `presentation.drawer` / `settings` / `picker` | App menu, settings, add panel | `AppDrawerSheet`, `AppsPage`, `SettingsScreen`, `WidgetPickerPanel` |
 | `debug` (debug source set) | Test-only helpers | `FakeMediaSessionReceiver` |
 
 ## The grid
@@ -74,13 +74,27 @@ PlacedItemCard (gesture) ─► GridMath.targetCell ─► LauncherViewModel.onM
 ## Settings flow
 
 ```
-SettingsSheet ─► LauncherViewModel.onXxxChange ─► UpdateSettings ─► SettingsDataSource (DataStore)
+SettingsScreen ─► LauncherViewModel.onXxxChange ─► UpdateSettings ─► SettingsDataSource (DataStore)
 LauncherActivity / LauncherScreen collect viewModel.settings and apply them (theme, bars, scene…)
 ```
 
 To add a setting: field in `LauncherSettings` → key + read/write in `SettingsDataSource` →
-`onXxxChange` in the ViewModel → control in `SettingsSheet` → wire the callback in
-`LauncherScreen`. The `.claude/skills/add-setting` skill walks through it.
+`onXxxChange` in the ViewModel → row in `settingItems` (`SettingsItems.kt`) → wire the callback
+in `LauncherScreen`, through `SettingsActions`. The `.claude/skills/add-setting` skill walks through it.
+
+The settings screen is a list of `SettingItem`, in the order they are shown: each one has its
+category, optional parent and the texts the search looks in. Only the rows on screen of one category
+are composed, so opening stays fast however many settings there are. Keep it that way: no queries
+to the system while composing (`SettingsDevice` loads them in the background) and no content built
+outside an item's lambda.
+
+| File in `presentation/settings` | What it has |
+|---|---|
+| `SettingsScreen` | The dialog: search, categories, page and results |
+| `SettingsItems` | Every setting, by category; `SettingsActions` |
+| `SettingsControls` | Shared controls: switch, choice, catalog, colors, slider, stepper, buttons |
+| `SettingsRows`, `NavBarSettings` | Settings with a control of their own |
+| `SettingsWork` | What the device has, and work that outlives a row (updates, imports) |
 
 ## Where to look when something breaks
 

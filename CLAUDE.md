@@ -46,8 +46,8 @@ Architecture, manual DI in `di/AppContainer`. Root package `org.opencarproject.l
 For UI changes, install on the emulator and check a screenshot
 (`adb exec-out screencap -p > s.png`). See the `run-on-emulator` and `debug-tools` skills.
 
-When scrolling the settings sheet with `adb shell input swipe`, swipe near the sheet's left
-edge (inside it, away from the centered segmented buttons): a swipe that can't scroll may be
+When scrolling the settings with `adb shell input swipe`, swipe inside the page (right of the
+categories) near its left edge, away from the controls: a swipe that can't scroll may be
 delivered as a tap and silently change a setting.
 
 ## Skills and agents
