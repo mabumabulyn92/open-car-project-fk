@@ -163,7 +163,7 @@ anything an assistant produces.
 | 🧪 | `run-tests` | skill | finishing any code change: JVM tests, build, lint, instrumented drag test (it uninstalls the app) |
 | 🎛️ | `debug-tools` | skill | testing the media card, notification island, speed scene, weather or navigation with fake input instead of real apps or a car |
 | 🧱 | `add-builtin-module` | skill | adding a new card/module/tile that users can place, move and resize on the grid |
-| ⚙️ | `add-setting` | skill | a feature needs a toggle or option, from model through DataStore and ViewModel to the settings sheet |
+| ⚙️ | `add-setting` | skill | a feature needs a toggle or option, from model through DataStore and ViewModel to the settings screen |
 | 🔍 | `android-reviewer` | agent · Read/Grep/Glob/Bash | after implementing, before a PR: layering, Compose/state bugs, lifecycle leaks, driving UI, English comments |
 | 👀 | `emulator-verifier` | agent · Read/Bash/Glob/Grep | verifying a UI change end to end: installs, runs the scenario via adb, reports screenshots |
 | 🌐 | `docs-translator` | agent · Read/Write/Edit/Glob/Grep | an English doc (README, CONTRIBUTING, DEVELOPMENT) changed and the `.es.md`/`.zh-CN.md` copies must catch up |

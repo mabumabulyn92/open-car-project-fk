@@ -8,12 +8,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,12 +18,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.CoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.map
@@ -46,16 +46,16 @@ private const val MovingSpeed = 2f
 private class Status(@StringRes val text: Int, val arg: String = "")
 
 /** Saves the home screen, shortcuts and settings to a file, restores them, and undoes the last restore. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun BackupSettings(
+    /** Of the whole settings screen: scrolling away must not cut a restore halfway. */
+    scope: CoroutineScope,
     /** The current state as a backup. */
     current: () -> Backup,
     /** Applies a backup; false if it couldn't be saved. */
     restore: suspend (Backup) -> Boolean,
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf<Status?>(null) }
     var asking by remember { mutableStateOf<Backup?>(null) }
     var canUndo by remember { mutableStateOf(BackupFiles.beforeRestore(context).exists()) }
@@ -84,19 +84,11 @@ internal fun BackupSettings(
     }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) open(uri) }
 
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column {
-            Text(stringResource(R.string.settings_backup), style = MaterialTheme.typography.titleMedium)
-            Text(
-                stringResource(if (moving) R.string.backup_moving else R.string.settings_backup_desc),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton(
+    SettingBlock(stringResource(R.string.settings_backup), stringResource(if (moving) R.string.backup_moving else R.string.settings_backup_desc)) {
+        ButtonRow {
+            SettingButton(
+                stringResource(R.string.backup_save),
                 enabled = !moving,
-                modifier = Modifier.heightIn(min = 48.dp),
                 onClick = {
                     try {
                         saveAs.launch(BackupFiles.newName())
@@ -110,10 +102,10 @@ internal fun BackupSettings(
                         }
                     }
                 },
-            ) { Text(stringResource(R.string.backup_save)) }
-            FilledTonalButton(
+            )
+            SettingButton(
+                stringResource(R.string.backup_restore),
                 enabled = !moving,
-                modifier = Modifier.heightIn(min = 48.dp),
                 onClick = {
                     try {
                         // Any type: file managers don't agree on the one for .json.
@@ -127,7 +119,7 @@ internal fun BackupSettings(
                         }
                     }
                 },
-            ) { Text(stringResource(R.string.backup_restore)) }
+            )
             if (canUndo) {
                 TextButton(
                     enabled = !moving,
@@ -146,7 +138,7 @@ internal fun BackupSettings(
                 ) { Text(stringResource(R.string.backup_undo)) }
             }
         }
-        status?.let { Text(stringResource(it.text, it.arg), style = MaterialTheme.typography.bodyMedium) }
+        status?.let { Text(stringResource(it.text, it.arg), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     }
 
     asking?.let { backup ->

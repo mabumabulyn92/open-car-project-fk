@@ -99,8 +99,8 @@
     <string name="background_gradient">渐变</string>
     <string name="settings_particles">粒子</string>
     <string name="settings_particles_desc">漂浮在渐变上的光点。</string>
-    <string name="settings_speed_unit">速度</string>
-    <string name="settings_temperature">温度</string>
+    <string name="settings_speed_unit">速度单位</string>
+    <string name="settings_temperature">温度单位</string>
     <string name="temperature_celsius">摄氏度（°C）</string>
     <string name="temperature_fahrenheit">华氏度（°F）</string>
     <string name="settings_weather_position">天气位置</string>
@@ -109,7 +109,7 @@
     <string name="position_right">右</string>
     <string name="settings_weather_center_unavailable">启用速度场景时无法使用中间位置。</string>
     <string name="settings_weather_warnings">雨雪结冰提醒</string>
-    <string name="settings_weather_warnings_desc">预报未来 3 小时内有雨、雪或可能结冰时提醒您。没有提醒并不代表道路安全。</string>
+    <string name="settings_weather_warnings_desc">未来 3 小时内的雨、雪或可能结冰。没有提醒并不代表道路安全。</string>
     <string name="settings_speed_source">速度来源</string>
     <string name="speed_source_gps">GPS（精确）</string>
     <string name="speed_source_sensors">传感器（近似）</string>
@@ -151,17 +151,17 @@
     <string name="motion_source_gps">仅 GPS</string>
     <string name="settings_motion_glow_test">测试</string>
     <string name="settings_speed_scene">速度场景</string>
-    <string name="settings_speed_scene_desc">城市中的汽车，开得快时会变成火箭，位于与天气相对的一侧。</string>
+    <string name="settings_speed_scene_desc">开得快时会变成火箭的汽车，位于天气的对侧。</string>
     <string name="settings_rocket_from">火箭起始速度（%1$s）</string>
     <string name="settings_speed_alert">车速提醒</string>
-    <string name="settings_speed_alert_desc">超过您设定的速度时，速度表变红。这是个人提醒：它不知道道路限速。</string>
+    <string name="settings_speed_alert_desc">车速表变红提醒。它不知道道路限速。</string>
     <string name="settings_speed_alert_needs_gps">需要使用 GPS 速度：传感器只能估算。</string>
     <string name="settings_speed_alert_from">提醒速度（%1$s）</string>
     <string name="speed_alert_over">已超过您设定的速度</string>
     <string name="settings_ultra_takeoff">极速起飞</string>
     <string name="settings_ultra_takeoff_desc">达到所选速度时，整个屏幕会起飞，并以大字显示当前车速。点按可跳过。</string>
     <string name="settings_ultra_takeoff_from">起飞速度（%1$s）</string>
-    <string name="settings_vehicle_shape">外形</string>
+    <string name="settings_vehicle_shape">车辆外形</string>
     <string name="vehicle_car">轿车</string>
     <string name="vehicle_suv">SUV</string>
     <string name="vehicle_pickup">皮卡</string>
@@ -180,7 +180,7 @@
     <string name="scene_desert">沙漠</string>
     <string name="scene_snow">雪地</string>
     <string name="scene_jungle">丛林</string>
-    <string name="settings_color">颜色</string>
+    <string name="settings_color">车辆颜色</string>
     <string name="settings_time_format">时间格式</string>
     <string name="time_12h">12 小时</string>
     <string name="time_24h">24 小时</string>
@@ -189,7 +189,7 @@
     <string name="app_menu_swipe_page">右侧页面（向 ← 滑动）</string>
     <string name="settings_menu_icon_size">应用菜单图标大小</string>
     <string name="settings_smooth_animations">流畅动画</string>
-    <string name="settings_smooth_animations_desc">背景和特效以全帧率运行，会占用更多 CPU 和 GPU。</string>
+    <string name="settings_smooth_animations_desc">背景和特效更流畅。如果设备变慢，请关闭。</string>
     <string name="settings_app_labels">应用名称</string>
     <string name="settings_app_labels_desc">在桌面应用图标下方显示名称。</string>
     <string name="settings_module_shape">模块形状</string>
@@ -208,7 +208,7 @@
     <string name="settings_reverse_hide_system">隐藏系统倒车影像</string>
     <string name="settings_reverse_hide_system_desc">关闭车机自带的全屏倒车画面，以便显示此悬浮窗。</string>
     <string name="settings_reverse_clean_image">优化画面</string>
-    <string name="settings_reverse_clean_image_desc">使用 GPU 去除模拟噪点和隔行扫描线，并锐化倒车影像。</string>
+    <string name="settings_reverse_clean_image_desc">减少噪点和条纹，让画面更清晰。</string>
     <string name="settings_reverse_denoise">降噪</string>
     <string name="settings_reverse_sharpness">锐度</string>
     <string name="settings_reverse_brightness">亮度</string>
@@ -229,8 +229,8 @@
     <string name="size_small">小</string>
     <string name="size_medium">中</string>
     <string name="size_large">大</string>
-    <string name="settings_show">显示</string>
-    <string name="settings_show_desc">选择栏中显示的内容。“设置”始终可见。</string>
+    <string name="settings_show">栏中的项目</string>
+    <string name="settings_show_desc">“设置”始终可见。</string>
     <string name="element_weather">天气</string>
     <string name="element_clock">时间</string>
     <string name="element_assistant">助理</string>
@@ -374,11 +374,11 @@
     <string name="settings_climate_bar_docked_desc">将空调栏固定在底部，并缩小所有应用以免遮挡</string>
     <string name="climate_waiting">等待车辆数据…</string>
     <string name="settings_floating_island">悬浮音乐岛</string>
-    <string name="settings_floating_island_desc">播放音乐且你在其他应用（如地图）中时，以小型悬浮岛显示播放器。可拖动到任意位置；点按封面可打开应用。</string>
+    <string name="settings_floating_island_desc">播放音乐时在其他应用上方显示播放器。拖动即可移动。</string>
     <string name="settings_floating_island_shrink">可缩小的音乐岛</string>
-    <string name="settings_floating_island_shrink_desc">点按标题可将音乐岛缩小为小气泡；点按气泡可再次展开。关闭时：始终展开。</string>
+    <string name="settings_floating_island_shrink_desc">点按标题可缩小为气泡。</string>
     <string name="settings_music_bars">音乐条随节奏跳动</string>
-    <string name="settings_music_bars_desc">小部件、音乐岛和气泡中的音乐条会随正在播放的内容跳动。需要麦克风权限来读取音频输出；不会录制任何内容。</string>
+    <string name="settings_music_bars_desc">随正在播放的内容跳动。需要麦克风权限；不会录制任何内容。</string>
     <string name="settings_floating_island_usage">在音乐应用内隐藏（允许使用情况访问权限）</string>
     <string name="floating_island_expand">展开播放器</string>
     <string name="floating_island_open">打开音乐应用</string>
@@ -420,8 +420,8 @@
     <string name="update_channel">应用更新</string>
     <string name="update_notification_title">有可用更新</string>
     <string name="update_notification_text">Open Car Project %1$s 已就绪。点按即可安装。</string>
-    <string name="settings_door_alert">启动器车门提醒</string>
-    <string name="settings_door_alert_desc">以启动器的样式在所有应用上方显示打开的车门、后备箱和引擎盖，而不是使用主机自带的提醒</string>
+    <string name="settings_door_alert">车门未关提醒</string>
+    <string name="settings_door_alert_desc">在任何应用上方显示打开的车门、后备箱和引擎盖。</string>
     <string name="doors_open">已打开</string>
     <string name="door_front_left">左前门</string>
     <string name="door_front_right">右前门</string>
@@ -429,8 +429,8 @@
     <string name="door_rear_right">右后门</string>
     <string name="door_trunk">后备箱</string>
     <string name="door_hood">引擎盖</string>
-    <string name="settings_volume_indicator">启动器音量指示</string>
-    <string name="settings_volume_indicator_desc">音量变化时，以启动器的样式在所有应用上方显示音量。主机自带的音量条属于其固件，无法关闭或遮挡，仍会显示在顶部</string>
+    <string name="settings_volume_indicator">音量指示</string>
+    <string name="settings_volume_indicator_desc">在任何应用上方显示音量。主机自带的音量条仍会显示在顶部。</string>
     <string name="settings_volume_position">位置</string>
     <string name="settings_volume_size">大小</string>
     <string name="settings_volume_duration">显示时长</string>
@@ -479,4 +479,26 @@
     <string name="settings_nav_bar_gestures">长按主屏幕键打开助理，长按最近应用键进入分屏。沿导航栏滑动可返回上一个应用。</string>
     <string name="nav_previous_app">上一个应用</string>
     <string name="settings_nav_bar_not_started">已获取 root 权限，但服务未启动。请在无障碍中开启</string>
+
+    <!-- Settings screen: categories, search and color names. -->
+    <string name="settings_search">搜索设置</string>
+    <string name="settings_search_needs">取决于“%1$s”</string>
+    <string name="settings_category_appearance">外观</string>
+    <string name="settings_category_home">主屏幕</string>
+    <string name="settings_category_bars">栏</string>
+    <string name="settings_category_speed">速度与特效</string>
+    <string name="settings_category_car">车辆</string>
+    <string name="settings_category_media">音乐与地图</string>
+    <string name="settings_category_general">通用</string>
+    <string name="settings_group_units">单位</string>
+    <string name="settings_color_pixel_cat">像素猫使用自己的配色</string>
+    <string name="color_yellow">黄色</string>
+    <string name="color_white">白色</string>
+    <string name="color_cyan">天蓝色</string>
+    <string name="color_dark_gray">深灰色</string>
+    <string name="color_light_gray">浅灰色</string>
+    <string name="color_dark_blue">深蓝色</string>
+    <string name="color_dark_green">深绿色</string>
+    <string name="color_dark_red">深红色</string>
+    <string name="color_dark_purple">深紫色</string>
 </resources>

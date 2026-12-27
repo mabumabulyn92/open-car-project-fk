@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -136,7 +137,7 @@ object ClimateSource {
         app.contentResolver.registerContentObserver(Settings.System.getUriFor(vendor.acPopupSetting), false, observer)
         trySend(read())
         awaitClose { app.contentResolver.unregisterContentObserver(observer) }
-    }.distinctUntilChanged()
+    }.distinctUntilChanged().flowOn(Dispatchers.IO)
 
     /** Asks the vendor to show or hide its AC popup, with the same broadcast its SDK sends. */
     fun setNativePopup(context: Context, enabled: Boolean) {

@@ -99,8 +99,8 @@
     <string name="background_gradient">Dégradé</string>
     <string name="settings_particles">Particules</string>
     <string name="settings_particles_desc">Points lumineux qui flottent sur le dégradé.</string>
-    <string name="settings_speed_unit">Vitesse</string>
-    <string name="settings_temperature">Température</string>
+    <string name="settings_speed_unit">Unité de vitesse</string>
+    <string name="settings_temperature">Unité de température</string>
     <string name="temperature_celsius">Celsius (°C)</string>
     <string name="temperature_fahrenheit">Fahrenheit (°F)</string>
     <string name="settings_weather_position">Position de la météo</string>
@@ -109,7 +109,7 @@
     <string name="position_right">Droite</string>
     <string name="settings_weather_center_unavailable">Le centre n\'est pas disponible quand la scène de vitesse est active.</string>
     <string name="settings_weather_warnings">Alertes pluie et verglas</string>
-    <string name="settings_weather_warnings_desc">Prévient quand la pluie, la neige ou du verglas sont prévus dans les 3 prochaines heures. L’absence d’alerte ne veut pas dire que la route est dégagée.</string>
+    <string name="settings_weather_warnings_desc">Pluie, neige ou verglas possible dans les 3 prochaines heures. L’absence d’alerte ne veut pas dire que la route est sûre.</string>
     <string name="settings_speed_source">Source de la vitesse</string>
     <string name="speed_source_gps">GPS (précis)</string>
     <string name="speed_source_sensors">Capteurs (approximatif)</string>
@@ -151,17 +151,17 @@
     <string name="motion_source_gps">GPS seul</string>
     <string name="settings_motion_glow_test">Tester</string>
     <string name="settings_speed_scene">Scène de vitesse</string>
-    <string name="settings_speed_scene_desc">Une voiture en ville qui se transforme en fusée quand vous roulez vite, du côté opposé à la météo.</string>
+    <string name="settings_speed_scene_desc">Une voiture qui devient fusée quand vous roulez vite. Elle est du côté opposé à la météo.</string>
     <string name="settings_rocket_from">Fusée à partir de (%1$s)</string>
     <string name="settings_speed_alert">Alerte de vitesse</string>
-    <string name="settings_speed_alert_desc">Le compteur devient rouge au-delà de la vitesse choisie. Un rappel personnel : il ne connaît pas la limite de la route.</string>
+    <string name="settings_speed_alert_desc">Le compteur passe au rouge. Il ne connaît pas la limite de la route.</string>
     <string name="settings_speed_alert_needs_gps">Nécessite la vitesse du GPS : les capteurs ne font que l’estimer.</string>
     <string name="settings_speed_alert_from">Alerter au-delà de (%1$s)</string>
     <string name="speed_alert_over">Au-delà de la vitesse choisie</string>
     <string name="settings_ultra_takeoff">Décollage à ultra-vitesse</string>
     <string name="settings_ultra_takeoff_desc">Tout l\'écran décolle et affiche votre vitesse en grand quand vous atteignez celle choisie. Touchez pour passer.</string>
     <string name="settings_ultra_takeoff_from">Décoller à partir de (%1$s)</string>
-    <string name="settings_vehicle_shape">Silhouette</string>
+    <string name="settings_vehicle_shape">Véhicule</string>
     <string name="vehicle_car">Voiture</string>
     <string name="vehicle_suv">SUV</string>
     <string name="vehicle_pickup">Pick-up</string>
@@ -180,7 +180,7 @@
     <string name="scene_desert">Désert</string>
     <string name="scene_snow">Neige</string>
     <string name="scene_jungle">Jungle</string>
-    <string name="settings_color">Couleur</string>
+    <string name="settings_color">Couleur du véhicule</string>
     <string name="settings_time_format">Format de l\'heure</string>
     <string name="time_12h">12 h</string>
     <string name="time_24h">24 h</string>
@@ -189,7 +189,7 @@
     <string name="app_menu_swipe_page">Page à droite (balayez ←)</string>
     <string name="settings_menu_icon_size">Taille des icônes du menu</string>
     <string name="settings_smooth_animations">Animations fluides</string>
-    <string name="settings_smooth_animations_desc">Anime les fonds et les effets à pleine fréquence d’images. Utilise davantage le CPU et le GPU.</string>
+    <string name="settings_smooth_animations_desc">Fonds et effets plus fluides. Désactivez si l\'appareil semble lent.</string>
     <string name="settings_app_labels">Noms des apps</string>
     <string name="settings_app_labels_desc">Affiche le nom sous l\'icône des apps du bureau.</string>
     <string name="settings_module_shape">Forme des modules</string>
@@ -208,7 +208,7 @@
     <string name="settings_reverse_hide_system">Masquer la caméra du système</string>
     <string name="settings_reverse_hide_system_desc">Ferme la vue de recul plein écran de l\'autoradio pour que cette fenêtre flottante soit visible.</string>
     <string name="settings_reverse_clean_image">Nettoyer l\'image</string>
-    <string name="settings_reverse_clean_image_desc">Supprime le bruit analogique et les lignes d\'entrelacement et rend la caméra de recul plus nette, sur le GPU.</string>
+    <string name="settings_reverse_clean_image_desc">Réduit le bruit et les lignes et rend l\'image plus nette.</string>
     <string name="settings_reverse_denoise">Réduction du bruit</string>
     <string name="settings_reverse_sharpness">Netteté</string>
     <string name="settings_reverse_brightness">Luminosité</string>
@@ -229,8 +229,8 @@
     <string name="size_small">Petite</string>
     <string name="size_medium">Moyenne</string>
     <string name="size_large">Grande</string>
-    <string name="settings_show">Afficher</string>
-    <string name="settings_show_desc">Choisissez ce qui apparaît dans les barres. Paramètres reste toujours visible.</string>
+    <string name="settings_show">Éléments des barres</string>
+    <string name="settings_show_desc">Paramètres reste toujours visible.</string>
     <string name="element_weather">Météo</string>
     <string name="element_clock">Heure</string>
     <string name="element_assistant">Assistant</string>
@@ -380,11 +380,11 @@
     <string name="settings_climate_bar_docked_desc">Garde la barre fixée en bas et réduit les applis pour ne jamais les masquer</string>
     <string name="climate_waiting">En attente de la voiture…</string>
     <string name="settings_floating_island">Île musicale flottante</string>
-    <string name="settings_floating_island_desc">Pendant la lecture de musique, lorsque vous êtes dans une autre app (comme une carte), affiche le lecteur dans une petite île flottante. Faites-la glisser où vous voulez ; touchez la pochette pour ouvrir l\'app.</string>
+    <string name="settings_floating_island_desc">Affiche le lecteur par-dessus les autres apps pendant la lecture. Faites-la glisser pour la déplacer.</string>
     <string name="settings_floating_island_shrink">Île réductible</string>
-    <string name="settings_floating_island_shrink_desc">Touchez le titre pour réduire l\'île en une petite bulle ; touchez la bulle pour l\'agrandir à nouveau. Désactivé : toujours agrandie.</string>
+    <string name="settings_floating_island_shrink_desc">Touchez le titre pour la réduire en bulle.</string>
     <string name="settings_music_bars">Barres au rythme de la musique</string>
-    <string name="settings_music_bars_desc">Les barres de musique du widget, de l\'île et de la bulle bougent avec ce qui est joué. Demande l\'autorisation du micro pour lire la sortie audio ; rien n\'est enregistré.</string>
+    <string name="settings_music_bars_desc">Elles bougent avec la musique. Nécessite l\'autorisation du micro ; rien n\'est enregistré.</string>
     <string name="settings_floating_island_usage">La masquer dans l\'app de musique (autoriser l\'accès à l\'utilisation)</string>
     <string name="floating_island_expand">Agrandir le lecteur</string>
     <string name="floating_island_open">Ouvrir l\'app de musique</string>
@@ -428,8 +428,8 @@
     <string name="update_channel">Mises à jour de l\'appli</string>
     <string name="update_notification_title">Mise à jour disponible</string>
     <string name="update_notification_text">Open Car Project %1$s est prête. Touchez pour l\'installer.</string>
-    <string name="settings_door_alert">Alerte portières du launcher</string>
-    <string name="settings_door_alert_desc">Affiche les portières, le coffre et le capot ouverts par-dessus toutes les apps avec le design du launcher, au lieu de celui de l\'autoradio</string>
+    <string name="settings_door_alert">Alerte portes ouvertes</string>
+    <string name="settings_door_alert_desc">Affiche les portières, le coffre et le capot ouverts par-dessus toutes les apps.</string>
     <string name="doors_open">Ouvert</string>
     <string name="door_front_left">Portière avant gauche</string>
     <string name="door_front_right">Portière avant droite</string>
@@ -437,8 +437,8 @@
     <string name="door_rear_right">Portière arrière droite</string>
     <string name="door_trunk">Coffre</string>
     <string name="door_hood">Capot</string>
-    <string name="settings_volume_indicator">Indicateur de volume du launcher</string>
-    <string name="settings_volume_indicator_desc">Affiche le volume par-dessus toutes les apps avec le design du launcher quand il change. La barre de l\'autoradio fait partie de son firmware : elle ne peut être ni désactivée ni masquée et reste affichée en haut</string>
+    <string name="settings_volume_indicator">Indicateur de volume</string>
+    <string name="settings_volume_indicator_desc">Affiche le volume par-dessus toutes les apps. La barre de l\'autoradio reste affichée en haut.</string>
     <string name="settings_volume_position">Position</string>
     <string name="settings_volume_size">Taille</string>
     <string name="settings_volume_duration">Durée à l\'écran</string>
@@ -487,4 +487,26 @@
     <string name="settings_nav_bar_gestures">Maintenez Accueil pour l\'assistant ou Récents pour l\'écran partagé. Balayez la barre pour revenir à l\'appli précédente.</string>
     <string name="nav_previous_app">Appli précédente</string>
     <string name="settings_nav_bar_not_started">Le root fonctionne, mais le service n\'a pas démarré. Activez-la dans Accessibilité</string>
+
+    <!-- Settings screen: categories, search and color names. -->
+    <string name="settings_search">Rechercher un réglage</string>
+    <string name="settings_search_needs">Dépend de « %1$s »</string>
+    <string name="settings_category_appearance">Apparence</string>
+    <string name="settings_category_home">Écran d\'accueil</string>
+    <string name="settings_category_bars">Barres</string>
+    <string name="settings_category_speed">Vitesse et effets</string>
+    <string name="settings_category_car">Voiture</string>
+    <string name="settings_category_media">Musique et cartes</string>
+    <string name="settings_category_general">Général</string>
+    <string name="settings_group_units">Unités</string>
+    <string name="settings_color_pixel_cat">Le chat pixel a ses propres couleurs</string>
+    <string name="color_yellow">Jaune</string>
+    <string name="color_white">Blanc</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_dark_gray">Gris foncé</string>
+    <string name="color_light_gray">Gris clair</string>
+    <string name="color_dark_blue">Bleu foncé</string>
+    <string name="color_dark_green">Vert foncé</string>
+    <string name="color_dark_red">Rouge foncé</string>
+    <string name="color_dark_purple">Violet foncé</string>
 </resources>

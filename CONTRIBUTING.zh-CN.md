@@ -150,7 +150,7 @@ git config core.hooksPath .githooks
 | 🧪 | `run-tests` | 技能 | 完成任何代码改动时：JVM 测试、构建、lint、插桩拖动测试（会卸载应用） |
 | 🎛️ | `debug-tools` | 技能 | 用模拟输入代替真实应用或汽车，测试媒体卡片、通知岛、速度场景、天气或导航 |
 | 🧱 | `add-builtin-module` | 技能 | 添加用户可以在网格上放置、移动和调整大小的新卡片/模块/磁贴 |
-| ⚙️ | `add-setting` | 技能 | 某个功能需要开关或选项，从模型经 DataStore 和 ViewModel 一直到设置面板 |
+| ⚙️ | `add-setting` | 技能 | 某个功能需要开关或选项，从模型经 DataStore 和 ViewModel 一直到设置界面 |
 | 🔍 | `android-reviewer` | 代理 · Read/Grep/Glob/Bash | 实现之后、发起 PR 之前：分层、Compose/状态错误、生命周期泄漏、驾驶界面、英文注释 |
 | 👀 | `emulator-verifier` | 代理 · Read/Bash/Glob/Grep | 端到端验证界面改动：安装、通过 adb 运行场景、报告截图 |
 | 🌐 | `docs-translator` | 代理 · Read/Write/Edit/Glob/Grep | 英文文档（README、CONTRIBUTING、DEVELOPMENT）有改动，需要同步 `.es.md`/`.zh-CN.md` 副本 |

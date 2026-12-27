@@ -14,7 +14,7 @@ All notable changes to this project are documented here. The format follows
   added again with a tap. It has no places, trips or accounts, and another head unit model keeps its own
   reverse camera settings. Without the system's file picker it uses the launcher's folder and says where
 
-## [0.34.0] - 2026-12-27
+## [0.35.0] - 2026-12-27
 
 ### Added
 
@@ -32,9 +32,9 @@ All notable changes to this project are documented here. The format follows
 
 | Weather card | Possible ice announced |
 |---|---|
-| ![Weather card with the next hours and rain coming](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/weather-card.png) | ![Island and weather pill announcing possible ice](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/ice-warning.png) |
+| ![Weather card with the next hours and rain coming](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/weather-card.png) | ![Island and weather pill announcing possible ice](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.35.0/ice-warning.png) |
 
-## [0.33.0] - 2026-12-27
+## [0.34.0] - 2026-12-27
 
 ### Added
 
@@ -46,17 +46,17 @@ All notable changes to this project are documented here. The format follows
 
 **Speed alert:** driving at 90 km/h with the alert at 80. The speedometer and the edge of the scene turn red.
 
-![Home screen with the speed scene outlined in red at 90 km/h](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/speed-alert.png)
+![Home screen with the speed scene outlined in red at 90 km/h](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/speed-alert.png)
 
 It works with every speedometer style and in the light theme.
 
-![Number speedometer on a red plate in the light theme](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/speed-alert-light.png)
+![Number speedometer on a red plate in the light theme](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/speed-alert-light.png)
 
 You choose the speed in Settings.
 
-![Speed alert switch and its speed in settings](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/speed-alert-settings.png)
+![Speed alert switch and its speed in settings](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/speed-alert-settings.png)
 
-## [0.32.0] - 2026-12-27
+## [0.33.0] - 2026-12-27
 
 ### Added
 
@@ -69,13 +69,45 @@ You choose the speed in Settings.
 
 **Day / night theme:** the same place before and after sunset, without touching anything.
 
-![Home screen with the light theme at 5:45 pm, before sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/theme-day.png)
+![Home screen with the light theme at 5:45 pm, before sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-day.png)
 
-![The same home screen with the dark theme at 6:25 pm, after sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/theme-night.png)
+![The same home screen with the dark theme at 6:25 pm, after sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-night.png)
 
 **Dark with the headlights on:** at noon, with the headlights just turned on.
 
-![Theme options in settings with Day / night chosen and the headlights switch](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/theme-settings.png)
+![Theme options in settings with Day / night chosen and the headlights switch](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-settings.png)
+
+## [0.32.0] - 2026-12-27
+
+### Added
+
+- **Search in settings:** type what you want to change ("neon", "Toyota", "zoom") and tap a result to
+  go to that setting, which stays marked for a moment. If it depends on another one, it says which
+
+### Changed
+
+- **Settings in seven categories:** Appearance, Home screen, Bars, Speed and effects, Car, Music and
+  maps, and General, beside their settings (on narrow screens, first the list and then each page).
+  Options that depend on another one appear right under it, only when they apply
+- **Settings open faster:** only what is on screen is prepared, not every setting at once
+- **Clearer controls:** they answer at the first tap, sliders have − and + buttons, colors say their
+  name, names and descriptions are shorter, and a missing permission stands out with its button
+- **Accessibility in settings:** TalkBack reads each setting once with its value and announces results
+  and errors, and the focus is visible when using a rotary knob or keys
+
+### Screenshots
+
+**Settings in seven categories:** the list stays on the left and each page has only its own settings.
+
+![Settings with the categories on the left and the Appearance page open](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/settings-categories.png)
+
+**Search in settings:** it also finds the options inside a setting and says where they are.
+
+![Search for "neon" showing Speedometer style as the result](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/settings-search.png)
+
+Tapping the result opens that setting, marked for a moment.
+
+![Speedometer style marked with a border inside its page](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/settings-search-result.png)
 
 ## [0.31.0] - 2026-12-26
 
@@ -1081,7 +1113,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.34.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.35.0...develop
+[0.35.0]: https://github.com/maldos23/open-car-project/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
