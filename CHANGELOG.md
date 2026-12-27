@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-27
+
 ### Added
 
 - **Rain and ice warnings (Settings, off by default):** when the forecast has rain, snow, a storm or
@@ -17,6 +19,12 @@ All notable changes to this project are documented here. The format follows
 
 - **Weather after starting the car:** the last forecast is kept, if it is less than 3 hours old, so it
   shows before there is internet
+
+### Screenshots
+
+| Weather card | Possible ice announced |
+|---|---|
+| ![Weather card with the next hours and rain coming](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/weather-card.png) | ![Island and weather pill announcing possible ice](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.34.0/ice-warning.png) |
 
 ## [0.33.0] - 2026-12-27
 
@@ -1065,7 +1073,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.33.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.34.0...develop
+[0.34.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/maldos23/open-car-project/compare/v0.30.0...v0.31.0
