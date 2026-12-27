@@ -6,12 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.38.0] - 2026-12-27
+
 ### Added
 
 - **When the car starts (Settings → Car, off by default):** lowers the volume if it was left louder than the
   limit you choose, and plays the music where it was after a few seconds, with a large button that cancels
   both. It counts as a start when the head unit boots or wakes up after more than 5 minutes, and does nothing
   if music is already playing. Settings says whether a start has been noticed on your unit
+
+### Screenshots
+
+**When the car starts:** a few seconds to cancel before the music plays. Cancel also brings the volume back.
+
+![Home screen in Spanish with a notice counting down to the music and a Cancel button](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.38.0/notice-light.png)
+
+You choose the highest volume, and Settings says whether this head unit lets the launcher notice a start.
+
+![Settings to limit the volume and play the music when the car starts](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.38.0/settings.png)
 
 ## [0.37.0] - 2026-12-27
 
@@ -1165,7 +1177,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.37.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.38.0...develop
+[0.38.0]: https://github.com/maldos23/open-car-project/compare/v0.37.0...v0.38.0
 [0.37.0]: https://github.com/maldos23/open-car-project/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/maldos23/open-car-project/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/maldos23/open-car-project/compare/v0.34.0...v0.35.0
