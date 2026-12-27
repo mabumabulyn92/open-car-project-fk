@@ -24,6 +24,8 @@ class LauncherViewModelFactory(
                 deleteWidgetId = container.deleteWidgetId,
                 removeItem = container.removeItem,
                 restoreItem = container.restoreItem,
+                rebindWidget = container.rebindWidget,
+                restoreBackup = container.restoreBackup,
                 releaseRemovedWidgets = container.releaseRemovedWidgets,
                 moveItem = container.moveItem,
                 resizeItem = container.resizeItem,

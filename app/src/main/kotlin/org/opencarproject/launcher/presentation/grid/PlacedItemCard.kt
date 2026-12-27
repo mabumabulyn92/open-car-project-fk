@@ -35,6 +35,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AppBlocking
+import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -236,7 +237,9 @@ fun PlacedItemCard(
             },
         ) {
             when (item.kind) {
-                CatalogItemKind.WIDGET -> if (widgetHost != null) {
+                CatalogItemKind.WIDGET -> if (item.widgetId < 0) {
+                    PendingWidgetContent(item)
+                } else if (widgetHost != null) {
                     GlassWidgetHostView(
                         host = widgetHost,
                         appWidgetId = item.widgetId,
@@ -442,6 +445,30 @@ private fun MissingAppContent(item: PlacedItem) {
             text = item.title,
             color = color,
             style = MaterialTheme.typography.labelMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** Widget restored from a backup: the system asks the user before showing it again. */
+@Composable
+private fun PendingWidgetContent(item: PlacedItem) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(Icons.Rounded.Widgets, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(36.dp))
+        Text(item.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            stringResource(R.string.widget_add_again),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,

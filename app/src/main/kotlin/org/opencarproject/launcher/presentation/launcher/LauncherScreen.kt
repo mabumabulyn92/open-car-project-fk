@@ -161,7 +161,9 @@ import org.opencarproject.launcher.presentation.widget.IslandMinWidth
 import org.opencarproject.launcher.presentation.widget.NotificationIsland
 import org.opencarproject.launcher.presentation.widget.ClimateBar
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
+import org.opencarproject.launcher.data.source.BackupFiles
 import org.opencarproject.launcher.data.source.ClimateSource
+import org.opencarproject.launcher.data.source.UpdateSource
 import org.opencarproject.launcher.presentation.widget.NotificationsCard
 import org.opencarproject.launcher.presentation.widget.PhoneProjection
 import kotlinx.coroutines.launch
@@ -555,6 +557,10 @@ fun LauncherScreen(
                         ClimateSource.setNativePopup(context, show)
                         viewModel.onSettingsChange { it.copy(hideNativeAcPopup = !show) }
                     },
+                    currentBackup = {
+                        viewModel.currentBackup(UpdateSource.currentVersion(context), BackupFiles.device, System.currentTimeMillis())
+                    },
+                    onRestoreBackup = { viewModel.restoreBackup(it, BackupFiles.device) },
                     scrollState = settingsScroll,
                 )
             }

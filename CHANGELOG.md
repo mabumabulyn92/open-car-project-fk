@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Backup (Settings):** saves the home screen, the bar shortcuts and the settings to a file, and restores
+  them after reinstalling or on another head unit. It checks the file, says what it holds before replacing
+  anything, and the restore can be undone. Widgets that Android asks about come back in their place and are
+  added again with a tap. It has no places, trips or accounts, and another head unit model keeps its own
+  reverse camera settings. Without the system's file picker it uses the launcher's folder and says where
+
 ## [0.34.0] - 2026-12-27
 
 ### Added

@@ -45,6 +45,7 @@ de Clean Architecture.
 | **Dock inferior** | Reloj, cajón de apps, botón de Google Assistant con sugerencias rotativas, accesos directos a apps, hotspot, señal (4G/5G, estándar Wi-Fi), volumen, notificaciones, ajustes. |
 | **Barra de navegación** | Botones sencillos opcionales de atrás / inicio / recientes sobre los de Android, en todas las apps: estilos, tamaños, posiciones, colores, un cuarto botón y gestos de deslizar y mantener. |
 | **Ajustes** | Tema (sistema/claro/oscuro, o día/noche automático según los faros y el sol), color de acento (incl. Material You), fondo (sólido / fondo de pantalla / degradado animado con partículas), unidades (°C/°F, km/h/mph), 12/24 h, idioma (5), zoom de la interfaz, estilo y tamaño de iconos del menú de apps, qué mostrar en las barras y más. |
+| **Respaldo** | Guarda la pantalla de inicio, los accesos y los ajustes en un archivo y los restaura al reinstalar o en otra unidad, con opción de deshacer. |
 
 > La interfaz está disponible en inglés, español, chino simplificado, portugués y francés
 > (Configuración → Idioma). Nuevos idiomas son bienvenidos; consulta [CONTRIBUTING.es.md](CONTRIBUTING.es.md).

@@ -4,6 +4,7 @@ import java.io.IOException
 import org.opencarproject.launcher.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import org.opencarproject.launcher.core.pure.Backup
 import org.opencarproject.launcher.core.pure.TopBarSides
 import org.opencarproject.launcher.core.model.CatalogItem
 import org.opencarproject.launcher.core.model.CatalogItemKind
@@ -38,7 +39,9 @@ import org.opencarproject.launcher.domain.usecase.MoveItem
 import org.opencarproject.launcher.domain.usecase.ObserveCatalog
 import org.opencarproject.launcher.domain.usecase.ObserveSettings
 import org.opencarproject.launcher.domain.usecase.ReleaseRemovedWidgets
+import org.opencarproject.launcher.domain.usecase.RebindWidget
 import org.opencarproject.launcher.domain.usecase.RemoveItem
+import org.opencarproject.launcher.domain.usecase.RestoreBackup
 import org.opencarproject.launcher.domain.usecase.ResizeItem
 import org.opencarproject.launcher.domain.usecase.RestoreItem
 import org.opencarproject.launcher.domain.usecase.UpdateSettings
@@ -53,6 +56,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -82,6 +86,8 @@ class LauncherViewModel(
     private val deleteWidgetId: DeleteWidgetId,
     private val removeItem: RemoveItem,
     private val restoreItem: RestoreItem,
+    private val rebindWidget: RebindWidget,
+    private val restoreBackup: RestoreBackup,
     private val releaseRemovedWidgets: ReleaseRemovedWidgets,
     private val moveItem: MoveItem,
     private val resizeItem: ResizeItem,
@@ -223,6 +229,12 @@ class LauncherViewModel(
 
     /** The user picked a widget in the system picker (permission already granted). */
     fun onWidgetPicked(appWidgetId: Int, provider: String) {
+        val pending = pendingRebind
+        pendingRebind = null
+        if (pending != null) {
+            mutateLayout { rebindWidget.attach(it, pending, appWidgetId).also { _widgetConfigureRequest.emit(appWidgetId) } }
+            return
+        }
         val candidate = uiState.value.catalog
             .firstOrNull { it.kind == CatalogItemKind.WIDGET && it.key == provider }
         if (candidate == null) {
@@ -257,7 +269,27 @@ class LauncherViewModel(
 
     /** The user cancelled the permission: release the reserved id. */
     fun onWidgetPickCancelled(appWidgetId: Int) {
+        pendingRebind = null
         deleteWidgetId(appWidgetId)
+    }
+
+    /** Card waiting for the user to allow its widget (see [RebindWidget]). */
+    private var pendingRebind: String? = null
+
+    /** Tapped a widget restored from a backup that still has no widget. */
+    private fun onRebindWidget(item: PlacedItem) = mutateLayout { current ->
+        when (val result = rebindWidget(current, item)) {
+            is AddItemResult.Success -> {
+                result.layout.items.firstOrNull { it.cell == item.cell }?.let { _widgetConfigureRequest.emit(it.widgetId) }
+                return@mutateLayout result.layout
+            }
+            is AddItemResult.NeedsWidgetPick -> {
+                pendingRebind = item.id
+                _widgetBindRequest.emit(result.appWidgetId to result.provider)
+            }
+            AddItemResult.NoSpace, AddItemResult.Unavailable -> _messages.emit(R.string.widget_unavailable)
+        }
+        null
     }
 
     /** Takes a card off the home screen; [onUndoRemoval] puts it back. */
@@ -437,6 +469,27 @@ class LauncherViewModel(
         }
     }
 
+    // ---- Backup ----
+
+    /** The home screen, shortcuts and settings as they are now. */
+    fun currentBackup(appVersion: String, device: String, nowMs: Long) =
+        Backup(layout.value, settings.value, appVersion, device, nowMs)
+
+    /** Replaces everything with [backup]; false if it couldn't be saved. Finishes even if the caller goes away. */
+    suspend fun restoreBackup(backup: Backup, device: String): Boolean = viewModelScope.async {
+        layoutMutex.withLock {
+            try {
+                layout.value = restoreBackup(backup, layout.value, device)
+                _gridError.value = null
+                // What was removed belonged to the replaced home screen.
+                _removals.value = emptyList()
+                true
+            } catch (_: IOException) {
+                false
+            }
+        }
+    }.await()
+
     // ---- Direct interaction ----
 
     /**
@@ -459,6 +512,8 @@ class LauncherViewModel(
         if (interaction.value.layoutMode != LayoutMode.NORMAL) return
         if (item.kind == CatalogItemKind.APP) {
             onLaunchApp(item.componentKey)
+        } else if (item.kind == CatalogItemKind.WIDGET && item.widgetId < 0) {
+            onRebindWidget(item)
         }
     }
 

@@ -47,6 +47,7 @@
     <string name="app_missing">App indisponible</string>
     <string name="app_missing_desc">Elle a peut-être été désinstallée ou désactivée. Retirer ses raccourcis de l\'écran d\'accueil et de la barre ?</string>
     <string name="app_missing_remove">Retirer</string>
+    <string name="widget_add_again">Touchez pour l’ajouter à nouveau</string>
     <!-- Shown in the speedometer when location permission is missing; tap to grant it. -->
     <string name="speed_needs_gps">GPS</string>
     <string name="speed_value">%1$d %2$s</string>
@@ -391,6 +392,28 @@
     <string name="settings_updates">Mises à jour</string>
     <string name="settings_updates_version">Version installée %1$s</string>
     <string name="settings_updates_keep">La mise à jour conserve vos réglages et votre écran d\'accueil.</string>
+    <string name="settings_backup">Sauvegarde</string>
+    <string name="settings_backup_desc">Écran d’accueil, raccourcis et réglages dans un fichier. Sans lieux, trajets ni comptes.</string>
+    <string name="backup_moving">Disponible lorsque la voiture est à l’arrêt.</string>
+    <string name="backup_save">Enregistrer dans un fichier</string>
+    <string name="backup_restore">Restaurer depuis un fichier</string>
+    <string name="backup_undo">Annuler la restauration</string>
+    <string name="backup_saved">Sauvegarde enregistrée.</string>
+    <string name="backup_saved_in">Enregistré dans %1$s. Copiez-le ailleurs : il est supprimé si le launcher est désinstallé.</string>
+    <string name="backup_save_error">Enregistrement impossible. Rien n’a changé.</string>
+    <string name="backup_none">Aucune sauvegarde. Placez le fichier dans %1$s et réessayez.</string>
+    <string name="backup_unreadable">Ce fichier n’est pas une sauvegarde de ce launcher, ou il est endommagé.</string>
+    <string name="backup_newer">La sauvegarde vient d’une version plus récente. Mettez d’abord à jour le launcher.</string>
+    <string name="backup_restored">Restauré.</string>
+    <string name="backup_undone">Tout est redevenu comme avant.</string>
+    <plurals name="backup_cards">
+        <item quantity="one">%1$d carte</item>
+        <item quantity="many">%1$d cartes</item>
+        <item quantity="other">%1$d cartes</item>
+    </plurals>
+    <string name="backup_confirm">Remplacer l’écran d’accueil et les réglages ?</string>
+    <string name="backup_confirm_desc">Vous pourrez annuler ensuite. Certains widgets devront être touchés pour être ajoutés à nouveau.</string>
+    <string name="backup_replace">Remplacer</string>
     <string name="settings_updates_check">Rechercher des mises à jour</string>
     <string name="settings_updates_checking">Recherche…</string>
     <string name="settings_updates_latest">Vous avez la dernière version</string>

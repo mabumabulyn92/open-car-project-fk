@@ -6,11 +6,15 @@ import org.opencarproject.launcher.core.model.CatalogItem
 import org.opencarproject.launcher.core.model.CatalogItemKind
 import org.opencarproject.launcher.core.model.Cell
 import org.opencarproject.launcher.core.model.LayoutDefinition
+import org.opencarproject.launcher.domain.repository.SettingsRepository
+import org.opencarproject.launcher.core.pure.Backup
+import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.PlacedItem
 import org.opencarproject.launcher.core.pure.GridMath
 import org.opencarproject.launcher.domain.repository.LayoutRepository
 import org.opencarproject.launcher.domain.repository.WidgetHostGateway
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -31,6 +35,7 @@ private class FakeWidgetHost : WidgetHostGateway {
     var nextId = 100
     override fun allocateAppWidgetId(): Int = nextId++
     override fun bindWidgetIfAllowed(appWidgetId: Int, provider: String): Boolean = true
+    override fun isBound(appWidgetId: Int, provider: String) = false
     override fun deleteWidget(appWidgetId: Int) = Unit
     override fun launchApp(component: String) = true
     override fun launchAssistant() = Unit
@@ -38,6 +43,53 @@ private class FakeWidgetHost : WidgetHostGateway {
 
 /** Tests for the business use cases. */
 class UseCaseTest {
+
+    private fun widgetItem(id: Int, provider: String, column: Int) = item("widget-$id", Cell(0, column))
+        .copy(kind = CatalogItemKind.WIDGET, componentKey = provider, widgetId = id)
+
+    private class FakeSettings : SettingsRepository {
+        val state = MutableStateFlow(LauncherSettings())
+        override fun observeSettings() = state
+        override suspend fun updateSettings(transform: (LauncherSettings) -> LauncherSettings) { state.value = transform(state.value) }
+    }
+
+    @Test
+    fun restoreBackup_keepsOwnWidgets_bindsAllowedOnes_andLeavesTheRestPending() = runTest {
+        val deleted = mutableListOf<Int>()
+        val host = object : WidgetHostGateway by FakeWidgetHost() {
+            override fun isBound(appWidgetId: Int, provider: String) = appWidgetId == 5 && provider == "own/W"
+            override fun bindWidgetIfAllowed(appWidgetId: Int, provider: String) =
+                if (provider == "gone/W") throw IllegalArgumentException("provider gone") else provider == "allowed/W"
+            override fun deleteWidget(appWidgetId: Int) { deleted += appWidgetId }
+        }
+        val saved = LayoutDefinition(
+            items = listOf(widgetItem(5, "own/W", 0), widgetItem(6, "allowed/W", 1), widgetItem(7, "ask/W", 2), widgetItem(8, "gone/W", 3)),
+        )
+        val current = LayoutDefinition(items = listOf(widgetItem(5, "own/W", 0), widgetItem(9, "replaced/W", 1)), removedWidgetIds = listOf(3))
+        val repo = FakeLayoutRepository(current)
+        val settings = FakeSettings()
+        val backup = Backup(saved, LauncherSettings(fullscreen = true), "1", "unit", 0)
+
+        val restored = RestoreBackup(host, repo, settings)(backup, current, "unit")
+
+        assertEquals(listOf(5, 100, -1, -1), restored.items.map { it.widgetId })
+        assertEquals("ids stay unique", 4, restored.items.map { it.id }.toSet().size)
+        assertEquals(saved.items.map { it.cell }, restored.items.map { it.cell })
+        // The replaced widget isn't freed yet, so undoing the restore gets it back; failed ids are.
+        assertEquals(listOf(3, 9), restored.removedWidgetIds)
+        assertEquals(listOf(101, 102), deleted)
+        assertEquals(restored, repo.observeLayout().first())
+        assertTrue(settings.state.value.fullscreen)
+    }
+
+    @Test
+    fun rebindWidget_fillsTheSameCard() = runTest {
+        val pending = widgetItem(-1, "pkg/W", 2).copy(id = "widget-pending-0")
+        val current = LayoutDefinition(items = listOf(item("a", Cell(0, 0)), pending))
+        val result = RebindWidget(FakeWidgetHost(), FakeLayoutRepository())(current, pending) as AddItemResult.Success
+        assertEquals(listOf("a", "widget-100"), result.layout.items.map { it.id })
+        assertEquals(pending.cell, result.layout.items[1].cell)
+    }
 
     @Test
     fun addApp_twice_keepsSingleCopy() = runTest {

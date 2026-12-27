@@ -47,6 +47,7 @@
     <string name="app_missing">应用不可用</string>
     <string name="app_missing_desc">该应用可能已被卸载或停用。要从主屏幕和底栏移除其快捷方式吗？</string>
     <string name="app_missing_remove">移除</string>
+    <string name="widget_add_again">点按以重新添加</string>
     <!-- Shown in the speedometer when location permission is missing; tap to grant it. -->
     <string name="speed_needs_gps">GPS</string>
     <string name="speed_value">%1$d %2$s</string>
@@ -385,6 +386,26 @@
     <string name="settings_updates">更新</string>
     <string name="settings_updates_version">已安装版本 %1$s</string>
     <string name="settings_updates_keep">更新会保留你的设置和桌面布局。</string>
+    <string name="settings_backup">备份</string>
+    <string name="settings_backup_desc">将主屏幕、快捷方式和设置保存到一个文件中。不包含地点、行程或帐号。</string>
+    <string name="backup_moving">停车后可用。</string>
+    <string name="backup_save">保存到文件</string>
+    <string name="backup_restore">从文件恢复</string>
+    <string name="backup_undo">撤销恢复</string>
+    <string name="backup_saved">备份已保存。</string>
+    <string name="backup_saved_in">已保存到 %1$s。请复制到其他位置：卸载桌面时会一并删除。</string>
+    <string name="backup_save_error">无法保存。未做任何更改。</string>
+    <string name="backup_none">没有备份。请将文件放入 %1$s 后重试。</string>
+    <string name="backup_unreadable">该文件不是此桌面的备份，或已损坏。</string>
+    <string name="backup_newer">该备份来自更新的版本。请先更新桌面。</string>
+    <string name="backup_restored">已恢复。</string>
+    <string name="backup_undone">已恢复原状。</string>
+    <plurals name="backup_cards">
+        <item quantity="other">%1$d 张卡片</item>
+    </plurals>
+    <string name="backup_confirm">替换主屏幕和设置？</string>
+    <string name="backup_confirm_desc">之后可以撤销。部分小部件需要点按才能重新添加。</string>
+    <string name="backup_replace">替换</string>
     <string name="settings_updates_check">检查更新</string>
     <string name="settings_updates_checking">正在检查…</string>
     <string name="settings_updates_latest">已是最新版本</string>

@@ -47,6 +47,7 @@
     <string name="app_missing">App no disponible</string>
     <string name="app_missing_desc">Puede que se haya desinstalado o desactivado. ¿Quitar sus accesos de la pantalla de inicio y de la barra?</string>
     <string name="app_missing_remove">Quitar</string>
+    <string name="widget_add_again">Toca para volver a agregarlo</string>
     <!-- Shown in the speedometer when location permission is missing; tap to grant it. -->
     <string name="speed_needs_gps">GPS</string>
     <string name="speed_value">%1$d %2$s</string>
@@ -391,6 +392,28 @@
     <string name="settings_updates">Actualizaciones</string>
     <string name="settings_updates_version">Versión instalada %1$s</string>
     <string name="settings_updates_keep">Al actualizar se conservan tus ajustes y tu escritorio.</string>
+    <string name="settings_backup">Respaldo</string>
+    <string name="settings_backup_desc">Pantalla de inicio, accesos y ajustes en un archivo. No incluye lugares, viajes ni cuentas.</string>
+    <string name="backup_moving">Disponible con el auto detenido.</string>
+    <string name="backup_save">Guardar en un archivo</string>
+    <string name="backup_restore">Restaurar de un archivo</string>
+    <string name="backup_undo">Deshacer la restauración</string>
+    <string name="backup_saved">Respaldo guardado.</string>
+    <string name="backup_saved_in">Guardado en %1$s. Cópialo a otro lugar: se borra si se desinstala el launcher.</string>
+    <string name="backup_save_error">No se pudo guardar. No cambió nada.</string>
+    <string name="backup_none">No hay respaldos. Pon el archivo en %1$s e inténtalo de nuevo.</string>
+    <string name="backup_unreadable">Ese archivo no es un respaldo de este launcher o está dañado.</string>
+    <string name="backup_newer">El respaldo es de una versión más nueva. Actualiza primero el launcher.</string>
+    <string name="backup_restored">Restaurado.</string>
+    <string name="backup_undone">Todo quedó como estaba.</string>
+    <plurals name="backup_cards">
+        <item quantity="one">%1$d tarjeta</item>
+        <item quantity="many">%1$d tarjetas</item>
+        <item quantity="other">%1$d tarjetas</item>
+    </plurals>
+    <string name="backup_confirm">¿Reemplazar la pantalla de inicio y los ajustes?</string>
+    <string name="backup_confirm_desc">Después lo puedes deshacer. Algunos widgets pedirán un toque para volver a agregarse.</string>
+    <string name="backup_replace">Reemplazar</string>
     <string name="settings_updates_check">Buscar actualizaciones</string>
     <string name="settings_updates_checking">Buscando…</string>
     <string name="settings_updates_latest">Tienes la versión más reciente</string>

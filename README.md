@@ -42,6 +42,7 @@ Built with **Kotlin + Jetpack Compose (Material 3)**, native Android APIs (`AppW
 | **Bottom dock** | Clock, app drawer, Google Assistant button with rotating suggestions, app shortcuts, hotspot, signal (4G/5G, Wi-Fi standard), volume, notifications, settings. |
 | **Navigation bar** | Optional simple back / home / recents buttons over Android's own, in every app: icon styles, sizes, positions, colors, a fourth button and swipe / hold gestures. |
 | **Settings** | Theme (system/light/dark, or automatic day/night by the headlights and the sun), accent color (incl. Material You), background (solid / wallpaper / animated gradient with particles), units (°C/°F, km/h/mph), 12/24 h, language (5), UI zoom, app-menu style and icon size, what to show in the bars, and more. |
+| **Backup** | Saves the home screen, shortcuts and settings to a file and restores them after reinstalling or on another head unit, with undo. |
 
 > The UI is available in English, Spanish, Simplified Chinese, Portuguese and French (Settings →
 > Language). New languages are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).

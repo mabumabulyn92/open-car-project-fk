@@ -38,7 +38,7 @@ data class PlacedItem(
     val kind: CatalogItemKind,
     /** Source component: "package/class" (widget) or "package/activity" (app). */
     val componentKey: String,
-    /** Native appWidgetId for [CatalogItemKind.WIDGET]; `-1` for apps. */
+    /** Native appWidgetId for [CatalogItemKind.WIDGET] (`-1`: restored from a backup, still without its widget); `-1` for apps. */
     val widgetId: Int = -1,
     val cell: Cell,
     val span: Cell,
@@ -71,6 +71,7 @@ sealed interface Removal {
 }
 
 /** Launcher settings (persisted separately from the layout). */
+@Serializable
 data class LauncherSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     /** Rain, snow or possible ice coming in the forecast: a line in the weather pill and an alert on the island. */

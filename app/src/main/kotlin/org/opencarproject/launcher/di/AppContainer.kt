@@ -24,7 +24,9 @@ import org.opencarproject.launcher.domain.usecase.MoveItem
 import org.opencarproject.launcher.domain.usecase.ObserveCatalog
 import org.opencarproject.launcher.domain.usecase.ObserveSettings
 import org.opencarproject.launcher.domain.usecase.ReleaseRemovedWidgets
+import org.opencarproject.launcher.domain.usecase.RebindWidget
 import org.opencarproject.launcher.domain.usecase.RemoveItem
+import org.opencarproject.launcher.domain.usecase.RestoreBackup
 import org.opencarproject.launcher.domain.usecase.RestoreItem
 import org.opencarproject.launcher.domain.usecase.ResizeItem
 import org.opencarproject.launcher.domain.usecase.SaveLayout
@@ -64,6 +66,8 @@ class AppContainer(context: Context) {
     val deleteWidgetId = DeleteWidgetId(hostGateway)
     val removeItem = RemoveItem(layoutRepository)
     val restoreItem = RestoreItem(layoutRepository)
+    val rebindWidget = RebindWidget(hostGateway, layoutRepository)
+    val restoreBackup = RestoreBackup(hostGateway, layoutRepository, settingsRepository)
     val releaseRemovedWidgets = ReleaseRemovedWidgets(hostGateway, layoutRepository)
     val moveItem = MoveItem(layoutRepository)
     val resizeItem = ResizeItem(layoutRepository)

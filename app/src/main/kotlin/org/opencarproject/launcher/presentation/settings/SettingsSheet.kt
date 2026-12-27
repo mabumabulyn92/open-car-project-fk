@@ -106,6 +106,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
+import org.opencarproject.launcher.core.pure.Backup
 import org.opencarproject.launcher.core.pure.GridColumnsRange
 import org.opencarproject.launcher.core.pure.ModuleCornerRange
 import org.opencarproject.launcher.core.model.AssistantStyle
@@ -183,6 +184,9 @@ fun SettingsSheet(
     /** The head unit's own AC popup (null: no vendor CAN app, the option is hidden). */
     nativeAcPopup: Boolean?,
     onNativeAcPopupChange: (Boolean) -> Unit,
+    /** What a backup made now would hold, and the restore of one (false: it couldn't be saved). */
+    currentBackup: () -> Backup,
+    onRestoreBackup: suspend (Backup) -> Boolean,
     // Hoisted by the caller so the position survives closing and reopening (e.g. around "Test").
     scrollState: ScrollState = rememberScrollState(),
 ) {
@@ -661,6 +665,8 @@ fun SettingsSheet(
             }
 
             StartupAnimationSettings(settings, onChange)
+
+            BackupSettings(currentBackup, onRestoreBackup)
 
             UpdateSettings(settings, onChange)
 

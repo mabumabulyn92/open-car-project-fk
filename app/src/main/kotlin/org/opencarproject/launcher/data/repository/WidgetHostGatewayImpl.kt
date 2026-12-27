@@ -27,6 +27,10 @@ class WidgetHostGatewayImpl(
         return manager.bindAppWidgetIdIfAllowed(appWidgetId, component)
     }
 
+    override fun isBound(appWidgetId: Int, provider: String): Boolean =
+        appWidgetId >= 0 && host.appWidgetIds.contains(appWidgetId) &&
+            manager.getAppWidgetInfo(appWidgetId)?.provider == ComponentName.unflattenFromString(provider)
+
     override fun deleteWidget(appWidgetId: Int) {
         host.deleteAppWidgetId(appWidgetId)
     }

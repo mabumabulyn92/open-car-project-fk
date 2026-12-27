@@ -13,6 +13,9 @@ interface WidgetHostGateway {
     /** Tries to bind the widget to the provider; `false` if the system rejects it. */
     fun bindWidgetIfAllowed(appWidgetId: Int, provider: String): Boolean
 
+    /** Whether [appWidgetId] is one of ours and shows that provider. */
+    fun isBound(appWidgetId: Int, provider: String): Boolean
+
     /** Releases an `appWidgetId` when a widget is removed. */
     fun deleteWidget(appWidgetId: Int)
 

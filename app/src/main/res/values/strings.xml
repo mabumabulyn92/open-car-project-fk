@@ -55,6 +55,7 @@
     <string name="app_missing">App not available</string>
     <string name="app_missing_desc">It may have been uninstalled or disabled. Remove its shortcuts from the home screen and the bar?</string>
     <string name="app_missing_remove">Remove</string>
+    <string name="widget_add_again">Tap to add it again</string>
     <!-- Shown in the speedometer when location permission is missing; tap to grant it. -->
     <string name="speed_needs_gps">GPS</string>
     <!-- Speed and its unit, read aloud by screen readers. -->
@@ -414,6 +415,27 @@
     <string name="settings_updates">Updates</string>
     <string name="settings_updates_version">Installed version %1$s</string>
     <string name="settings_updates_keep">Updating keeps your settings and layout.</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_backup_desc">Home screen, shortcuts and settings in one file. It doesn’t include places, trips or accounts.</string>
+    <string name="backup_moving">Available when the car is stopped.</string>
+    <string name="backup_save">Save to a file</string>
+    <string name="backup_restore">Restore from a file</string>
+    <string name="backup_undo">Undo the restore</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_saved_in">Saved in %1$s. Copy it somewhere else: it is deleted if the launcher is uninstalled.</string>
+    <string name="backup_save_error">It couldn’t be saved. Nothing has changed.</string>
+    <string name="backup_none">There are no backups. Put the file in %1$s and try again.</string>
+    <string name="backup_unreadable">That file isn’t a backup of this launcher, or it is damaged.</string>
+    <string name="backup_newer">The backup is from a newer version. Update the launcher first.</string>
+    <string name="backup_restored">Restored.</string>
+    <string name="backup_undone">Everything is as it was.</string>
+    <plurals name="backup_cards">
+        <item quantity="one">%1$d card</item>
+        <item quantity="other">%1$d cards</item>
+    </plurals>
+    <string name="backup_confirm">Replace the home screen and settings?</string>
+    <string name="backup_confirm_desc">You can undo it afterwards. Some widgets will need a tap to be added again.</string>
+    <string name="backup_replace">Replace</string>
     <string name="settings_updates_check">Check for updates</string>
     <string name="settings_updates_checking">Checking…</string>
     <string name="settings_updates_latest">You have the latest version</string>
