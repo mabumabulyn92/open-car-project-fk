@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Speed alert (Settings, off by default):** the speedometer turns red after two seconds more than
+  3 km/h over a speed you choose, and goes back when you slow down to it. It is a personal reminder: it
+  doesn't know the road's limit. It needs the speed from GPS and shows on the home screen
+
 ## [0.32.0] - 2026-12-27
 
 ### Added

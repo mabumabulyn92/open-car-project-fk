@@ -89,6 +89,9 @@ data class LauncherSettings(
     val speedSource: SpeedSource = SpeedSource.GPS,
     /** Above this speed the car turns into a rocket. */
     val rocketKmh: Int = 90,
+    /** The speedometer turns red over [speedAlertKmh], a speed the driver picks (it knows no road limits). */
+    val speedAlert: Boolean = false,
+    val speedAlertKmh: Int = 120,
     /** The whole screen takes off when the car reaches [ultraTakeoffKmh]. */
     val ultraTakeoff: Boolean = false,
     val ultraTakeoffKmh: Int = 120,

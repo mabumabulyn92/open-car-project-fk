@@ -150,6 +150,11 @@
     <string name="settings_speed_scene">Scène de vitesse</string>
     <string name="settings_speed_scene_desc">Une voiture en ville qui se transforme en fusée quand vous roulez vite, du côté opposé à la météo.</string>
     <string name="settings_rocket_from">Fusée à partir de (%1$s)</string>
+    <string name="settings_speed_alert">Alerte de vitesse</string>
+    <string name="settings_speed_alert_desc">Le compteur devient rouge au-delà de la vitesse choisie. Un rappel personnel : il ne connaît pas la limite de la route.</string>
+    <string name="settings_speed_alert_needs_gps">Nécessite la vitesse du GPS : les capteurs ne font que l’estimer.</string>
+    <string name="settings_speed_alert_from">Alerter au-delà de (%1$s)</string>
+    <string name="speed_alert_over">Au-delà de la vitesse choisie</string>
     <string name="settings_ultra_takeoff">Décollage à ultra-vitesse</string>
     <string name="settings_ultra_takeoff_desc">Tout l\'écran décolle et affiche votre vitesse en grand quand vous atteignez celle choisie. Touchez pour passer.</string>
     <string name="settings_ultra_takeoff_from">Décoller à partir de (%1$s)</string>

@@ -162,6 +162,11 @@
     <string name="settings_speed_scene">Speed scene</string>
     <string name="settings_speed_scene_desc">A car in the city that turns into a rocket when you go fast, opposite the weather.</string>
     <string name="settings_rocket_from">Rocket from (%1$s)</string>
+    <string name="settings_speed_alert">Speed alert</string>
+    <string name="settings_speed_alert_desc">The speedometer turns red when you go over a speed you choose. A personal reminder: it doesn’t know the road’s limit.</string>
+    <string name="settings_speed_alert_needs_gps">Needs the speed from GPS: the sensors only estimate it.</string>
+    <string name="settings_speed_alert_from">Alert over (%1$s)</string>
+    <string name="speed_alert_over">Over your chosen speed</string>
     <string name="settings_ultra_takeoff">Takeoff at ultra speed</string>
     <string name="settings_ultra_takeoff_desc">The whole screen takes off and shows your speed in big numbers when you reach the speed you choose. Tap to skip it.</string>
     <string name="settings_ultra_takeoff_from">Take off from (%1$s)</string>

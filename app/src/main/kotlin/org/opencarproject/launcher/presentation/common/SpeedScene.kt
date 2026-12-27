@@ -78,8 +78,10 @@ fun SpeedScene(
     showDial: Boolean = true,
     dialStyle: SpeedDialStyle = SpeedDialStyle.CIRCLE,
     mph: Boolean = false,
+    alertKmh: Int? = null,
 ) {
     val vehicleSpeed = rememberVehicleSpeed(source)
+    val alert by rememberSpeedAlert(vehicleSpeed, alertKmh)
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     val needsGps = vehicleSpeed.needsGps
     // Only the switch recomposes; the speed itself is read while drawing.
@@ -125,6 +127,8 @@ fun SpeedScene(
         modifier
             .size(width = 320.dp, height = SceneHeight)
             .clip(RoundedCornerShape(50))
+            // The outline goes around the whole scene: the speedometer in it may be hidden.
+            .speedAlert(alert, corner = SceneHeight / 2, plate = false)
             .clickable(enabled = needsGps) { permission.launch(Manifest.permission.ACCESS_FINE_LOCATION) },
     ) {
         Canvas(Modifier.fillMaxSize()) {
@@ -155,6 +159,7 @@ fun SpeedScene(
             time = { time },
             needsGps = needsGps,
             modifier = Modifier.align(Alignment.CenterEnd).padding(end = if (isBoxyGauge(dialStyle)) 16.dp else 4.dp),
+            alert = alert,
         )
     }
 }
@@ -258,8 +263,9 @@ private val ReadoutShadow = TextStyle(shadow = Shadow(Color(0x99000000), Offset(
  * up when passing the rocket speed.
  */
 @Composable
-fun StandaloneSpeedometer(style: SpeedDialStyle, source: SpeedSource, rocketKmh: Int, mph: Boolean, modifier: Modifier = Modifier) {
+fun StandaloneSpeedometer(style: SpeedDialStyle, source: SpeedSource, rocketKmh: Int, mph: Boolean, modifier: Modifier = Modifier, alertKmh: Int? = null) {
     val speed = rememberVehicleSpeed(source)
+    val alert by rememberSpeedAlert(speed, alertKmh)
     val onFire by remember(speed, rocketKmh) { derivedStateOf { speed.rawKmh >= rocketKmh } }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     var time by remember { mutableFloatStateOf(0f) }
@@ -282,6 +288,7 @@ fun StandaloneSpeedometer(style: SpeedDialStyle, source: SpeedSource, rocketKmh:
             needsGps = speed.needsGps,
             modifier = Modifier,
             standalone = true,
+            alert = alert,
         )
     }
 }
@@ -298,8 +305,12 @@ internal fun SpeedReadout(
     needsGps: Boolean,
     modifier: Modifier,
     standalone: Boolean = false,
+    alert: Boolean = false,
 ) {
-    val fire = animateFloatAsState(if (onFire) 1f else 0f, tween(500), label = "fire")
+    @Suppress("NAME_SHADOWING")
+    val modifier = modifier.speedAlert(alert, corner = gaugeCorner(style))
+    // The alert outranks the show: no flames over it.
+    val fire = animateFloatAsState(if (onFire && !alert) 1f else 0f, tween(500), label = "fire")
     when (style) {
         SpeedDialStyle.CIRCLE -> SpeedDial(kmh, mph, rocketKmh, { fire.value }, time, needsGps, if (standalone) modifier.size(SceneHeight) else modifier)
         SpeedDialStyle.INLINE -> SpeedInline(kmh, mph, { fire.value }, time, needsGps, modifier, standalone)
@@ -310,8 +321,8 @@ internal fun SpeedReadout(
             rocketKmh,
             { fire.value },
             needsGps,
-            // Over the scene the ink is always white; alone it follows the theme.
-            ink = if (standalone) MaterialTheme.colorScheme.onBackground else Color.White,
+            // Over the scene or the alert's plate the ink is always white; alone it follows the theme.
+            ink = if (standalone && !alert) MaterialTheme.colorScheme.onBackground else Color.White,
             height = if (standalone) SceneHeight else SceneHeight - 10.dp,
             modifier = modifier,
         )

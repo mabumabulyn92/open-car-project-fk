@@ -142,6 +142,7 @@ import org.opencarproject.launcher.presentation.common.ScreenTakeoff
 import org.opencarproject.launcher.presentation.common.TakeoffLight
 import org.opencarproject.launcher.presentation.common.TakeoffSpace
 import org.opencarproject.launcher.presentation.common.UltraSpeedEffect
+import org.opencarproject.launcher.presentation.common.activeSpeedAlertKmh
 import org.opencarproject.launcher.presentation.common.takingOff
 import org.opencarproject.launcher.presentation.common.VolumeButton
 import org.opencarproject.launcher.presentation.common.WeatherIndicator
@@ -523,6 +524,7 @@ fun LauncherScreen(
                     onSpeedDialPositionChange = viewModel::onSpeedDialPositionChange,
                     onSpeedSceneChange = viewModel::onSpeedSceneChange,
                     onRocketKmhChange = viewModel::onRocketKmhChange,
+                    onSpeedAlertKmhChange = viewModel::onSpeedAlertKmhChange,
                     onUltraTakeoffKmhChange = viewModel::onUltraTakeoffKmhChange,
                     onUltraTakeoffTest = {
                         // Unlike the glow's demo, it lands on the home screen, not back in settings.
@@ -705,6 +707,7 @@ private fun TopBar(
                 style = settings.speedDialStyle,
                 source = settings.speedSource,
                 rocketKmh = settings.rocketKmh,
+                alertKmh = settings.activeSpeedAlertKmh,
                 mph = SpeedUnits.usesMph(settings.speedUnit, androidx.compose.ui.text.intl.Locale.current.region),
             )
         }
@@ -721,6 +724,7 @@ private fun TopBar(
             SpeedScene(
                 source = settings.speedSource,
                 rocketKmh = settings.rocketKmh,
+                alertKmh = settings.activeSpeedAlertKmh,
                 vehicle = settings.vehicleShape,
                 color = Color(settings.vehicleColor.argb),
                 theme = settings.sceneTheme,

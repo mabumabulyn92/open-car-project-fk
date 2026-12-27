@@ -166,6 +166,7 @@ fun SettingsSheet(
     onSpeedDialPositionChange: (WeatherPosition) -> Unit,
     onSpeedSceneChange: (Boolean) -> Unit,
     onRocketKmhChange: (Int) -> Unit,
+    onSpeedAlertKmhChange: (Int) -> Unit,
     onUltraTakeoffKmhChange: (Int) -> Unit,
     onUltraTakeoffTest: () -> Unit,
     onUiScaleChange: (Float) -> Unit,
@@ -335,6 +336,22 @@ fun SettingsSheet(
                         ink = MaterialTheme.colorScheme.onSurface,
                         modifier = preview.background(MaterialTheme.colorScheme.surfaceContainerHighest),
                     )
+                }
+            }
+
+            // It shows on the speedometer and the scene, and needs a real speed.
+            AnimatedVisibility(settings.speedScene || settings.showSpeedDial) {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    val measured = settings.speedSource == SpeedSource.GPS
+                    SwitchRow(
+                        stringResource(R.string.settings_speed_alert),
+                        stringResource(if (measured) R.string.settings_speed_alert_desc else R.string.settings_speed_alert_needs_gps),
+                        settings.speedAlert && measured,
+                        enabled = measured,
+                    ) { v -> onChange { it.copy(speedAlert = v) } }
+                    AnimatedVisibility(settings.speedAlert && measured) {
+                        SpeedThreshold(R.string.settings_speed_alert_from, settings.speedAlertKmh, settings.speedUnit, onSpeedAlertKmhChange)
+                    }
                 }
             }
 
@@ -978,12 +995,13 @@ internal fun SwitchRow(
     subtitle: String?,
     checked: Boolean,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
     Row(
         modifier
             .heightIn(min = 48.dp)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -994,7 +1012,7 @@ internal fun SwitchRow(
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Switch(checked = checked, onCheckedChange = null)
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }
 

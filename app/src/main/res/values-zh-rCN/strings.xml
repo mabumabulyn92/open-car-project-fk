@@ -150,6 +150,11 @@
     <string name="settings_speed_scene">速度场景</string>
     <string name="settings_speed_scene_desc">城市中的汽车，开得快时会变成火箭，位于与天气相对的一侧。</string>
     <string name="settings_rocket_from">火箭起始速度（%1$s）</string>
+    <string name="settings_speed_alert">车速提醒</string>
+    <string name="settings_speed_alert_desc">超过您设定的速度时，速度表变红。这是个人提醒：它不知道道路限速。</string>
+    <string name="settings_speed_alert_needs_gps">需要使用 GPS 速度：传感器只能估算。</string>
+    <string name="settings_speed_alert_from">提醒速度（%1$s）</string>
+    <string name="speed_alert_over">已超过您设定的速度</string>
     <string name="settings_ultra_takeoff">极速起飞</string>
     <string name="settings_ultra_takeoff_desc">达到所选速度时，整个屏幕会起飞，并以大字显示当前车速。点按可跳过。</string>
     <string name="settings_ultra_takeoff_from">起飞速度（%1$s）</string>
