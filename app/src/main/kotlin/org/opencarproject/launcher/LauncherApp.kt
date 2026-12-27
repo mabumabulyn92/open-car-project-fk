@@ -3,6 +3,7 @@ package org.opencarproject.launcher
 import android.app.Application
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
+import org.opencarproject.launcher.data.source.DayNightSource
 import org.opencarproject.launcher.data.source.PhoneLinkSource
 import org.opencarproject.launcher.data.source.SettingsDataSource
 import org.opencarproject.launcher.presentation.reverse.ReverseOverlay
@@ -13,6 +14,7 @@ import org.opencarproject.launcher.presentation.assist.DriverAssists
 import org.opencarproject.launcher.presentation.widget.NativeAcPopupGuard
 import org.opencarproject.launcher.presentation.widget.StartupOverlay
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
+import org.opencarproject.launcher.presentation.widget.WakeRoutineRunner
 import org.opencarproject.launcher.presentation.widget.FloatingIsland
 import org.opencarproject.launcher.presentation.common.MusicLevels
 
@@ -26,6 +28,7 @@ class LauncherApp : Application() {
         super.onCreate()
         PhoneLinkSource.start(this)
         MainScope().launch { SettingsDataSource(this@LauncherApp).settingsFlow.collect {
+            DayNightSource.apply(this@LauncherApp, it)
             ReverseOverlay.apply(this@LauncherApp, it)
             FloatingIsland.apply(this@LauncherApp, it)
             MusicLevels.apply(it)
@@ -35,6 +38,7 @@ class LauncherApp : Application() {
             VolumeOverlay.apply(this@LauncherApp, it)
             StartupOverlay.apply(this@LauncherApp, it)
             DriverAssists.apply(this@LauncherApp, it)
+            WakeRoutineRunner.apply(this@LauncherApp, it)
             UpdateNotifier.apply(this@LauncherApp, it)
         } }
     }

@@ -13,6 +13,8 @@ import org.opencarproject.launcher.core.model.ClimateState
 import org.opencarproject.launcher.core.model.ClimateTemp
 import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.DoorSource
+import org.opencarproject.launcher.data.source.WeatherStore
+import org.opencarproject.launcher.core.pure.WeatherReport
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
 import org.opencarproject.launcher.data.source.SettingsDataSource
 import android.content.BroadcastReceiver
@@ -50,6 +52,8 @@ import org.opencarproject.launcher.data.source.ReverseSource
  *
  * Launcher volume indicator on/off, or a fake change: ... -a org.opencarproject.launcher.DEBUG_VOLUME [--ez enable true] [--ei level 60]
  *
+ * Fake forecast (weather pill, card and warnings): ... -a org.opencarproject.launcher.DEBUG_WEATHER --es kind rain|ice|clear [--ei ageMinutes 5]
+ *
  * Driver assists on ("all", "none" or names), or a fake alert: ... -a org.opencarproject.launcher.DEBUG_ASSIST \
  *   [--es enable all] [--es show CURVE|BUMP|SPEED|HEADLIGHTS|BREAK] [--ei kmh 60] [--ei minutes 125] [--ez left true]
  *
@@ -63,6 +67,25 @@ import org.opencarproject.launcher.data.source.ReverseSource
  * plays it (`--ez queue false` publishes none).
  */
 class FakeMediaSessionReceiver : BroadcastReceiver() {
+
+    /** An answer like Open-Meteo's: [kind] starts in about two hours. */
+    private fun fakeForecast(kind: String, now: Long): String {
+        val hour = now - now % 3600
+        val ice = kind == "ice"
+        val rain = kind == "rain"
+        val offsets = -6..18
+        val midnight = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0)
+        }.timeInMillis / 1000
+        fun series(value: (Int) -> Any) = offsets.joinToString(",", "[", "]") { value(it).toString() }
+        return """{"current":{"temperature_2m":${if (ice) 2.1 else 21.3},"weather_code":2,"is_day":1},
+            "daily":{"sunrise":[${midnight + 25_800}],"sunset":[${midnight + 65_400}]},
+            "hourly":{"time":${series { hour + it * 3600L }},
+            "temperature_2m":${series { if (ice) 2.5 - it else 21.0 - kotlin.math.abs(it) * 0.6 }},
+            "precipitation_probability":${series { if (rain && it in 3..6) 85 - it * 5 else if (ice && it < 0) 60 else 5 }},
+            "precipitation":${series { if (rain && it in 3..6) 1.4 else if (ice && it < 0) 0.4 else 0.0 }},
+            "weather_code":${series { if (rain && it in 3..6) (if (it == 4) 95 else 61) else if (ice && it > 2) 0 else 2 }}}}"""
+    }
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == "org.opencarproject.launcher.DEBUG_RADAR") {
@@ -78,6 +101,19 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
                     rear = zones("rear", "-1,0,0,0,0,-1"),
                     left = zones("left", "-1,-1,-1,-1"),
                     right = zones("right", "-1,-1,-1,-1"),
+                ),
+            )
+            return
+        }
+        if (intent.action == "org.opencarproject.launcher.DEBUG_WEATHER") {
+            val nowMs = System.currentTimeMillis()
+            WeatherStore.debugShow(
+                WeatherReport(
+                    response = fakeForecast(intent.getStringExtra("kind") ?: "rain", nowMs / 1000),
+                    latitude = 19.4,
+                    longitude = -99.1,
+                    city = "Toluca",
+                    fetchedAtMs = nowMs - intent.getIntExtra("ageMinutes", 0) * 60_000L,
                 ),
             )
             return
@@ -183,14 +219,18 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
         val withQueue = intent.getBooleanExtra("queue", true)
         session.setQueue(if (withQueue) QUEUE.mapIndexed { i, (t, a, c) -> queueItem(i.toLong(), t, a, c) } else null)
         session.setQueueTitle(if (withQueue) "Road trip" else null)
+        val activeId = if (withQueue) 0L else -1L
         session.setCallback(object : MediaSession.Callback() {
+            override fun onPlay() = session.setPlaybackState(state(true, 30_000, activeId))
+            override fun onPause() = session.setPlaybackState(state(false, 30_000, activeId))
+
             override fun onSkipToQueueItem(id: Long) {
                 val (t, a, c) = QUEUE[id.toInt()]
                 session.setMetadata(metadata(t, a, "Road trip", duration, c))
                 session.setPlaybackState(state(true, 0, id))
             }
         })
-        session.setPlaybackState(state(playing, intent.getLongExtra("position", 30_000), if (withQueue) 0 else -1))
+        session.setPlaybackState(state(playing, intent.getLongExtra("position", 30_000), activeId))
         session.isActive = true
     }
 

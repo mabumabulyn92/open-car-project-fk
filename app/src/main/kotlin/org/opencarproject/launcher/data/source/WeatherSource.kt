@@ -11,21 +11,19 @@ import android.location.LocationManager
 import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
-import org.opencarproject.launcher.core.model.Weather
-import org.opencarproject.launcher.core.pure.WeatherCodes
+import org.opencarproject.launcher.core.pure.WeatherReport
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
 import kotlin.coroutines.resume
 
 /**
- * Current weather at the device's approximate location.
+ * Current weather and the next hours at the device's approximate location.
  *
  * - Data: Open-Meteo (free, no key; non-commercial use, CC BY 4.0 attribution).
  * - Location: approximate (ACCESS_COARSE_LOCATION), enough for weather.
@@ -34,35 +32,27 @@ import kotlin.coroutines.resume
  */
 class WeatherSource(private val context: Context) {
 
-    fun hasPermission(): Boolean =
-        context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-
     /** `null` if there's no permission, location or network. */
-    suspend fun current(): Weather? = withContext(Dispatchers.IO) {
-        if (!hasPermission()) return@withContext null
+    suspend fun fetch(): WeatherReport? = withContext(Dispatchers.IO) {
+        if (!hasPermission(context)) return@withContext null
         val location = location() ?: return@withContext null
         runCatching {
             // Locale.US: with a Spanish system locale the decimal would come out with a comma.
             val url = String.format(
                 Locale.US,
                 "https://api.open-meteo.com/v1/forecast?latitude=%.3f&longitude=%.3f" +
-                    "&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&forecast_days=1" +
-                    "&timezone=auto&timeformat=unixtime",
+                    "&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset" +
+                    "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code" +
+                    "&forecast_days=2&timezone=auto&timeformat=unixtime",
                 location.latitude,
                 location.longitude,
             )
-            val json = JSONObject(get(url))
-            val current = json.getJSONObject("current")
-            val daily = json.optJSONObject("daily")
-            Weather(
-                celsius = current.getDouble("temperature_2m"),
-                condition = WeatherCodes.condition(current.getInt("weather_code")),
-                isDay = current.optInt("is_day", 1) == 1,
-                city = city(location),
-                sunriseSeconds = daily?.optJSONArray("sunrise")?.optLong(0)?.takeIf { it > 0 },
-                sunsetSeconds = daily?.optJSONArray("sunset")?.optLong(0)?.takeIf { it > 0 },
+            WeatherReport(
+                response = get(url),
                 latitude = location.latitude,
                 longitude = location.longitude,
+                city = city(location),
+                fetchedAtMs = System.currentTimeMillis(),
             )
         }.onFailure { if (it is CancellationException) throw it }.getOrNull()
     }
@@ -79,7 +69,7 @@ class WeatherSource(private val context: Context) {
     }
 
     /** Last known location if recent; otherwise requests a new one (max 15 s). */
-    @SuppressLint("MissingPermission") // checked in current()
+    @SuppressLint("MissingPermission") // checked in fetch()
     private suspend fun location(): Location? {
         val manager = context.getSystemService(LocationManager::class.java) ?: return null
         val providers = manager.getProviders(true).filter { it != LocationManager.PASSIVE_PROVIDER }
@@ -134,8 +124,11 @@ class WeatherSource(private val context: Context) {
         return address?.locality ?: address?.subLocality ?: address?.subAdminArea ?: address?.adminArea
     }
 
-    private companion object {
+    companion object {
         // Older fixes may be from another town: while driving, the weather must follow the car.
-        const val MAX_LOCATION_AGE_MS = 5 * 60 * 1000L
+        private const val MAX_LOCATION_AGE_MS = 5 * 60 * 1000L
+
+        fun hasPermission(context: Context): Boolean =
+            context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
     }
 }

@@ -37,6 +37,9 @@ import org.junit.runner.RunWith
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.GridSpec
 import org.opencarproject.launcher.core.model.LauncherSettings
+import org.opencarproject.launcher.core.model.LayoutDefinition
+import org.opencarproject.launcher.core.model.ThemeMode
+import org.opencarproject.launcher.core.pure.Backup
 import org.opencarproject.launcher.core.ui.theme.LauncherTheme
 import org.opencarproject.launcher.presentation.settings.SettingsActions
 import org.opencarproject.launcher.presentation.settings.SettingsCategory
@@ -97,6 +100,8 @@ class SettingsScreenTest {
         onEditHome = {},
         onGridChange = { save { grid = it } },
         onNativeAcPopupChange = {},
+        currentBackup = { Backup(LayoutDefinition(), settings, "", "", 0) },
+        onRestoreBackup = { true },
     )
 
     private fun save(write: () -> Unit) {
@@ -114,6 +119,7 @@ class SettingsScreenTest {
         settings = LauncherSettings(
             navBar = true, floatingIsland = true, reverseOverlay = true, reverseCleanImage = true, motionGlow = true, ultraTakeoff = true,
             climateBar = true, climateBarEverywhere = true, launcherVolumeIndicator = true,
+            themeMode = ThemeMode.AUTO, speedAlert = true, weatherWarnings = true, wakeVolume = true, wakeMusic = true,
         )
         show()
         val last = mapOf(

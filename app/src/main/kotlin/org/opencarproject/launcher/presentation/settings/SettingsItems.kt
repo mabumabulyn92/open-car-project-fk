@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.opencarproject.launcher.R
+import org.opencarproject.launcher.core.pure.Backup
 import org.opencarproject.launcher.core.model.AccentColor
 import org.opencarproject.launcher.core.model.AppLanguage
 import org.opencarproject.launcher.core.model.AppMenuStyle
@@ -105,6 +106,10 @@ class SettingsActions(
     val onEditHome: () -> Unit,
     val onGridChange: (GridSpec) -> Unit,
     val onNativeAcPopupChange: (Boolean) -> Unit,
+    /** What a backup made now would hold. */
+    val currentBackup: () -> Backup,
+    /** Replaces everything with a backup; false if it couldn't be saved. */
+    val onRestoreBackup: suspend (Backup) -> Boolean,
 )
 
 /**
@@ -177,13 +182,15 @@ internal class SettingItems {
         @StringRes description: Int?,
         checked: Boolean,
         @StringRes parent: Int? = null,
+        nested: Boolean = parent != null,
         visible: Boolean = true,
+        enabled: Boolean = true,
         /** Buttons and warnings that belong to the switch. */
         below: (@Composable ColumnScope.() -> Unit)? = null,
         onChange: (Boolean) -> Unit,
-    ) = item(title, about = listOfNotNull(description), parent = parent, visible = visible) {
+    ) = item(title, about = listOfNotNull(description), parent = parent, nested = nested, visible = visible) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            SwitchRow(stringResource(title), description?.let { stringResource(it) }, checked, onCheckedChange = onChange)
+            SwitchRow(stringResource(title), description?.let { stringResource(it) }, checked, enabled = enabled, onCheckedChange = onChange)
             if (below != null) {
                 Column(Modifier.padding(horizontal = RowPadding), verticalArrangement = Arrangement.spacedBy(8.dp), content = below)
             }
@@ -248,7 +255,7 @@ internal fun settingItems(
     actions: SettingsActions,
     work: SettingsWork,
 ): List<SettingItem> = SettingItems().apply {
-    category(SettingsCategory.APPEARANCE) { appearance(settings, actions) }
+    category(SettingsCategory.APPEARANCE) { appearance(settings, device, actions) }
     category(SettingsCategory.HOME) { home(settings, grid, gridError, actions) }
     category(SettingsCategory.BARS) { bars(settings, actions, work) }
     category(SettingsCategory.SPEED) { speed(settings, actions) }
@@ -257,14 +264,22 @@ internal fun settingItems(
     category(SettingsCategory.GENERAL) { general(settings, device, actions, work) }
 }.items
 
-private fun SettingItems.appearance(settings: LauncherSettings, actions: SettingsActions) {
+private fun SettingItems.appearance(settings: LauncherSettings, device: SettingsDevice, actions: SettingsActions) {
     val onChange = actions.onChange
     group {
         choice(
             R.string.settings_theme,
-            listOf(ThemeMode.SYSTEM to R.string.option_system, ThemeMode.LIGHT to R.string.theme_light, ThemeMode.DARK to R.string.theme_dark),
+            listOf(ThemeMode.SYSTEM to R.string.option_system, ThemeMode.LIGHT to R.string.theme_light, ThemeMode.DARK to R.string.theme_dark, ThemeMode.AUTO to R.string.theme_auto),
             settings.themeMode,
+            description = if (settings.themeMode == ThemeMode.AUTO) R.string.settings_theme_auto_note else null,
         ) { v -> onChange { it.copy(themeMode = v) } }
+        if (device.reportsHeadlights) {
+            switch(
+                R.string.settings_theme_headlights, R.string.settings_theme_headlights_desc, settings.themeFollowsHeadlights,
+                parent = R.string.settings_theme,
+                visible = settings.themeMode == ThemeMode.AUTO,
+            ) { v -> onChange { it.copy(themeFollowsHeadlights = v) } }
+        }
         // Applying the zoom or the language restarts the screen at the top of the page they are in:
         // keep both among the first rows, so they are still in view afterwards.
         slider(R.string.settings_ui_scale, settings.uiScale, UiScaleRange, steps = 9, settle = true, onChange = actions.onUiScaleChange)
@@ -369,6 +384,7 @@ private fun SettingItems.bars(settings: LauncherSettings, actions: SettingsActio
             enabled = { it != WeatherPosition.CENTER || !settings.speedScene },
             onSelect = actions.onWeatherPositionChange,
         )
+        switch(R.string.settings_weather_warnings, R.string.settings_weather_warnings_desc, settings.weatherWarnings) { v -> onChange { it.copy(weatherWarnings = v) } }
     }
     group {
         catalog(
@@ -560,6 +576,7 @@ private fun SettingItems.car(settings: LauncherSettings, device: SettingsDevice,
             StartupAnimationSetting(settings.startupAnimation, work) { v -> onChange { it.copy(startupAnimation = v) } }
         }
     }
+    group(R.string.settings_wake) { wakeRoutine(settings, onChange) }
 }
 
 private fun SettingItems.media(settings: LauncherSettings, device: SettingsDevice, nativeAcPopup: Boolean?, actions: SettingsActions) {
@@ -663,6 +680,11 @@ private fun SettingItems.general(settings: LauncherSettings, device: SettingsDev
             listOf(TimeFormat.SYSTEM to R.string.option_auto, TimeFormat.H12 to R.string.time_12h, TimeFormat.H24 to R.string.time_24h),
             settings.timeFormat,
         ) { v -> onChange { it.copy(timeFormat = v) } }
+    }
+    group {
+        item(R.string.settings_backup, about = listOf(R.string.settings_backup_desc), options = listOf(R.string.backup_save, R.string.backup_restore)) {
+            BackupSettings(work.scope, actions.currentBackup, actions.onRestoreBackup)
+        }
     }
     group(R.string.settings_updates) { updates(settings, device, onChange, work) }
     group {

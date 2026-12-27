@@ -47,6 +47,7 @@
     <string name="app_missing">App no disponible</string>
     <string name="app_missing_desc">Puede que se haya desinstalado o desactivado. ¿Quitar sus accesos de la pantalla de inicio y de la barra?</string>
     <string name="app_missing_remove">Quitar</string>
+    <string name="widget_add_again">Toca para volver a agregarlo</string>
     <!-- Shown in the speedometer when location permission is missing; tap to grant it. -->
     <string name="speed_needs_gps">GPS</string>
     <string name="speed_value">%1$d %2$s</string>
@@ -69,6 +70,15 @@
     <string name="apps_title">Aplicaciones</string>
 
     <string name="picker_title">Agregar al escritorio</string>
+    <string name="screens_open">Pantallas de apps</string>
+    <string name="screens_pick_app">¿Atajo a una pantalla de qué app?</string>
+    <string name="screens_of">Pantallas de %1$s</string>
+    <string name="screens_hint">Prueba la pantalla antes de agregarla: algunas solo funcionan si se abren desde la app.</string>
+    <string name="screens_none">Esta app no permite abrir ninguna de sus pantallas desde fuera</string>
+    <string name="screens_failed">No se puede abrir</string>
+    <string name="screens_try">Probar</string>
+    <string name="screens_add">Agregar</string>
+    <string name="screens_name">Nombre del atajo</string>
     <string name="picker_empty">No hay elementos disponibles</string>
 
     <string name="settings_language">Idioma</string>
@@ -79,6 +89,10 @@
     <string name="settings_theme">Tema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="theme_auto">Día / noche</string>
+    <string name="settings_theme_auto_note">Oscuro desde el atardecer hasta el amanecer donde estés, incluso sin internet. Sin ubicación, de 7 p. m. a 7 a. m.</string>
+    <string name="settings_theme_headlights">Oscuro con los faros encendidos</string>
+    <string name="settings_theme_headlights_desc">Desactívalo si tu auto siempre circula con las luces encendidas.</string>
     <string name="settings_accent">Color de acento</string>
     <string name="accent_blue">Azul</string>
     <string name="accent_teal">Turquesa</string>
@@ -103,6 +117,8 @@
     <string name="position_center">Centro</string>
     <string name="position_right">Derecha</string>
     <string name="settings_weather_center_unavailable">Centro no disponible con la escena de velocidad activa.</string>
+    <string name="settings_weather_warnings">Avisos de lluvia y hielo</string>
+    <string name="settings_weather_warnings_desc">Lluvia, nieve o posible hielo en las próximas 3 horas. Que no avise no significa que el camino esté despejado.</string>
     <string name="settings_speed_source">Fuente de velocidad</string>
     <string name="speed_source_gps">GPS (preciso)</string>
     <string name="speed_source_sensors">Sensores (aproximado)</string>
@@ -146,6 +162,10 @@
     <string name="settings_speed_scene">Escena de velocidad</string>
     <string name="settings_speed_scene_desc">Un coche que se vuelve cohete al ir rápido. Va del lado contrario al clima.</string>
     <string name="settings_rocket_from">Cohete desde (%1$s)</string>
+    <string name="settings_speed_alert">Velocímetro en rojo</string>
+    <string name="settings_speed_alert_desc">Mientras vayas por encima de esa velocidad, en la pantalla de inicio</string>
+    <string name="settings_speed_alert_needs_gps">Necesita la velocidad del GPS: los sensores solo la estiman.</string>
+    <string name="speed_alert_over">Por encima de la velocidad que elegiste</string>
     <string name="settings_ultra_takeoff">Despegue a velocidad ultra</string>
     <string name="settings_ultra_takeoff_desc">Toda la pantalla despega y muestra tu velocidad en grande al llegar a la que elijas. Toca para saltarlo.</string>
     <string name="settings_ultra_takeoff_from">Despegar desde (%1$s)</string>
@@ -288,6 +308,12 @@
     <string name="weather_snow">Nieve</string>
     <string name="weather_thunderstorm">Tormenta</string>
     <string name="weather_unknown">Clima</string>
+    <string name="weather_possible_ice">Posible hielo</string>
+    <string name="weather_warning_soon">%1$s pronto</string>
+    <string name="weather_warning_in">%1$s en aprox. %2$d h</string>
+    <string name="weather_chance">%1$d %%</string>
+    <string name="weather_updated">%1$s · Open-Meteo</string>
+    <string name="module_weather">Tiempo</string>
 
     <string name="hotspot_active">Hotspot activo</string>
     <string name="vehicle_headlights_on">Luces encendidas</string>
@@ -374,6 +400,28 @@
     <string name="settings_updates">Actualizaciones</string>
     <string name="settings_updates_version">Versión instalada %1$s</string>
     <string name="settings_updates_keep">Al actualizar se conservan tus ajustes y tu escritorio.</string>
+    <string name="settings_backup">Respaldo</string>
+    <string name="settings_backup_desc">Pantalla de inicio, accesos y ajustes en un archivo. No incluye lugares, viajes ni cuentas.</string>
+    <string name="backup_moving">Disponible con el auto detenido.</string>
+    <string name="backup_save">Guardar en un archivo</string>
+    <string name="backup_restore">Restaurar de un archivo</string>
+    <string name="backup_undo">Deshacer la restauración</string>
+    <string name="backup_saved">Respaldo guardado.</string>
+    <string name="backup_saved_in">Guardado en %1$s. Cópialo a otro lugar: se borra si se desinstala el launcher.</string>
+    <string name="backup_save_error">No se pudo guardar. No cambió nada.</string>
+    <string name="backup_none">No hay respaldos. Pon el archivo en %1$s e inténtalo de nuevo.</string>
+    <string name="backup_unreadable">Ese archivo no es un respaldo de este launcher o está dañado.</string>
+    <string name="backup_newer">El respaldo es de una versión más nueva. Actualiza primero el launcher.</string>
+    <string name="backup_restored">Restaurado.</string>
+    <string name="backup_undone">Todo quedó como estaba.</string>
+    <plurals name="backup_cards">
+        <item quantity="one">%1$d tarjeta</item>
+        <item quantity="many">%1$d tarjetas</item>
+        <item quantity="other">%1$d tarjetas</item>
+    </plurals>
+    <string name="backup_confirm">¿Reemplazar la pantalla de inicio y los ajustes?</string>
+    <string name="backup_confirm_desc">Después lo puedes deshacer. Algunos widgets pedirán un toque para volver a agregarse.</string>
+    <string name="backup_replace">Reemplazar</string>
     <string name="settings_updates_check">Buscar actualizaciones</string>
     <string name="settings_updates_checking">Buscando…</string>
     <string name="settings_updates_latest">Tienes la versión más reciente</string>
@@ -412,6 +460,24 @@
     <string name="startup_custom_change">Cambiar archivo</string>
     <string name="startup_custom_error">No se puede usar ese archivo. Elige un video o una imagen.</string>
     <string name="startup_skip">Saltar la animación de encendido</string>
+    <string name="settings_wake">Al encender el auto</string>
+    <string name="settings_wake_volume">Limitar el volumen</string>
+    <string name="settings_wake_volume_desc">Lo baja si quedó más alto. Nunca lo sube.</string>
+    <string name="settings_wake_volume_max">Volumen máximo al encender</string>
+    <string name="settings_wake_music">Reproducir la música</string>
+    <string name="settings_wake_music_desc">Sigue donde estaba, salvo que canceles. Solo apps que suenan sin abrirse.</string>
+    <string name="settings_wake_check">Detección del encendido</string>
+    <string name="wake_none">Aún no se detecta ningún encendido. Apaga el auto más de 5 minutos, enciéndelo y vuelve aquí para saber si esta unidad lo permite.</string>
+    <string name="wake_started">Funciona en esta unidad. Último encendido: %1$s</string>
+    <string name="wake_short">La última vez (%1$s) la pantalla estuvo apagada menos de 5 minutos: no contó como encendido.</string>
+    <string name="wake_playing">La última vez (%1$s) ya sonaba música: no se cambió nada.</string>
+    <plurals name="wake_music_in">
+        <item quantity="one">Música en %1$d segundo</item>
+        <item quantity="many">Música en %1$d segundos</item>
+        <item quantity="other">Música en %1$d segundos</item>
+    </plurals>
+    <string name="wake_volume_lowered">Volumen bajado a %1$d %%</string>
+    <string name="cancel">Cancelar</string>
     <string name="nav_back">Atrás</string>
     <string name="nav_home">Inicio</string>
     <string name="nav_recents">Apps recientes</string>

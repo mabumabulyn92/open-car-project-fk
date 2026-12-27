@@ -1,6 +1,7 @@
 package org.opencarproject.launcher.presentation.launcher
 
 import kotlinx.coroutines.delay
+import org.opencarproject.launcher.data.source.AppScreensSource
 import org.opencarproject.launcher.presentation.common.undoTimeoutMs
 import org.opencarproject.launcher.presentation.common.UndoBar
 import org.opencarproject.launcher.core.model.Removal
@@ -143,6 +144,7 @@ import org.opencarproject.launcher.presentation.common.ScreenTakeoff
 import org.opencarproject.launcher.presentation.common.TakeoffLight
 import org.opencarproject.launcher.presentation.common.TakeoffSpace
 import org.opencarproject.launcher.presentation.common.UltraSpeedEffect
+import org.opencarproject.launcher.presentation.common.activeSpeedAlertKmh
 import org.opencarproject.launcher.presentation.common.takingOff
 import org.opencarproject.launcher.presentation.common.VolumeButton
 import org.opencarproject.launcher.presentation.common.WeatherIndicator
@@ -164,7 +166,9 @@ import org.opencarproject.launcher.presentation.widget.IslandMinWidth
 import org.opencarproject.launcher.presentation.widget.NotificationIsland
 import org.opencarproject.launcher.presentation.widget.ClimateBar
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
+import org.opencarproject.launcher.data.source.BackupFiles
 import org.opencarproject.launcher.data.source.ClimateSource
+import org.opencarproject.launcher.data.source.UpdateSource
 import org.opencarproject.launcher.presentation.widget.NotificationsCard
 import org.opencarproject.launcher.presentation.widget.PhoneProjection
 import kotlinx.coroutines.launch
@@ -272,7 +276,7 @@ fun LauncherScreen(
         val apps = remember(state.catalog) { state.catalog.filter { it.kind == CatalogItemKind.APP } }
         val missingApps = remember(state.catalog, state.items, settings.dockLeftApps, settings.dockRightApps) {
             val placed = state.items.filter { it.kind == CatalogItemKind.APP }.map { it.componentKey }
-            MissingApps.of(placed + settings.dockLeftApps + settings.dockRightApps, state.catalog)
+            MissingApps.of(placed + settings.dockLeftApps + settings.dockRightApps, state.catalog) { AppScreensSource.exists(context, it) }
         }
         val launchFromMenu = { app: CatalogItem ->
             viewModel.onLaunchApp(app.key)
@@ -497,6 +501,7 @@ fun LauncherScreen(
                 },
                 atBottom = showPhone,
                 onShownChange = { islandShown = it },
+                weatherWarnings = settings.weatherWarnings,
             )
 
             // What was just removed can be put back for a few seconds; each removal starts the wait again.
@@ -577,6 +582,10 @@ fun LauncherScreen(
                             ClimateSource.setNativePopup(context, show)
                             viewModel.onSettingsChange { it.copy(hideNativeAcPopup = !show) }
                         },
+                        currentBackup = {
+                            viewModel.currentBackup(UpdateSource.currentVersion(context), BackupFiles.device, System.currentTimeMillis())
+                        },
+                        onRestoreBackup = { viewModel.restoreBackup(it, BackupFiles.device) },
                     ),
                 )
             }
@@ -702,7 +711,7 @@ private fun TopBar(
                 .padding(end = editEndPadding)
                 .side("weather"),
         ) {
-            WeatherIndicator(unit = temperatureUnit)
+            WeatherIndicator(unit = temperatureUnit, showWarnings = settings.weatherWarnings)
         }
         // Speed scene on the side opposite the weather (never when the weather is centered).
         val sceneOnRight = weatherPosition == WeatherPosition.LEFT
@@ -730,6 +739,7 @@ private fun TopBar(
                 style = settings.speedDialStyle,
                 source = settings.speedSource,
                 rocketKmh = settings.rocketKmh,
+                alertKmh = settings.activeSpeedAlertKmh,
                 mph = SpeedUnits.usesMph(settings.speedUnit, androidx.compose.ui.text.intl.Locale.current.region),
             )
         }
@@ -746,6 +756,7 @@ private fun TopBar(
             SpeedScene(
                 source = settings.speedSource,
                 rocketKmh = settings.rocketKmh,
+                alertKmh = settings.activeSpeedAlertKmh,
                 vehicle = settings.vehicleShape,
                 color = Color(settings.vehicleColor.argb),
                 theme = settings.sceneTheme,

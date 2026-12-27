@@ -203,6 +203,7 @@ internal fun SwitchRow(
     description: String?,
     checked: Boolean,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
     val (shown, change) = rememberInstant(checked, onCheckedChange)
@@ -212,7 +213,7 @@ internal fun SwitchRow(
             .heightIn(min = 56.dp)
             .focusRing(RowShape)
             .clip(RowShape)
-            .toggleable(value = shown, role = Role.Switch, onValueChange = change)
+            .toggleable(value = shown, enabled = enabled, role = Role.Switch, onValueChange = change)
             .padding(horizontal = RowPadding, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -220,7 +221,7 @@ internal fun SwitchRow(
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (description != null) Description(description, Modifier.padding(top = 4.dp))
         }
-        Switch(checked = shown, onCheckedChange = null)
+        Switch(checked = shown, onCheckedChange = null, enabled = enabled)
     }
 }
 
