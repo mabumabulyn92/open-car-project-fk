@@ -70,6 +70,15 @@
     <string name="apps_title">应用程序</string>
 
     <string name="picker_title">添加到桌面</string>
+    <string name="screens_open">应用内页面</string>
+    <string name="screens_pick_app">选择要创建页面快捷方式的应用</string>
+    <string name="screens_of">%1$s 的页面</string>
+    <string name="screens_hint">添加前请先试一下：有些页面只有从应用内打开才能使用。</string>
+    <string name="screens_none">此应用不允许从外部打开其页面</string>
+    <string name="screens_failed">无法打开</string>
+    <string name="screens_try">试一下</string>
+    <string name="screens_add">添加</string>
+    <string name="screens_name">快捷方式名称</string>
     <string name="picker_empty">没有可用的项目</string>
 
     <string name="settings_language">语言</string>

@@ -70,6 +70,15 @@
     <string name="apps_title">Aplicaciones</string>
 
     <string name="picker_title">Agregar al escritorio</string>
+    <string name="screens_open">Pantallas de apps</string>
+    <string name="screens_pick_app">¿Atajo a una pantalla de qué app?</string>
+    <string name="screens_of">Pantallas de %1$s</string>
+    <string name="screens_hint">Prueba la pantalla antes de agregarla: algunas solo funcionan si se abren desde la app.</string>
+    <string name="screens_none">Esta app no permite abrir ninguna de sus pantallas desde fuera</string>
+    <string name="screens_failed">No se puede abrir</string>
+    <string name="screens_try">Probar</string>
+    <string name="screens_add">Agregar</string>
+    <string name="screens_name">Nombre del atajo</string>
     <string name="picker_empty">No hay elementos disponibles</string>
 
     <string name="settings_language">Idioma</string>

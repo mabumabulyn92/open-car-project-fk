@@ -19,4 +19,10 @@ class MissingAppsTest {
         assertEquals(emptySet<String>(), MissingApps.of(listOf("maps/Main"), emptyList()))
         assertEquals(emptySet<String>(), MissingApps.of(listOf("maps/Main"), listOf(widget)))
     }
+
+    @Test
+    fun screensInsideAnApp_areMissingOnlyIfThatScreenIsGone() {
+        val shortcuts = listOf("maps/Offline", "maps/Removed")
+        assertEquals(setOf("maps/Removed"), MissingApps.of(shortcuts, listOf(maps)) { it == "maps/Offline" })
+    }
 }

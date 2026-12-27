@@ -3,9 +3,9 @@ package org.opencarproject.launcher.data.repository
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import org.opencarproject.launcher.data.widget.LauncherAppWidgetHost
 import org.opencarproject.launcher.core.util.openAssistant
+import org.opencarproject.launcher.data.source.AppScreensSource
 import org.opencarproject.launcher.domain.repository.WidgetHostGateway
 
 /**
@@ -37,11 +37,7 @@ class WidgetHostGatewayImpl(
 
     override fun launchApp(component: String): Boolean {
         val cn = ComponentName.unflattenFromString(component) ?: return false
-        val intent = Intent(Intent.ACTION_MAIN)
-            .addCategory(Intent.CATEGORY_LAUNCHER)
-            .setComponent(cn)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        return runCatching { context.startActivity(intent) }.isSuccess
+        return runCatching { context.startActivity(AppScreensSource.intentFor(context, cn)) }.isSuccess
     }
 
     // Fallback for when Activity.showAssist finds no default assistant (see LauncherScreen).

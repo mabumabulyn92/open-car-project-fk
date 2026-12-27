@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Shortcuts to screens inside apps:** "Add to desktop" has **App screens**, to put a card that opens, for
+  example, the offline maps of your navigation app. It lists the screens each app lets others open; try them
+  before adding one, and give it the name you want. If an update of the app removes that screen, tapping
+  the card says so and offers to remove it
+
 ## [0.38.0] - 2026-12-27
 
 ### Added

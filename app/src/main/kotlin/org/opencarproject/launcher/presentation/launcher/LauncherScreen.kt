@@ -1,6 +1,7 @@
 package org.opencarproject.launcher.presentation.launcher
 
 import kotlinx.coroutines.delay
+import org.opencarproject.launcher.data.source.AppScreensSource
 import org.opencarproject.launcher.presentation.common.undoTimeoutMs
 import org.opencarproject.launcher.presentation.common.UndoBar
 import org.opencarproject.launcher.core.model.Removal
@@ -275,7 +276,7 @@ fun LauncherScreen(
         val apps = remember(state.catalog) { state.catalog.filter { it.kind == CatalogItemKind.APP } }
         val missingApps = remember(state.catalog, state.items, settings.dockLeftApps, settings.dockRightApps) {
             val placed = state.items.filter { it.kind == CatalogItemKind.APP }.map { it.componentKey }
-            MissingApps.of(placed + settings.dockLeftApps + settings.dockRightApps, state.catalog)
+            MissingApps.of(placed + settings.dockLeftApps + settings.dockRightApps, state.catalog) { AppScreensSource.exists(context, it) }
         }
         val launchFromMenu = { app: CatalogItem ->
             viewModel.onLaunchApp(app.key)

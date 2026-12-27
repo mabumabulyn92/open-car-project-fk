@@ -81,6 +81,15 @@
 
     <!-- Widget picker -->
     <string name="picker_title">Add to desktop</string>
+    <string name="screens_open">App screens</string>
+    <string name="screens_pick_app">Shortcut to a screen inside which app?</string>
+    <string name="screens_of">Screens in %1$s</string>
+    <string name="screens_hint">Try a screen before adding it: some only work when opened from inside the app.</string>
+    <string name="screens_none">This app doesn’t let other apps open any of its screens</string>
+    <string name="screens_failed">Can’t be opened</string>
+    <string name="screens_try">Try</string>
+    <string name="screens_add">Add</string>
+    <string name="screens_name">Name of the shortcut</string>
     <string name="picker_empty">No items available</string>
 
     <!-- Settings -->

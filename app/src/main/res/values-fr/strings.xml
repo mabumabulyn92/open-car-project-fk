@@ -70,6 +70,15 @@
     <string name="apps_title">Applications</string>
 
     <string name="picker_title">Ajouter au bureau</string>
+    <string name="screens_open">Écrans d’applis</string>
+    <string name="screens_pick_app">Raccourci vers un écran de quelle appli ?</string>
+    <string name="screens_of">Écrans de %1$s</string>
+    <string name="screens_hint">Essayez l’écran avant de l’ajouter : certains ne marchent que depuis l’appli.</string>
+    <string name="screens_none">Cette appli ne permet d’ouvrir aucun de ses écrans de l’extérieur</string>
+    <string name="screens_failed">Impossible à ouvrir</string>
+    <string name="screens_try">Essayer</string>
+    <string name="screens_add">Ajouter</string>
+    <string name="screens_name">Nom du raccourci</string>
     <string name="picker_empty">Aucun élément disponible</string>
 
     <string name="settings_language">Langue</string>

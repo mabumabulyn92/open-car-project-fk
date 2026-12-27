@@ -70,6 +70,15 @@
     <string name="apps_title">Aplicativos</string>
 
     <string name="picker_title">Adicionar à área de trabalho</string>
+    <string name="screens_open">Telas de apps</string>
+    <string name="screens_pick_app">Atalho para uma tela de qual app?</string>
+    <string name="screens_of">Telas de %1$s</string>
+    <string name="screens_hint">Teste a tela antes de adicionar: algumas só funcionam quando abertas de dentro do app.</string>
+    <string name="screens_none">Este app não permite abrir nenhuma de suas telas de fora</string>
+    <string name="screens_failed">Não pode ser aberta</string>
+    <string name="screens_try">Testar</string>
+    <string name="screens_add">Adicionar</string>
+    <string name="screens_name">Nome do atalho</string>
     <string name="picker_empty">Nenhum item disponível</string>
 
     <string name="settings_language">Idioma</string>
