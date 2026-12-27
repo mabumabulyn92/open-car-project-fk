@@ -152,6 +152,12 @@ data class LauncherSettings(
     val volumeSize: VolumeSize = VolumeSize.MEDIUM,
     /** How long the volume indicator stays on screen after the last change. */
     val volumeShowMs: Int = 2_500,
+    /** Driver assists turned on; each one speaks over every app (needs "display over other apps" and GPS). */
+    val driverAssists: Set<DriverAssist> = emptySet(),
+    /** Speed the [DriverAssist.SPEED] assist warns above, in km/h. */
+    val assistSpeedLimitKmh: Int = 110,
+    /** Short tone with each driver assist alert. */
+    val assistSound: Boolean = true,
     /** Full-screen animation when the car turns on (needs "display over other apps"). */
     val startupAnimation: StartupAnimation = StartupAnimation.OFF,
     /** The launcher's own back / home / recents bar over the system's (needs its accessibility service). */

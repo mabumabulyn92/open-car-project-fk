@@ -67,7 +67,7 @@ class SettingsScreenTest {
                     settings = settings,
                     grid = grid,
                     gridError = null,
-                    device = SettingsDevice(listOf("a" to "Maps", "b" to "Waze"), hasZLink = true, cameraIds = listOf("0", "1")),
+                    device = SettingsDevice(listOf("a" to "Maps", "b" to "Waze"), hasZLink = true, cameraIds = listOf("0", "1"), hasAccelerometer = true),
                     nativeAcPopup = ac,
                     actions = actions(),
                     category = category,

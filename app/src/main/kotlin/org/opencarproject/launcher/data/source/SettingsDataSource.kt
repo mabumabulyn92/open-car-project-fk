@@ -20,6 +20,7 @@ import org.opencarproject.launcher.core.model.BackgroundStyle
 import org.opencarproject.launcher.core.model.AppMenuStyle
 import org.opencarproject.launcher.core.model.DockElement
 import org.opencarproject.launcher.core.model.DockIconSize
+import org.opencarproject.launcher.core.model.DriverAssist
 import org.opencarproject.launcher.core.model.GlowColor
 import org.opencarproject.launcher.core.model.ModuleShape
 import org.opencarproject.launcher.core.model.MotionSource
@@ -41,6 +42,7 @@ import org.opencarproject.launcher.core.model.VehicleColor
 import org.opencarproject.launcher.core.model.VehicleShape
 import org.opencarproject.launcher.core.model.WeatherPosition
 import org.opencarproject.launcher.core.pure.ModuleCornerRange
+import org.opencarproject.launcher.core.pure.RocketKmhRange
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -106,6 +108,9 @@ class SettingsDataSource(private val context: Context) {
     private val volumePositionKey = stringPreferencesKey("volume_position")
     private val volumeSizeKey = stringPreferencesKey("volume_size")
     private val volumeShowMsKey = intPreferencesKey("volume_show_ms")
+    private val driverAssistsKey = stringSetPreferencesKey("driver_assists")
+    private val assistSpeedLimitKey = intPreferencesKey("assist_speed_limit_kmh")
+    private val assistSoundKey = booleanPreferencesKey("assist_sound")
     private val startupAnimationKey = stringPreferencesKey("startup_animation")
     private val navBarKey = booleanPreferencesKey("nav_bar")
     private val navBarBackgroundKey = stringPreferencesKey("nav_bar_background")
@@ -189,6 +194,9 @@ class SettingsDataSource(private val context: Context) {
             prefs[volumePositionKey] = next.volumePosition.name
             prefs[volumeSizeKey] = next.volumeSize.name
             prefs[volumeShowMsKey] = next.volumeShowMs
+            prefs[driverAssistsKey] = next.driverAssists.map { it.name }.toSet()
+            prefs[assistSpeedLimitKey] = next.assistSpeedLimitKmh
+            prefs[assistSoundKey] = next.assistSound
             prefs[startupAnimationKey] = next.startupAnimation.name
             prefs[navBarKey] = next.navBar
             prefs[navBarBackgroundKey] = next.navBarBackground.name
@@ -272,6 +280,11 @@ class SettingsDataSource(private val context: Context) {
         volumePosition = enumOr(this[volumePositionKey], VolumePosition.BOTTOM),
         volumeSize = enumOr(this[volumeSizeKey], VolumeSize.MEDIUM),
         volumeShowMs = (this[volumeShowMsKey] ?: 2_500).coerceIn(1_000, 10_000),
+        driverAssists = this[driverAssistsKey].orEmpty()
+            .mapNotNull { runCatching { DriverAssist.valueOf(it) }.getOrNull() }
+            .toSet(),
+        assistSpeedLimitKmh = (this[assistSpeedLimitKey] ?: 110).coerceIn(RocketKmhRange),
+        assistSound = this[assistSoundKey] ?: true,
         startupAnimation = enumOr(this[startupAnimationKey], StartupAnimation.OFF),
         navBar = this[navBarKey] ?: false,
         navBarBackground = enumOr(this[navBarBackgroundKey], NavBarBackground.LAUNCHER),

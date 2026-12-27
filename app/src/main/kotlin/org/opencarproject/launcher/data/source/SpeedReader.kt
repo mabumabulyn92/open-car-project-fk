@@ -48,6 +48,8 @@ internal fun locationListener(onFix: (Location) -> Unit): LocationListener = obj
  * Requires ACCESS_FINE_LOCATION; without it the flow stays silent.
  */
 internal object GpsFixes {
+    private const val MAX_FIX_AGE_NANOS = 10_000_000_000L
+
     private var shared: SharedFlow<Location>? = null
 
     // ponytail: process-wide scope, it only hosts this upstream and dies with the process.
@@ -64,7 +66,13 @@ internal object GpsFixes {
     @SuppressLint("MissingPermission") // checked in get()
     private fun fixes(context: Context): Flow<Location> = callbackFlow {
         val manager = context.getSystemService(LocationManager::class.java) ?: return@callbackFlow awaitClose { }
-        val listener = locationListener { trySend(it) }
+        val listener = locationListener { fix ->
+            // Some receivers stamp the fix with another clock (the calendar's): the arrival time is
+            // close enough, and it is what every reader compares with the sensors and with "now".
+            val now = SystemClock.elapsedRealtimeNanos()
+            if (now - fix.elapsedRealtimeNanos !in 0..MAX_FIX_AGE_NANOS) fix.elapsedRealtimeNanos = now
+            trySend(fix)
+        }
         runCatching { manager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, listener, Looper.getMainLooper()) }
         awaitClose { manager.removeUpdates(listener) }
     }

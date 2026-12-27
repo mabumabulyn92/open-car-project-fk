@@ -6,6 +6,42 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-27
+
+### Added
+
+- **Driver assists (Settings → Car, off by default):** short alerts over any app, from the GPS and the motion
+  sensors. Each one has its own switch, and what they learn never leaves the device
+  - **Curves:** learns the curves on your routes and how you usually brake for them, and warns you when
+    you reach one clearly too fast
+  - **Speed bumps and potholes:** feels them as you drive over them and warns you from the third pass
+  - **Speed alert:** above the speed you choose; it doesn't know the limit of each road
+  - **Lights off at night:** on units connected to the car's lights
+  - **Take a break:** after 2 hours at the wheel without a 15-minute stop
+
+### Fixed
+
+- **GPS receivers that stamp their fixes with the wrong clock** no longer leave the motion glow lit when
+  the signal is lost
+
+### Screenshots
+
+**Curves:** the alert appears over whatever is on screen and says how much to slow down.
+
+![Curve to the left, slow down to 50 km/h, over the home screen](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-curve.png)
+
+**Speed bumps and potholes:** in the places where you have felt them before.
+
+![Speed bump or pothole coming up, over the home screen](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-bump.png)
+
+**Take a break:** a calmer color, because there is no hurry.
+
+![Time for a break after 2 hours at the wheel, over the home screen](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-break.png)
+
+**Settings → Car:** a switch for each assist, and the speed you choose.
+
+![Driver assists in the Car page of the settings](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/assist-settings.png)
+
 ## [0.32.0] - 2026-12-27
 
 ### Added
@@ -1042,7 +1078,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.32.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.33.0...develop
+[0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/maldos23/open-car-project/compare/v0.30.0...v0.31.0
 [0.30.0]: https://github.com/maldos23/open-car-project/compare/v0.29.2...v0.30.0

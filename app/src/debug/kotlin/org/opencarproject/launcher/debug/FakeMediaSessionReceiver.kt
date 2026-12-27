@@ -4,7 +4,10 @@ import org.opencarproject.launcher.core.model.VolumePosition
 import org.opencarproject.launcher.core.model.VolumeSize
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
+import org.opencarproject.launcher.core.model.AssistAlert
 import org.opencarproject.launcher.core.model.DoorState
+import org.opencarproject.launcher.core.model.DriverAssist
+import org.opencarproject.launcher.presentation.assist.DriverAssists
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.ClimateState
 import org.opencarproject.launcher.core.model.ClimateTemp
@@ -47,6 +50,9 @@ import org.opencarproject.launcher.data.source.ReverseSource
  *
  * Launcher volume indicator on/off, or a fake change: ... -a org.opencarproject.launcher.DEBUG_VOLUME [--ez enable true] [--ei level 60]
  *
+ * Driver assists on ("all", "none" or names), or a fake alert: ... -a org.opencarproject.launcher.DEBUG_ASSIST \
+ *   [--es enable all] [--es show CURVE|BUMP|SPEED|HEADLIGHTS|BREAK] [--ei kmh 60] [--ei minutes 125] [--ez left true]
+ *
  * Any setting by its field name: ... -a org.opencarproject.launcher.DEBUG_SETTING --es set "navBar=true,themeMode=LIGHT"
  *
  * adb shell am broadcast -n org.opencarproject.launcher/.debug.FakeMediaSessionReceiver \
@@ -81,6 +87,17 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
             val changes = intent.getStringExtra("set").orEmpty().split(",").map { it.substringBefore("=") to it.substringAfter("=") }
             MainScope().launch {
                 SettingsDataSource(app).update { current -> current.copy().also { next -> changes.forEach { (name, value) -> next.setField(name, value) } } }
+            }
+            return
+        }
+        if (intent.action == "org.opencarproject.launcher.DEBUG_ASSIST") {
+            val app = context.applicationContext
+            intent.getStringExtra("enable")?.let { names ->
+                val assists = if (names == "all") DriverAssist.entries.toSet() else DriverAssist.entries.filter { it.name in names.split(",") }.toSet()
+                MainScope().launch { SettingsDataSource(app).update { it.copy(driverAssists = assists) } }
+            }
+            DriverAssist.entries.firstOrNull { it.name == intent.getStringExtra("show") }?.let {
+                DriverAssists.speak(app, AssistAlert(it, intent.getIntExtra("kmh", 60), intent.getIntExtra("minutes", 125), intent.getBooleanExtra("left", true)))
             }
             return
         }
