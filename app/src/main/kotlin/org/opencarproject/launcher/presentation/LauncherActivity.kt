@@ -203,7 +203,8 @@ class LauncherActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        FloatingIsland.launcherVisible.value = false
+        // After restart() the new instance is already visible when this one stops.
+        if (!isFinishing) FloatingIsland.launcherVisible.value = false
         if (!isFinishing) container.widgetHost.stopListening()
     }
 

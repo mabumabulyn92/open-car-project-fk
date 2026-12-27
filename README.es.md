@@ -42,6 +42,7 @@ de Clean Architecture.
 | **Barra superior** | Píldora de **clima** animada (degradado según la condición) y una **escena de velocidad**: un auto / SUV / pickup / gato / perro en una ciudad que cambia según la hora del día y el clima, y que se convierte en un cohete por encima de una velocidad configurable. Velocímetro independiente opcional en 22 estilos (pixel art, minimalistas, tacómetros, neón, odómetro…). **Despegue** opcional de toda la pantalla a velocidad ultra. |
 | **Isla de notificaciones** | Ventana emergente al estilo Dynamic Island para notificaciones nuevas, cambios de canción y el siguiente giro de tu ruta, que queda como burbuja arriba al centro con la última notificación (en el dock, en el lugar del asistente, mientras se muestra Android Auto / CarPlay). |
 | **Brillo de movimiento** | Luz neón opcional que recorre el borde de la pantalla hacia donde va el auto, más intensa en ese punto: izquierda/derecha en las vueltas (giroscopio, o rumbo GPS), arriba al acelerar, abajo en rojo al frenar (GPS) y las esquinas entre ambos. Sensibilidad y color ajustables, con botón Probar. |
+| **Asistencias de conducción** | Avisos opcionales sobre cualquier app con el GPS y los sensores de movimiento: **curvas** y **topes** aprendidos en tus propias rutas, la **velocidad** que elijas, **luces apagadas** de noche (equipos conectados al auto) y **descansos** cada 2 h. Se aprende en el equipo y nunca se sube. Solo son una ayuda: pueden omitir algo o equivocarse. |
 | **Dock inferior** | Reloj, cajón de apps, botón de Google Assistant con sugerencias rotativas, accesos directos a apps, hotspot, señal (4G/5G, estándar Wi-Fi), volumen, notificaciones, ajustes. |
 | **Barra de navegación** | Botones sencillos opcionales de atrás / inicio / recientes sobre los de Android, en todas las apps: estilos, tamaños, posiciones, colores, un cuarto botón y gestos de deslizar y mantener. |
 | **Ajustes** | Tema (sistema/claro/oscuro), color de acento (incl. Material You), fondo (sólido / fondo de pantalla / degradado animado con partículas), unidades (°C/°F, km/h/mph), 12/24 h, idioma (5), zoom de la interfaz, estilo y tamaño de iconos del menú de apps, qué mostrar en las barras y más. |
@@ -100,7 +101,8 @@ multimedia/GPS/notificaciones simulados, pruebas) están en
 | `BIND_APPWIDGET` | Alojar widgets del sistema |
 | Acceso a notificaciones (listener) | Notificaciones, sesiones multimedia, siguiente giro de la navegación |
 | `ACCESS_COARSE_LOCATION` | Clima de tu zona |
-| `ACCESS_FINE_LOCATION` | Velocidad real del vehículo desde el GPS (escena de velocidad / velocímetro) |
+| `ACCESS_FINE_LOCATION` | Velocidad real del vehículo desde el GPS (escena de velocidad / velocímetro) y las asistencias de conducción |
+| Servicio en primer plano (ubicación), mostrar sobre otras apps (opcional) | Asistencias de conducción con otra app delante |
 | `READ_PHONE_STATE` | Tipo de red móvil (4G/5G) en el indicador de señal |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Datos del clima, indicador de señal |
 | Servicio de accesibilidad (opcional) | Dibujar y pulsar los botones de la barra de navegación; no puede leer la pantalla |

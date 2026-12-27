@@ -374,6 +374,8 @@ fun SettingsSheet(
                 }
             }
 
+            AssistSettings(settings, onChange)
+
             NavBarSettings(settings, onChange)
 
             FloatingIslandSettings(settings, onChange)
@@ -1190,7 +1192,7 @@ private fun ClimateEverywhereSettings(settings: LauncherSettings, onChange: ((La
 
 /** Opens "display over other apps" while [needed] and the permission is missing. */
 @Composable
-private fun OverlayPermissionButton(needed: Boolean) {
+internal fun OverlayPermissionButton(needed: Boolean) {
     val context = LocalContext.current
     var canDraw by remember { mutableStateOf(ClimateOverlay.canDraw(context)) }
     LifecycleResumeEffect(Unit) {
@@ -1324,7 +1326,7 @@ private fun SliderRow(title: String, value: Float, range: ClosedFloatingPointRan
 
 /** Stepper for a speed threshold, stored in km/h and shown in the chosen unit. [label] takes the unit. */
 @Composable
-private fun SpeedThreshold(@StringRes label: Int, kmh: Int, unit: SpeedUnit, onChange: (Int) -> Unit) {
+internal fun SpeedThreshold(@StringRes label: Int, kmh: Int, unit: SpeedUnit, onChange: (Int) -> Unit) {
     val mph = SpeedUnits.usesMph(unit, androidx.compose.ui.text.intl.Locale.current.region)
     Stepper(
         stringResource(label, SpeedUnits.label(mph)),

@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Driver assists (Settings, off by default):** short alerts over any app, from the GPS and the motion
+  sensors. Each one has its own switch, and what they learn never leaves the device
+  - **Curves:** learns the curves on your routes and how you usually brake for them, and warns you when
+    you reach one clearly too fast
+  - **Speed bumps and potholes:** feels them as you drive over them and warns you from the third pass
+  - **Speed alert:** above the speed you choose; it doesn't know the limit of each road
+  - **Lights off at night:** on units connected to the car's lights
+  - **Take a break:** after 2 hours at the wheel without a 15-minute stop
+
+### Fixed
+
+- **GPS receivers that stamp their fixes with the wrong clock** no longer leave the motion glow lit when
+  the signal is lost
+
 ## [0.31.0] - 2026-12-26
 
 ### Added

@@ -441,4 +441,37 @@
     <string name="settings_nav_bar_gestures">长按主屏幕键打开助理，长按最近应用键进入分屏。沿导航栏滑动可返回上一个应用。</string>
     <string name="nav_previous_app">上一个应用</string>
     <string name="settings_nav_bar_not_started">已获取 root 权限，但服务未启动。请在无障碍中开启</string>
+    <!-- Driver assists -->
+    <string name="settings_assists">驾驶辅助</string>
+    <string name="settings_assists_desc">利用 GPS 和运动传感器，在任何应用上方发出提醒。仅供辅助：可能出错或遗漏，请始终以实际路况为准。</string>
+    <string name="settings_assist_speed">超速提醒</string>
+    <string name="settings_assist_speed_desc">持续超过所选速度时提醒。它不知道每条道路的限速。</string>
+    <string name="settings_assist_speed_limit">超过此速度时提醒（%1$s）</string>
+    <string name="settings_assist_break">休息提醒</string>
+    <string name="settings_assist_break_desc">连续驾驶 2 小时且未停车休息 15 分钟时提醒，之后每半小时一次</string>
+    <string name="settings_assist_bump">减速带和坑洼</string>
+    <string name="settings_assist_bump_desc">经过时记住位置，从第三次经过起提前提醒</string>
+    <string name="settings_assist_curve">弯道</string>
+    <string name="settings_assist_curve_desc">记住常走路线上的弯道，车速过快、来不及平缓减速时提醒</string>
+    <string name="settings_assist_headlights">夜间未开灯</string>
+    <string name="settings_assist_headlights_desc">仅适用于已连接车灯信号的主机：检测到车灯亮过一次后开始工作</string>
+    <string name="settings_assist_sound">提醒时播放声音</string>
+    <string name="settings_assist_sound_desc">以音乐音量播放短促提示音</string>
+    <string name="settings_assist_location">允许位置权限</string>
+    <string name="settings_assist_needs_overlay">请先允许显示在其他应用上层</string>
+    <string name="settings_assist_forget">清除已记住的地点</string>
+    <string name="settings_assist_forgotten">已删除记住的减速带和弯道</string>
+    <string name="assist_running">正在关注车速和路况。所有数据仅保存在本机</string>
+    <string name="assist_curve_left">前方左弯</string>
+    <string name="assist_curve_right">前方右弯</string>
+    <string name="assist_curve_detail">请减速至 %1$s</string>
+    <string name="assist_bump_title">减速带或坑洼</string>
+    <string name="assist_bump_detail">即将到达：请减速</string>
+    <string name="assist_speed_title">请减速</string>
+    <string name="assist_speed_detail">当前车速超过 %1$s</string>
+    <string name="assist_headlights_title">请打开车灯</string>
+    <string name="assist_headlights_detail">天色已暗，车灯未开</string>
+    <string name="assist_break_title">该休息了</string>
+    <string name="assist_break_detail">已连续驾驶 %1$d 小时 %2$d 分钟</string>
+    <string name="assist_speed_value">%1$d %2$s</string>
 </resources>

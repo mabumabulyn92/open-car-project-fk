@@ -17,8 +17,11 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** How the vehicle is moving: yaw rate (rad/s, + = left) and longitudinal acceleration (m/s², + = speeding up). */
-data class VehicleMotion(val yawRate: Float = 0f, val acceleration: Float = 0f)
+/**
+ * How the vehicle is moving: yaw rate (rad/s, + = left) and longitudinal acceleration (m/s², + = speeding up).
+ * [yawFromGps]: the turns are noticed about a second late.
+ */
+data class VehicleMotion(val yawRate: Float = 0f, val acceleration: Float = 0f, val yawFromGps: Boolean = false)
 
 /**
  * Vehicle motion for the edge glow. Turns come from [TurnDetector]: the gyroscope once it proves
@@ -38,7 +41,7 @@ object MotionReader {
         val turnDetector = TurnDetector(listOf(gyroscopeEstimator, gpsBearingEstimator))
 
         fun publish(acceleration: Float = current.acceleration) {
-            val next = VehicleMotion(turnDetector.currentYawRateRadiansPerSecond, acceleration)
+            val next = VehicleMotion(turnDetector.currentYawRateRadiansPerSecond, acceleration, turnDetector.activeEstimator === gpsBearingEstimator)
             if (next != current) {
                 current = next
                 trySend(next)

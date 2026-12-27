@@ -60,6 +60,19 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_VOLUME 
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_VOLUME --ei level 60
 ```
 
+Driver assists (the overlay permission is needed; without `enable` nothing changes in the settings):
+
+```bash
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_ASSIST --es enable all   # none, or "SPEED,BUMP"
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_ASSIST --es show CURVE --ei kmh 50 --ez left true
+# show: CURVE|BUMP|SPEED|HEADLIGHTS|BREAK, with --ei kmh / --ei minutes
+adb shell run-as $P cat no_backup/driver_assists.json   # what they have learned (saved every minute)
+```
+
+On an emulator without hardware acceleration, Home's animations keep the main thread busy: put another
+app in front before feeding GPS and `sensor set acceleration`, or fixes and jolts arrive too late to match.
+
 Any setting, by its `LauncherSettings` field name (no need to scroll the settings sheet):
 
 ```bash
