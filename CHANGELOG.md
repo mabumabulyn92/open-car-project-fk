@@ -73,7 +73,7 @@ You choose the speed in Settings.
 
 ![The same home screen with the dark theme at 6:25 pm, after sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-night.png)
 
-**Dark with the headlights on:** at noon, with the headlights just turned on.
+**Dark with the headlights on:** the switch shows only on head units that report the headlights.
 
 ![Theme options in settings with Day / night chosen and the headlights switch](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/theme-settings.png)
 
