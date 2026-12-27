@@ -60,7 +60,7 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_VOLUME 
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_VOLUME --ei level 60
 ```
 
-Any setting, by its `LauncherSettings` field name (no need to scroll the settings sheet):
+Any setting, by its `LauncherSettings` field name (no need to open the settings):
 
 ```bash
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "navBar=true,themeMode=LIGHT"

@@ -29,8 +29,8 @@ description: Build, install and launch Open Car Project on an Android emulator o
 
 - The Home key on gesture navigation is handled by Pixel Launcher on emulators; enable
   3-button navigation (`docs/DEVELOPMENT.md` §3).
-- Scrolling the settings sheet with `adb shell input swipe`: swipe inside the sheet near its
-  left edge, away from the centered segmented buttons, or the swipe can land as a tap and
+- Scrolling the settings with `adb shell input swipe`: swipe inside the page (right of the
+  categories) near its left edge, away from the controls, or the swipe can land as a tap and
   change a setting.
 - `connectedAndroidTest` uninstalls the app — rerun steps 2–3 afterwards.
 - For fake music, notifications or GPS, use the `debug-tools` skill.

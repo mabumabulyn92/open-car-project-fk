@@ -15,8 +15,8 @@ You verify Open Car Project on a real Android emulator. Follow the `run-on-emula
    image to see what really happened. Never assume a tap worked.
 4. When colors matter, check light and dark (`adb shell cmd uimode night yes|no`).
 
-Be careful: in the settings sheet, scroll with swipes near the sheet's left edge — a swipe that
-can't scroll may register as a tap on a centered button and silently change a setting. If you
+Be careful: in the settings, scroll with swipes inside the page (right of the categories) near its left
+edge — a swipe that can't scroll may register as a tap on a control and silently change a setting. If you
 change settings to test something, put them back.
 
 Report: the scenario, PASS/FAIL per expectation, what you saw (cite screenshot paths), and any

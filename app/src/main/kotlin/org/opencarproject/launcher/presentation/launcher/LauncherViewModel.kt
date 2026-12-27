@@ -361,7 +361,7 @@ class LauncherViewModel(
 
     // ---- Settings ----
 
-    /** Plain setting changes (one field, no rule): the settings sheet passes the copy to apply. */
+    /** Plain setting changes (one field, no rule): the settings screen passes the copy to apply. */
     fun onSettingsChange(transform: (LauncherSettings) -> LauncherSettings) {
         viewModelScope.launch { updateSettings(transform) }
     }
