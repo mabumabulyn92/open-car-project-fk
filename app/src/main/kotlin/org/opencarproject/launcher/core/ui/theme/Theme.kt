@@ -9,6 +9,9 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import org.opencarproject.launcher.core.model.AccentColor
@@ -70,6 +73,12 @@ fun ThemeMode.isDark(): Boolean = when (this) {
     ThemeMode.SYSTEM -> isSystemInDarkTheme()
     ThemeMode.LIGHT -> false
     ThemeMode.DARK -> true
+    ThemeMode.AUTO -> AutoTheme.night
+}
+
+/** Whether [ThemeMode.AUTO] is dark now; every window of the launcher reads it, so they switch together. */
+object AutoTheme {
+    var night by mutableStateOf(false)
 }
 
 /**

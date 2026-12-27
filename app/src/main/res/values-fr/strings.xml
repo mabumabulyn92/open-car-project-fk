@@ -79,6 +79,10 @@
     <string name="settings_theme">Thème</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
+    <string name="theme_auto">Jour / nuit</string>
+    <string name="settings_theme_auto_note">Sombre du coucher au lever du soleil là où vous êtes, même hors ligne. Sans position, de 19 h à 7 h.</string>
+    <string name="settings_theme_headlights">Sombre avec les phares allumés</string>
+    <string name="settings_theme_headlights_desc">Désactivez-le si votre voiture roule toujours feux allumés.</string>
     <string name="settings_accent">Couleur d\'accent</string>
     <string name="accent_blue">Bleu</string>
     <string name="accent_teal">Turquoise</string>

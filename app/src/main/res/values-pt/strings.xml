@@ -79,6 +79,10 @@
     <string name="settings_theme">Tema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
+    <string name="theme_auto">Dia / noite</string>
+    <string name="settings_theme_auto_note">Escuro do pôr ao nascer do sol onde você está, mesmo sem internet. Sem localização, das 19h às 7h.</string>
+    <string name="settings_theme_headlights">Escuro com os faróis ligados</string>
+    <string name="settings_theme_headlights_desc">Desative se o seu carro sempre anda com as luzes acesas.</string>
     <string name="settings_accent">Cor de destaque</string>
     <string name="accent_blue">Azul</string>
     <string name="accent_teal">Turquesa</string>

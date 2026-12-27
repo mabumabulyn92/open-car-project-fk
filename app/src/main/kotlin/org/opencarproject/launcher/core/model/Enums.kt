@@ -254,6 +254,8 @@ enum class ThemeMode {
     SYSTEM,
     LIGHT,
     DARK,
+    /** Dark at night: by the headlights where the head unit reports them, the sun, or fixed hours. */
+    AUTO,
 }
 
 /**

@@ -79,6 +79,10 @@
     <string name="settings_theme">主题</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
+    <string name="theme_auto">昼夜</string>
+    <string name="settings_theme_auto_note">按所在地日落至日出使用深色，离线也有效。没有位置信息时为 19:00 至 7:00。</string>
+    <string name="settings_theme_headlights">开启大灯时使用深色</string>
+    <string name="settings_theme_headlights_desc">如果您的车始终亮灯行驶，请关闭此项。</string>
     <string name="settings_accent">强调色</string>
     <string name="accent_blue">蓝色</string>
     <string name="accent_teal">青色</string>

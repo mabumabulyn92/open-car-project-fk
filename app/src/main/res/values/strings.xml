@@ -91,6 +91,10 @@
     <string name="settings_theme">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="theme_auto">Day / night</string>
+    <string name="settings_theme_auto_note">Dark from sunset to sunrise where you are, even offline. Without a location, from 7 pm to 7 am.</string>
+    <string name="settings_theme_headlights">Dark with the headlights on</string>
+    <string name="settings_theme_headlights_desc">Turn it off if your car always drives with its lights on.</string>
     <string name="settings_accent">Accent color</string>
     <string name="accent_blue">Blue</string>
     <string name="accent_teal">Teal</string>

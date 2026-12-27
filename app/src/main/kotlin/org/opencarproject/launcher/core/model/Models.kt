@@ -73,6 +73,8 @@ sealed interface Removal {
 /** Launcher settings (persisted separately from the layout). */
 data class LauncherSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    /** With [ThemeMode.AUTO], turning the headlights on also makes the theme dark (off for cars that keep them always on). */
+    val themeFollowsHeadlights: Boolean = true,
     /** Hides the system status and navigation bars (revealed by swiping from the edge). */
     val fullscreen: Boolean = false,
     val temperatureUnit: TemperatureUnit = TemperatureUnit.AUTO,

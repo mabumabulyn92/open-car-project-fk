@@ -3,6 +3,7 @@ package org.opencarproject.launcher
 import android.app.Application
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
+import org.opencarproject.launcher.data.source.DayNightSource
 import org.opencarproject.launcher.data.source.PhoneLinkSource
 import org.opencarproject.launcher.data.source.SettingsDataSource
 import org.opencarproject.launcher.presentation.reverse.ReverseOverlay
@@ -25,6 +26,7 @@ class LauncherApp : Application() {
         super.onCreate()
         PhoneLinkSource.start(this)
         MainScope().launch { SettingsDataSource(this@LauncherApp).settingsFlow.collect {
+            DayNightSource.apply(this@LauncherApp, it)
             ReverseOverlay.apply(this@LauncherApp, it)
             FloatingIsland.apply(this@LauncherApp, it)
             MusicLevels.apply(it)

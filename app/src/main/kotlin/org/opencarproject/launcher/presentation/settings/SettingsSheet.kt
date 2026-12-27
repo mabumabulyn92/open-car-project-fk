@@ -5,6 +5,7 @@ import androidx.compose.material3.Button
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import org.opencarproject.launcher.data.source.PhoneLinkSource
+import org.opencarproject.launcher.data.source.VehicleSignals
 import org.opencarproject.launcher.core.pure.AppVersion
 import org.opencarproject.launcher.data.source.AppRelease
 import org.opencarproject.launcher.data.source.ForegroundSource
@@ -230,10 +231,18 @@ fun SettingsSheet(
 
             Choice(
                 title = stringResource(R.string.settings_theme),
-                options = listOf(ThemeMode.SYSTEM to stringResource(R.string.option_system), ThemeMode.LIGHT to stringResource(R.string.theme_light), ThemeMode.DARK to stringResource(R.string.theme_dark)),
+                options = listOf(ThemeMode.SYSTEM to stringResource(R.string.option_system), ThemeMode.LIGHT to stringResource(R.string.theme_light), ThemeMode.DARK to stringResource(R.string.theme_dark), ThemeMode.AUTO to stringResource(R.string.theme_auto)),
                 selected = settings.themeMode,
                 onSelect = { v -> onChange { it.copy(themeMode = v) } },
+                note = if (settings.themeMode == ThemeMode.AUTO) stringResource(R.string.settings_theme_auto_note) else null,
             )
+            // Only where the head unit reports the headlights.
+            val hasHeadlights = remember { VehicleSignals.reportsHeadlights() }
+            AnimatedVisibility(settings.themeMode == ThemeMode.AUTO && hasHeadlights) {
+                SwitchRow(stringResource(R.string.settings_theme_headlights), stringResource(R.string.settings_theme_headlights_desc), settings.themeFollowsHeadlights) { v ->
+                    onChange { it.copy(themeFollowsHeadlights = v) }
+                }
+            }
 
             AccentPicker(selected = settings.accentColor, onSelect = { v -> onChange { it.copy(accentColor = v) } })
 

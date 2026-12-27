@@ -79,6 +79,10 @@
     <string name="settings_theme">Tema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="theme_auto">Día / noche</string>
+    <string name="settings_theme_auto_note">Oscuro desde el atardecer hasta el amanecer donde estés, incluso sin internet. Sin ubicación, de 7 p. m. a 7 a. m.</string>
+    <string name="settings_theme_headlights">Oscuro con los faros encendidos</string>
+    <string name="settings_theme_headlights_desc">Desactívalo si tu auto siempre circula con las luces encendidas.</string>
     <string name="settings_accent">Color de acento</string>
     <string name="accent_blue">Azul</string>
     <string name="accent_teal">Turquesa</string>

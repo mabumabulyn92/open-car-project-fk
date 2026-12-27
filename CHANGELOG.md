@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Day / night theme (Settings, off by default):** a fourth theme option that turns dark at sunset and
+  light at sunrise wherever the car is, even without internet. On head units that report the headlights,
+  turning them on also makes it dark, with a switch for cars that always drive with their lights on. A
+  short tunnel doesn't change it
+
 ## [0.31.0] - 2026-12-26
 
 ### Added
