@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.37.0] - 2026-12-27
+
 ### Added
 
 - **Driver assists (Settings → Car, off by default):** short alerts over any app, from the GPS and the motion
@@ -26,6 +28,16 @@ All notable changes to this project are documented here. The format follows
 
 - **GPS receivers that stamp their fixes with the wrong clock** no longer leave the motion glow lit when
   the signal is lost
+
+### Screenshots
+
+**Driver assists:** each one has its own switch. The speed alert and the red speedometer share the speed.
+
+![Driver assists in settings with the speed alert and the red speedometer on](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/driver-assists.png)
+
+**Speed alert and red speedometer:** the alert says it once, over any app; the speedometer stays red.
+
+![Home screen at 117 km/h with the Slow down alert and the speedometer in red](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.37.0/speed-alert-both.png)
 
 ## [0.36.0] - 2026-12-27
 
@@ -1146,7 +1158,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.36.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.37.0...develop
+[0.37.0]: https://github.com/maldos23/open-car-project/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/maldos23/open-car-project/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/maldos23/open-car-project/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.34.0
