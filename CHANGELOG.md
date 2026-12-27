@@ -6,11 +6,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-27
+
 ### Added
 
 - **Speed alert (Settings, off by default):** the speedometer turns red after two seconds more than
   3 km/h over a speed you choose, and goes back when you slow down to it. It is a personal reminder: it
   doesn't know the road's limit. It needs the speed from GPS and shows on the home screen
+
+### Screenshots
+
+**Speed alert:** driving at 90 km/h with the alert at 80. The speedometer and the edge of the scene turn red.
+
+![Home screen with the speed scene outlined in red at 90 km/h](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/speed-alert.png)
+
+It works with every speedometer style and in the light theme.
+
+![Number speedometer on a red plate in the light theme](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/speed-alert-light.png)
+
+You choose the speed in Settings.
+
+![Speed alert switch and its speed in settings](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.33.0/speed-alert-settings.png)
 
 ## [0.32.0] - 2026-12-27
 
@@ -1037,7 +1053,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.32.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.33.0...develop
+[0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/maldos23/open-car-project/compare/v0.30.0...v0.31.0
 [0.30.0]: https://github.com/maldos23/open-car-project/compare/v0.29.2...v0.30.0
