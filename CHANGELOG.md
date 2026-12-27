@@ -6,12 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-27
+
 ### Added
 
 - **Day / night theme (Settings, off by default):** a fourth theme option that turns dark at sunset and
   light at sunrise wherever the car is, even without internet. On head units that report the headlights,
   turning them on also makes it dark, with a switch for cars that always drive with their lights on. A
   short tunnel doesn't change it
+
+### Screenshots
+
+**Day / night theme:** the same place before and after sunset, without touching anything.
+
+![Home screen with the light theme at 5:45 pm, before sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/theme-day.png)
+
+![The same home screen with the dark theme at 6:25 pm, after sunset](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/theme-night.png)
+
+**Dark with the headlights on:** at noon, with the headlights just turned on.
+
+![Theme options in settings with Day / night chosen and the headlights switch](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/theme-settings.png)
 
 ## [0.31.0] - 2026-12-26
 
@@ -1017,7 +1031,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.31.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.32.0...develop
+[0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/maldos23/open-car-project/compare/v0.30.0...v0.31.0
 [0.30.0]: https://github.com/maldos23/open-car-project/compare/v0.29.2...v0.30.0
 [0.29.2]: https://github.com/maldos23/open-car-project/compare/v0.29.1...v0.29.2
