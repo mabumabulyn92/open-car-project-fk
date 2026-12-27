@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Search in settings:** type what you want to change ("neon", "Toyota", "zoom") and tap a result to
+  go to that setting, which stays marked for a moment. If it depends on another one, it says which
+
+### Changed
+
+- **Settings in seven categories:** Appearance, Home screen, Bars, Speed and effects, Car, Music and
+  maps, and General, beside their settings (on narrow screens, first the list and then each page).
+  Options that depend on another one appear right under it, only when they apply
+- **Settings open faster:** only what is on screen is prepared, not every setting at once
+- **Clearer controls:** they answer at the first tap, sliders have − and + buttons, colors say their
+  name, names and descriptions are shorter, and a missing permission stands out with its button
+- **Accessibility in settings:** TalkBack reads each setting once with its value and announces results
+  and errors, and the focus is visible when using a rotary knob or keys
+
 ## [0.31.0] - 2026-12-26
 
 ### Added

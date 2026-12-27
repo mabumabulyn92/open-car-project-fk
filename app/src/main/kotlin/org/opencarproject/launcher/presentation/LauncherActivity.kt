@@ -28,6 +28,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 import org.opencarproject.launcher.core.ui.theme.LauncherTheme
 import org.opencarproject.launcher.core.ui.theme.isDark
 import org.opencarproject.launcher.presentation.common.LocalFullscreen
@@ -38,6 +39,7 @@ import org.opencarproject.launcher.presentation.launcher.LauncherScreen
 import org.opencarproject.launcher.presentation.widget.FloatingIsland
 import org.opencarproject.launcher.presentation.launcher.LauncherViewModel
 import org.opencarproject.launcher.presentation.launcher.LauncherViewModelFactory
+import org.opencarproject.launcher.presentation.settings.SettingsCategory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.opencarproject.launcher.data.source.LauncherNotificationListener
@@ -67,6 +69,9 @@ class LauncherActivity : ComponentActivity() {
 
     /** Settings the resources were loaded with; a different saved language or zoom recreates the Activity. */
     private var applied = LauncherSettings()
+
+    /** Settings page on screen, null while they are closed: a restart comes back to the same place. */
+    private var settingsPage: SettingsCategory? = null
 
     /**
      * Applies the in-app language and zoom before any resource is read. Done at the Activity level
@@ -105,7 +110,7 @@ class LauncherActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Consumed once so a later relaunch of this same intent doesn't reopen settings.
-        val openSettings = intent.getBooleanExtra(EXTRA_OPEN_SETTINGS, false)
+        val openSettings = intent.getStringExtra(EXTRA_OPEN_SETTINGS)?.let { name -> SettingsCategory.entries.firstOrNull { it.name == name } }
         intent.removeExtra(EXTRA_OPEN_SETTINGS)
         if (savedInstanceState == null && intent.action == UpdateNotifier.ACTION_UPDATE) UpdateNotifier.installLatest(this)
         setContent {
@@ -130,7 +135,8 @@ class LauncherActivity : ComponentActivity() {
                         LauncherScreen(
                             viewModel = viewModel,
                             widgetHost = container.widgetHost,
-                            initialSettingsOpen = openSettings,
+                            initialSettingsCategory = openSettings,
+                            onSettingsPageShown = { settingsPage = it },
                         )
                     }
                 }
@@ -141,7 +147,8 @@ class LauncherActivity : ComponentActivity() {
             // Read from the store itself, not the ViewModel's StateFlow: that one starts from the
             // defaults and would trigger a spurious restart.
             container.observeSettings().first { it.appLanguage != applied.appLanguage || it.uiScale != applied.uiScale }
-            restart()
+            // If the user has just left for another app, wait for them to come back instead of covering it.
+            lifecycle.withStarted { restart() }
         }
 
         lifecycleScope.launch {
@@ -170,7 +177,7 @@ class LauncherActivity : ComponentActivity() {
     }
 
     /**
-     * Reloads the resources with a new language or zoom, back in settings where it was changed.
+     * Reloads the resources with a new language or zoom, back in the settings page the user is in, if any.
      * Not recreate(): it reuses the window, which then keeps fitting the system bars (the content
      * gets inset and the wallpaper shows behind the status bar).
      */
@@ -179,7 +186,7 @@ class LauncherActivity : ComponentActivity() {
         // the new one starts) keeps the old instance from cancelling its listening.
         container.widgetHost.stopListening()
         finish()
-        startActivity(Intent(this, LauncherActivity::class.java).putExtra(EXTRA_OPEN_SETTINGS, true))
+        startActivity(Intent(this, LauncherActivity::class.java).putExtra(EXTRA_OPEN_SETTINGS, settingsPage?.name))
         @Suppress("DEPRECATION")
         overridePendingTransition(0, 0)
     }
