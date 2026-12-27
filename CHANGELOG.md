@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-27
+
 ### Added
 
 - **Search in settings:** type what you want to change ("neon", "Toyota", "zoom") and tap a result to
@@ -21,6 +23,20 @@ All notable changes to this project are documented here. The format follows
   name, names and descriptions are shorter, and a missing permission stands out with its button
 - **Accessibility in settings:** TalkBack reads each setting once with its value and announces results
   and errors, and the focus is visible when using a rotary knob or keys
+
+### Screenshots
+
+**Settings in seven categories:** the list stays on the left and each page has only its own settings.
+
+![Settings with the categories on the left and the Appearance page open](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/settings-categories.png)
+
+**Search in settings:** it also finds the options inside a setting and says where they are.
+
+![Search for "neon" showing Speedometer style as the result](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/settings-search.png)
+
+Tapping the result opens that setting, marked for a moment.
+
+![Speedometer style marked with a border inside its page](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.32.0/settings-search-result.png)
 
 ## [0.31.0] - 2026-12-26
 
@@ -1026,7 +1042,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.31.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.32.0...develop
+[0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/maldos23/open-car-project/compare/v0.30.0...v0.31.0
 [0.30.0]: https://github.com/maldos23/open-car-project/compare/v0.29.2...v0.30.0
 [0.29.2]: https://github.com/maldos23/open-car-project/compare/v0.29.1...v0.29.2
