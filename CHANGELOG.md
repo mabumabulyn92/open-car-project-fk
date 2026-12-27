@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-27
+
 ### Added
 
 - **Backup (Settings):** saves the home screen, the bar shortcuts and the settings to a file, and restores
@@ -13,6 +15,16 @@ All notable changes to this project are documented here. The format follows
   anything, and the restore can be undone. Widgets that Android asks about come back in their place and are
   added again with a tap. It has no places, trips or accounts, and another head unit model keeps its own
   reverse camera settings. Without the system's file picker it uses the launcher's folder and says where
+
+### Screenshots
+
+**Restore:** it says what the file holds before replacing anything.
+
+![Dialog to replace the home screen with the date, the cards and the version of the backup](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/restore.png)
+
+Widgets that need Android's permission keep their place and come back with a tap.
+
+![Home screen after a restore with a widget waiting for a tap](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.36.0/pending-widget.png)
 
 ## [0.35.0] - 2026-12-27
 
@@ -1113,7 +1125,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.35.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.36.0...develop
+[0.36.0]: https://github.com/maldos23/open-car-project/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/maldos23/open-car-project/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
