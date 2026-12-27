@@ -6,12 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-12-27
+
 ### Added
 
 - **Shortcuts to screens inside apps:** "Add to desktop" has **App screens**, to put a card that opens, for
   example, the offline maps of your navigation app. It lists the screens each app lets others open; try them
   before adding one, and give it the name you want. If an update of the app removes that screen, tapping
   the card says so and offers to remove it
+
+### Screenshots
+
+**Shortcuts to screens inside apps:** the screens a demo app lets others open, to try or add.
+
+![List of the screens of an app with Try and Add buttons](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.39.0/app-screens.png)
+
+Each shortcut has the name you give it and opens that screen directly.
+
+![Home screen with a shortcut to the offline maps of the demo app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.39.0/shortcut.png)
 
 ## [0.38.0] - 2026-12-27
 
@@ -1192,7 +1204,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.38.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.39.0...develop
+[0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.38.0...v0.39.0
 [0.38.0]: https://github.com/maldos23/open-car-project/compare/v0.37.0...v0.38.0
 [0.37.0]: https://github.com/maldos23/open-car-project/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/maldos23/open-car-project/compare/v0.35.0...v0.36.0
