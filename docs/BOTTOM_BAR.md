@@ -1,0 +1,53 @@
+# Bottom bar: design and release plan
+
+The bar docked at the bottom of the screen (`ClimateOverlay`, 52 dp, over every app and below
+CarPlay / Android Auto) used to show only the air conditioning. It now has a centre that changes.
+
+Three independent reviews (driver safety, daily value, architecture) ranked the candidates. All
+three chose next turn, speed and weather; climate buttons and volume completed the five.
+
+## Rules
+
+- **The edges never move:** driver temperature and tell-tales on the left, passenger temperature on
+  the right. Only the centre changes. The window's size, flags and reserved area never change.
+- **Default = as before:** `barViews` is `{CLIMATE}`. Each new view is off until chosen.
+- **One picker decides** (`core/pure/BarViewPicker`), pure and tested. No carousel, no polling: the
+  view changes only on events, by priority:
+  1. a timed notice, one at a time and never queued: climate changed (5 s), new turn (8 s),
+     weather warning (8 s, once per warning);
+  2. the latest of: the view the driver chose by tapping, or the player when the music started;
+  3. at rest: climate, or the clock if it is enabled and the air conditioning is off or unknown;
+     otherwise the first enabled view with something to show.
+- **Tap the free part of the centre** for the next enabled view that has something to show.
+- **Nothing moves under the finger:** no automatic change within 1 s of a touch; taps are ignored for
+  400 ms after a change. One short fade, no loops, no scrolling text.
+- **Never stale:** a view whose data is missing or old is not available, and shows nothing invented.
+- **Without a climate service** (no CAN) there are no temperatures and no climate view: the clock takes
+  its place, also when no chosen view has anything to show.
+- Buttons are at least 48 dp; text comes from `strings.xml` in five languages.
+
+## Adding a view
+
+1. A constant in `BarView`; its place there is its place in the tap order.
+2. A file in `presentation/widget/bar/`; the compiler asks for it, and for when it is available, in `BottomBar.kt`.
+3. Its source started and stopped in `BottomBar`, only while the view is chosen: never inside the view,
+   which comes and goes.
+4. News worth a timed notice: `onNotice` in `rememberBarSignals`, only while the view is chosen. A start
+   that brings the view and keeps it: `BarViewPicker.choose`.
+5. A name in `BAR_VIEW_LABELS` (settings), left out where the device can't show it.
+
+## Releases
+
+| Version | Content |
+|---|---|
+| 0.40.0 | Changing centre, tap to change, clock and climate; the bar also without a CAN service |
+| 0.41.0 | Player of the head unit's own music; automatic, also under CarPlay |
+| 0.42.0 | Climate buttons: defoggers, A/C, AUTO, recirculation (what the car accepts) |
+| 0.43.0 | Next turn, and speed in red above the driver's limit |
+| 0.44.0 | Outside weather with rain and ice warnings, and volume |
+
+## Left out
+
+Message text, lyrics, seek bar and spectrum (long glances, constant redraws); temperature + / −
+(the car's service has no such command); calls (no proof the stereo's phone app reports them);
+trip data and doors (already covered or lower value).

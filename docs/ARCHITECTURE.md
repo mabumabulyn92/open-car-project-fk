@@ -114,5 +114,6 @@ outside an item's lambda.
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |
 | Driver assists silent | Needs location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |
+| Bottom bar shows the wrong thing | `core/pure/BarViewPicker.kt` (what goes first, see `docs/BOTTOM_BAR.md`), `presentation/widget/bar/BottomBar.kt` (what is available); its window is `ClimateOverlay` |
 | Navigation bar missing or misplaced | `presentation/navbar/NavBarWindow.kt` (`measure`), `core/pure/NavBarMath.kt`; needs the accessibility service |
 | Theme/colors | `core/ui/theme/Theme.kt`, `core/pure/AccentPalette.kt` |

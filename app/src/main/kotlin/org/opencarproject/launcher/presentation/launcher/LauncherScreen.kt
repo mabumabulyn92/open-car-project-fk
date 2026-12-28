@@ -456,8 +456,8 @@ fun LauncherScreen(
                         )
                         Spacer(Modifier.width(8.dp))
                         Row(Modifier.onSizeChanged { rightFixed = it.width }, verticalAlignment = Alignment.CenterVertically) {
-                        // With the climate strip docked, the tell-tales live there instead.
-                        if (!settings.climateBarDocked) VehicleIndicators(Modifier.padding(end = 12.dp))
+                        // With the bottom bar docked, the tell-tales live there instead.
+                        if (!settings.bottomBar) VehicleIndicators(Modifier.padding(end = 12.dp))
                         DockItem(shown(DockElement.HOTSPOT)) {
                             HotspotIndicator()
                             Spacer(Modifier.width(12.dp))

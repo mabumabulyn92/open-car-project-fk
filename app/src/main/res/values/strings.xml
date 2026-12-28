@@ -407,8 +407,11 @@
     <string name="settings_climate_bar_desc">Shows the temperature and fan at the bottom of the home screen for a few seconds when they change</string>
     <string name="settings_climate_bar_everywhere">Over every app</string>
     <string name="settings_climate_bar_everywhere_desc">Also shows the bar over other apps, such as a map. Needs \"display over other apps\"</string>
-    <string name="settings_climate_bar_docked">Always visible</string>
-    <string name="settings_climate_bar_docked_desc">Keeps the bar docked at the bottom and shrinks every app so it never covers them</string>
+    <string name="settings_climate_bar_docked">Always-visible bar</string>
+    <string name="settings_climate_bar_docked_desc">Keeps a bar docked at the bottom, over every app, and shrinks the apps so it never covers them</string>
+    <string name="settings_bar_views">What the bar shows</string>
+    <string name="settings_bar_views_desc">Tap the middle of the bar to change it. It always shows something: the air conditioning, or the time</string>
+    <string name="bar_next_view">Show something else</string>
     <string name="climate_waiting">Waiting for the car…</string>
     <string name="settings_floating_island">Floating music island</string>
     <string name="settings_floating_island_desc">Shows the player over other apps while music plays. Drag it to move it.</string>

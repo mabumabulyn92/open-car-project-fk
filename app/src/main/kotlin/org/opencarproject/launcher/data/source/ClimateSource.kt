@@ -83,8 +83,10 @@ object ClimateSource {
         if (bound) connection = conn else _status.value = ClimateStatus.Unavailable
     }
 
-    /** Debug builds: a fake reading, for the emulator (no CAN service there). */
-    internal fun debugClimate(state: ClimateState) { _status.value = ClimateStatus.Ready(null, state, emptySet()) }
+    /** Debug builds: a fake reading, for the emulator (no CAN service there), or null for a unit without the service. */
+    internal fun debugClimate(state: ClimateState?) {
+        _status.value = if (state == null) ClimateStatus.Unavailable else ClimateStatus.Ready(null, state, emptySet())
+    }
 
     fun stop() {
         if (--users > 0) return

@@ -98,6 +98,16 @@ enum class DockElement {
     NOTIFICATIONS,
 }
 
+/**
+ * What the centre of the docked bottom bar can show, in the order a tap goes through them
+ * (stored by name: never rename).
+ */
+enum class BarView {
+    /** Air mode and fan of the air conditioning. */
+    CLIMATE,
+    CLOCK,
+}
+
 /** App menu type. */
 enum class AppMenuStyle {
     /** Sheet that slides up from the bottom (medium icons). */
