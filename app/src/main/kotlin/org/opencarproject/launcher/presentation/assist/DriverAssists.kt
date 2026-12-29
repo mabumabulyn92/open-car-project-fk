@@ -14,6 +14,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -50,6 +51,10 @@ object DriverAssists {
     private var running: CoroutineScope? = null
     private var engine: AssistEngine? = null
 
+    private val _gpsReady = MutableStateFlow(false)
+    /** [AssistService] is up: the GPS also works while another app is in front. */
+    val gpsReady: StateFlow<Boolean> = _gpsReady
+
     fun hasPermissions(context: Context) = SpeedReader.hasGpsPermission(context) && Settings.canDrawOverlays(context)
 
     /** Follows the settings: called on every change from process start. */
@@ -60,9 +65,10 @@ object DriverAssists {
             it.enabled = next.driverAssists
             it.limitKmh = next.assistSpeedLimitKmh
         }
-        if (next.driverAssists.isEmpty()) {
+        // Now, not in the service's onDestroy: turning one on right away must find it stopped.
+        if (next.driverAssists.isEmpty()) stopAssists()
+        if (!next.needsGps) {
             watcher?.cancel(); watcher = null
-            // Now, not in the service's onDestroy: turning one on right away must find it stopped.
             stop()
             app.stopService(Intent(app, AssistService::class.java))
             return
@@ -77,14 +83,19 @@ object DriverAssists {
     /** Also called when a permission has just been granted without leaving Home. */
     fun startIfPossible(context: Context) {
         val app = context.applicationContext
-        if (running != null || settings.value.driverAssists.isEmpty() || !FloatingIsland.launcherVisible.value || !hasPermissions(app)) return
+        if (gpsReady.value) return start(app)
+        if (!settings.value.needsGps || !FloatingIsland.launcherVisible.value || !hasPermissions(app)) return
         // Not startForegroundService: Home is visible, and that one crashes the app if the system then refuses.
         runCatching { app.startService(Intent(app, AssistService::class.java)) }.onFailure { Log.w(TAG, "service not started", it) }
     }
 
+    /** The speed in the docked bar has the same need: Android gives no GPS to an app that is only an overlay. */
+    private val LauncherSettings.needsGps get() = driverAssists.isNotEmpty() || barHasSpeed
+
     /** From [AssistService], once it is in the foreground. */
     internal fun start(app: Context) {
-        if (running != null) return
+        _gpsReady.value = true
+        if (running != null || settings.value.driverAssists.isEmpty()) return
         val store = AssistStore(app)
         running = MainScope().apply {
             launch {
@@ -152,6 +163,11 @@ object DriverAssists {
     }
 
     internal fun stop() {
+        _gpsReady.value = false
+        stopAssists()
+    }
+
+    private fun stopAssists() {
         running?.cancel(); running = null
         engine = null
     }

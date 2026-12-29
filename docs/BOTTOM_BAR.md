@@ -29,6 +29,13 @@ three chose next turn, speed and weather; climate buttons and volume completed t
   its place, also when no chosen view has anything to show.
 - Buttons are at least 48 dp; text comes from `strings.xml` in five languages.
 
+## Speed and Android's location rules
+
+Without the background location permission, which the launcher doesn't ask for, Android gives no GPS to an app that is
+only an overlay. So while the speed is chosen, `AssistService` (the location foreground service of the driver assists)
+runs, whether or not any assist is on. It can only start with Home in front: if Android ends the launcher while another
+app is, the speed is not available until Home shows again. The GPS itself is used only with the screen on.
+
 ## Adding a view
 
 1. A constant in `BarView`; its place there is its place in the tap order.

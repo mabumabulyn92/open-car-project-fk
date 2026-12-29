@@ -18,6 +18,9 @@ import org.opencarproject.launcher.data.source.WeatherStore
 import org.opencarproject.launcher.core.pure.WeatherReport
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
 import org.opencarproject.launcher.data.source.SettingsDataSource
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import androidx.core.graphics.createBitmap
@@ -60,6 +63,9 @@ import org.opencarproject.launcher.data.source.ReverseSource
  *
  * Driver assists on ("all", "none" or names), or a fake alert: ... -a org.opencarproject.launcher.DEBUG_ASSIST \
  *   [--es enable all] [--es show CURVE|BUMP|SPEED|HEADLIGHTS|BREAK] [--ei kmh 60] [--ei minutes 125] [--ez left true]
+ *
+ * Fake guidance of a navigation app (kept until `--ez end true`; its tap opens the system's location settings): \
+ *   ... -a org.opencarproject.launcher.DEBUG_ROUTE --es distance "200 m" --es text "Turn right" [--ei angle 90]
  *
  * Any setting by its field name: ... -a org.opencarproject.launcher.DEBUG_SETTING --es set "navBar=true,themeMode=LIGHT,barViews=CLIMATE+CLOCK"
  *
@@ -120,6 +126,25 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
                     city = "Toluca",
                     fetchedAtMs = nowMs - intent.getIntExtra("ageMinutes", 0) * 60_000L,
                 ),
+            )
+            return
+        }
+        if (intent.action == "org.opencarproject.launcher.DEBUG_ROUTE") {
+            val manager = context.getSystemService(NotificationManager::class.java)
+            if (intent.getBooleanExtra("end", false)) return manager.cancel(ROUTE_ID)
+            manager.createNotificationChannel(NotificationChannel("debug_route", "Debug route", NotificationManager.IMPORTANCE_LOW))
+            val app = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            manager.notify(
+                ROUTE_ID,
+                Notification.Builder(context, "debug_route")
+                    .setSmallIcon(android.R.drawable.ic_menu_directions)
+                    .setCategory(Notification.CATEGORY_NAVIGATION)
+                    .setOngoing(true)
+                    .setLargeIcon(arrow(intent.getIntExtra("angle", 0).toFloat()))
+                    .setContentTitle(intent.getStringExtra("distance") ?: "200 m")
+                    .setContentText(intent.getStringExtra("text") ?: "Turn right onto Main Street")
+                    .setContentIntent(PendingIntent.getActivity(context, 1, app, PendingIntent.FLAG_IMMUTABLE))
+                    .build(),
             )
             return
         }
@@ -271,6 +296,17 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
             .setActiveQueueItemId(activeId)
             .build()
 
+    /** White arrow turned [degrees] clockwise, as the navigation apps send it. */
+    private fun arrow(degrees: Float): Bitmap {
+        val bmp = createBitmap(128, 128)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); strokeWidth = 14f; style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
+        Canvas(bmp).apply {
+            rotate(degrees, 64f, 64f)
+            drawLines(floatArrayOf(64f, 110f, 64f, 20f, 64f, 20f, 32f, 54f, 64f, 20f, 96f, 54f), paint)
+        }
+        return bmp
+    }
+
     /**
      * Synthetic cover art: the requested color, a second hue (its RGB channels rotated) and a
      * dark corner, so the player's multi-color background has something to pick from.
@@ -287,6 +323,7 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
     }
 
     companion object {
+        private const val ROUTE_ID = 7101
         private var session: MediaSession? = null
 
         private val QUEUE = listOf(

@@ -50,7 +50,7 @@ directly by composables; that is a deliberate simplification over a full reposit
 | `presentation.grid` | Grid, cards, gestures, haptics | `WidgetGrid`, `PlacedItemCard`, `Haptics` |
 | `presentation.widget` | Built-in modules & widget bridge | `NavigationCard`, `MediaPlayerCard`, `NotificationsCard`, `NotificationIsland`, `GlassWidgetHostView` |
 | `presentation.common` | Top/bottom bar pieces | `WeatherIndicator`, `SpeedScene`, `SpeedGauges` (speedometer styles), `StatusIndicators`, `VolumeControl`, `DockFavorites`, `GoogleAssistantButton` |
-| `presentation.assist` | Driver assists over any app | `DriverAssists` (wiring), `AssistService` (location foreground service), `AssistOverlay` (the alert) |
+| `presentation.assist` | Driver assists over any app | `DriverAssists` (wiring), `AssistService` (location foreground service, also for the speed in the bottom bar), `AssistOverlay` (the alert) |
 | `presentation.navbar` | The launcher's back / home / recents over the system's bar, through an accessibility service | `NavBarService`, `NavBarWindow` (finds and covers the system's bar), `NavBar`, `NavGlyph` |
 | `presentation.drawer` / `settings` / `picker` | App menu, settings, add panel | `AppDrawerSheet`, `AppsPage`, `SettingsScreen`, `WidgetPickerPanel` |
 | `debug` (debug source set) | Test-only helpers | `FakeMediaSessionReceiver` |
@@ -110,6 +110,7 @@ outside an item's lambda.
 | Music card empty | `data/source/MediaSessionSource.kt` (needs notification access) |
 | Notifications missing | `data/source/LauncherNotificationListener.kt` |
 | Weather missing | `data/source/WeatherSource.kt` |
+| No speed in the bottom bar | Needs location, and Home shown once after the launcher starts; `DriverAssists.gpsReady`, `core/pure/FreshSpeed.kt` |
 | Speed always 0 | `data/source/SpeedReader.kt` |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |

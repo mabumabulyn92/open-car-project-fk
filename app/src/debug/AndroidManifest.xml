@@ -15,6 +15,7 @@
                 <action android:name="org.opencarproject.launcher.DEBUG_DOORS" />
                 <action android:name="org.opencarproject.launcher.DEBUG_VOLUME" />
                 <action android:name="org.opencarproject.launcher.DEBUG_SETTING" />
+                <action android:name="org.opencarproject.launcher.DEBUG_ROUTE" />
                 <action android:name="org.opencarproject.launcher.DEBUG_ASSIST" />
             </intent-filter>
         </receiver>

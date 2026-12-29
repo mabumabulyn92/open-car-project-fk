@@ -25,7 +25,6 @@ import org.opencarproject.launcher.core.model.SpeedSource
 import org.opencarproject.launcher.core.pure.SpeedUnits
 import org.opencarproject.launcher.data.source.SpeedReader
 import org.opencarproject.launcher.presentation.assist.DriverAssists
-import org.opencarproject.launcher.presentation.common.activeSpeedAlertKmh
 import java.util.Locale
 
 /** Name and description of each driver assist, simplest first. */
@@ -54,8 +53,8 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
         ) { v -> onChange { it.copy(driverAssists = if (v) it.driverAssists + assist else it.driverAssists - assist) } }
         if (assist == DriverAssist.SPEED) {
             // The same speed for both: the alert says it once, over any app; this one lasts while above it.
-            val shown = settings.speedScene || settings.showSpeedDial
-            val measured = settings.speedSource == SpeedSource.GPS
+            val shown = settings.speedScene || settings.showSpeedDial || settings.barHasSpeed
+            val measured = settings.speedSource == SpeedSource.GPS || settings.barHasSpeed
             switch(
                 R.string.settings_speed_alert,
                 if (measured) R.string.settings_speed_alert_desc else R.string.settings_speed_alert_needs_gps,
@@ -67,7 +66,7 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
                 R.string.settings_assist_speed_limit,
                 titleArg = SpeedUnits.label(SpeedUnits.usesMph(settings.speedUnit, Locale.getDefault().country)),
                 parent = title,
-                visible = assist in on || settings.activeSpeedAlertKmh != null && shown,
+                visible = assist in on || settings.speedAlert && measured && shown,
             ) {
                 SpeedThreshold(R.string.settings_assist_speed_limit, settings.assistSpeedLimitKmh, settings.speedUnit) { v -> onChange { it.copy(assistSpeedLimitKmh = v) } }
             }
@@ -103,7 +102,7 @@ private fun Context.toast(@StringRes text: Int) = Toast.makeText(this, getString
 
 /** Asks for the location while it is missing. */
 @Composable
-private fun LocationPermission() {
+internal fun LocationPermission() {
     val context = LocalContext.current
     var granted by remember { mutableStateOf(SpeedReader.hasGpsPermission(context)) }
     LifecycleResumeEffect(Unit) {

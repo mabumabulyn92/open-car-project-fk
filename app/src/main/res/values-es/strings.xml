@@ -163,7 +163,7 @@
     <string name="settings_speed_scene_desc">Un coche que se vuelve cohete al ir rápido. Va del lado contrario al clima.</string>
     <string name="settings_rocket_from">Cohete desde (%1$s)</string>
     <string name="settings_speed_alert">Velocímetro en rojo</string>
-    <string name="settings_speed_alert_desc">Mientras vayas por encima de esa velocidad, en la pantalla de inicio</string>
+    <string name="settings_speed_alert_desc">Mientras vayas por encima de esa velocidad, en la pantalla de inicio y en la barra</string>
     <string name="settings_speed_alert_needs_gps">Necesita la velocidad del GPS: los sensores solo la estiman.</string>
     <string name="speed_alert_over">Por encima de la velocidad que elegiste</string>
     <string name="settings_ultra_takeoff">Despegue a velocidad ultra</string>
@@ -387,8 +387,10 @@
     <string name="settings_climate_bar_docked">Barra siempre visible</string>
     <string name="settings_climate_bar_docked_desc">Deja una barra fija abajo, sobre todas las apps, y las reduce para que nunca las tape</string>
     <string name="settings_bar_views">Qué muestra la barra</string>
-    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla. Siempre muestra algo: el aire acondicionado o la hora. El reproductor aparece cuando empieza la música del propio estéreo y no muestra la de un teléfono conectado por CarPlay o Android Auto</string>
+    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla. Siempre muestra algo: el aire acondicionado o la hora. El reproductor aparece cuando empieza la música del propio estéreo, y cada giro nuevo se muestra unos segundos. La música y las rutas de un teléfono conectado por CarPlay o Android Auto no se muestran aquí</string>
     <string name="bar_next_view">Mostrar otra cosa</string>
+    <string name="bar_route">Próximo giro</string>
+    <string name="bar_route_open">Abrir la app de navegación</string>
     <string name="climate_waiting">Esperando al auto…</string>
     <string name="settings_floating_island">Isla de música flotante</string>
     <string name="settings_floating_island_desc">Muestra el reproductor sobre otras apps mientras suena música. Arrástrala para moverla.</string>

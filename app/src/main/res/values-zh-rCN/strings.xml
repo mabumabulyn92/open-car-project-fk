@@ -163,7 +163,7 @@
     <string name="settings_speed_scene_desc">开得快时会变成火箭的汽车，位于天气的对侧。</string>
     <string name="settings_rocket_from">火箭起始速度（%1$s）</string>
     <string name="settings_speed_alert">车速表变红</string>
-    <string name="settings_speed_alert_desc">在主屏幕上，车速超过该值期间保持红色</string>
+    <string name="settings_speed_alert_desc">在主屏幕和底栏上，车速超过该值期间保持红色</string>
     <string name="settings_speed_alert_needs_gps">需要使用 GPS 速度：传感器只能估算。</string>
     <string name="speed_alert_over">已超过您设定的速度</string>
     <string name="settings_ultra_takeoff">极速起飞</string>
@@ -381,8 +381,10 @@
     <string name="settings_climate_bar_docked">常驻底栏</string>
     <string name="settings_climate_bar_docked_desc">在所有应用上方固定显示底栏，并缩小应用以免遮挡</string>
     <string name="settings_bar_views">底栏显示的内容</string>
-    <string name="settings_bar_views_desc">点按底栏中间可切换。始终会显示内容：空调或时间。车机自身开始播放音乐时会自动显示播放器，不显示通过 CarPlay 或 Android Auto 连接的手机的音乐</string>
+    <string name="settings_bar_views_desc">点按底栏中间可切换。始终会显示内容：空调或时间。车机自身开始播放音乐时会自动显示播放器，每个新的转弯会显示几秒钟。通过 CarPlay 或 Android Auto 连接的手机的音乐和路线不会在此显示</string>
     <string name="bar_next_view">显示其他内容</string>
+    <string name="bar_route">下一个转弯</string>
+    <string name="bar_route_open">打开导航应用</string>
     <string name="climate_waiting">等待车辆数据…</string>
     <string name="settings_floating_island">悬浮音乐岛</string>
     <string name="settings_floating_island_desc">播放音乐时在其他应用上方显示播放器。拖动即可移动。</string>
