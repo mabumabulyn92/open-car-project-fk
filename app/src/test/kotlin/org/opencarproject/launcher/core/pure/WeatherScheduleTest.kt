@@ -33,6 +33,15 @@ class WeatherScheduleTest {
         assertEquals(WeatherSchedule.REFRESH_MS, WeatherSchedule.nextWaitMs(lastAttemptFailed = false))
     }
 
+    @Test fun twoFailedRefreshesStillCountAsNow() {
+        val now = 100 * WeatherSchedule.REFRESH_MS
+        assertTrue(WeatherSchedule.isCurrent(now, now))
+        assertTrue(WeatherSchedule.isCurrent(now - 45 * 60_000L, now))
+        assertFalse(WeatherSchedule.isCurrent(now - 45 * 60_000L - 1, now))
+        // The clock was set back: its age is unknown.
+        assertFalse(WeatherSchedule.isCurrent(now + 1, now))
+    }
+
     @Test fun onlyAFewKilometersCountAsMoving() {
         assertFalse(WeatherSchedule.hasMovedFarEnough(800f))
         assertTrue(WeatherSchedule.hasMovedFarEnough(6_000f))

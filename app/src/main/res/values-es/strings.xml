@@ -387,7 +387,7 @@
     <string name="settings_climate_bar_docked">Barra siempre visible</string>
     <string name="settings_climate_bar_docked_desc">Deja una barra fija abajo, sobre todas las apps, y las reduce para que nunca las tape</string>
     <string name="settings_bar_views">Qué muestra la barra</string>
-    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla. Siempre muestra algo: el aire acondicionado o la hora. El reproductor aparece cuando empieza la música del propio estéreo, y cada giro nuevo se muestra unos segundos. La música y las rutas de un teléfono conectado por CarPlay o Android Auto no se muestran aquí</string>
+    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla; si no hay otra cosa, muestra el aire acondicionado o la hora. La música del propio estéreo aparece cuando empieza, y cada giro nuevo o aviso de lluvia, nieve o posible hielo, unos segundos; que no avise no significa que el camino esté despejado. La velocidad y el clima usan la ubicación. La música y las rutas de un teléfono conectado por CarPlay o Android Auto no se muestran aquí</string>
     <string name="settings_bar_climate_buttons">Botones del aire acondicionado</string>
     <string name="settings_bar_climate_buttons_desc">Desempañadores, A/C, AUTO y recirculación: los que acepte tu auto y quepan</string>
     <string name="bar_next_view">Mostrar otra cosa</string>
@@ -590,7 +590,7 @@
     <string name="assist_status_warned">Último lugar: te avisó</string>
     <string name="assist_status_in_time">Último lugar: sin aviso, ibas despacio o frenaste a tiempo</string>
     <string name="assist_status_learning">Último lugar: todavía lo está aprendiendo</string>
-    <string name="assist_running">Atento a la velocidad y el camino. Todo se queda en este equipo</string>
+    <string name="assist_running">Usa la ubicación para la velocidad, el camino o el clima</string>
     <string name="assist_curve_left">Curva a la izquierda</string>
     <string name="assist_curve_right">Curva a la derecha</string>
     <string name="assist_curve_detail">Baja a %1$s</string>

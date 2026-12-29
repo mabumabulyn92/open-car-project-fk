@@ -9,6 +9,8 @@ import org.opencarproject.launcher.core.model.BarView.CLOCK
 import org.opencarproject.launcher.core.model.BarView.PLAYER
 import org.opencarproject.launcher.core.model.BarView.ROUTE
 import org.opencarproject.launcher.core.model.BarView.SPEED
+import org.opencarproject.launcher.core.model.BarView.VOLUME
+import org.opencarproject.launcher.core.model.BarView.WEATHER
 import org.opencarproject.launcher.core.pure.BarViewPicker.Pick
 
 class BarViewPickerTest {
@@ -57,6 +59,21 @@ class BarViewPickerTest {
         assertEquals(SPEED, pick(1_000, views).view)
         assertEquals(CLIMATE, pick(5_000, setOf(CLIMATE)).view)
         assertEquals(SPEED, pick(9_000, views).view)
+    }
+
+    @Test
+    fun `a weather warning shows for 8 seconds, over the volume being changed too`() {
+        val views = setOf(CLIMATE, WEATHER, VOLUME)
+        pick(0, views)
+        picker.next(views, 1_000)
+        picker.next(views, 2_000)
+        picker.touched(9_000)
+        picker.notice(VOLUME, BarViewPicker.VOLUME_NOTICE_MS, 9_000)
+        assertEquals(VOLUME, pick(9_000, views).view)
+        picker.notice(WEATHER, BarViewPicker.WARNING_NOTICE_MS, 9_500)
+        assertEquals(Pick(VOLUME, 10_000), pick(9_500, views))
+        assertEquals(Pick(WEATHER, 17_500), pick(10_000, views))
+        assertEquals(Pick(VOLUME, null), pick(17_500, views))
     }
 
     @Test

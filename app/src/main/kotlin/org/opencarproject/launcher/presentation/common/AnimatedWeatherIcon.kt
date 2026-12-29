@@ -6,7 +6,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -29,6 +31,8 @@ private val RainColor = Color(0xFF4FC3F7)
 private val SnowColor = Color(0xFF90CAF9)
 private val BoltColor = Color(0xFFFFCA28)
 
+private val STILL: State<Float> = mutableFloatStateOf(0f)
+
 /**
  * Weather icon drawn and animated per condition: spinning sun, moon with stars,
  * floating clouds, falling rain/drizzle/snow, drifting fog and a storm with
@@ -41,10 +45,12 @@ fun AnimatedWeatherIcon(
     modifier: Modifier = Modifier,
     /** Cloud/fog color; white works best on a colored background. */
     cloudColor: Color? = null,
+    /** False: a still picture, for a view that stays over every app. */
+    animated: Boolean = true,
 ) {
     // Short cycle for falling/blinking elements; long cycle for the sun's rotation.
-    val t by rememberAmbientFloat(0f, 1f, 2400)
-    val spin by rememberAmbientFloat(0f, 360f, 14_000)
+    val t by if (animated) rememberAmbientFloat(0f, 1f, 2400) else STILL
+    val spin by if (animated) rememberAmbientFloat(0f, 360f, 14_000) else STILL
     val cloud = cloudColor ?: MaterialTheme.colorScheme.onSurfaceVariant
     // Solid (no alpha): with transparency, overlapping circles leave blotches.
     val backCloud = cloudColor?.let { lerp(it, Color.Gray, 0.35f) } ?: MaterialTheme.colorScheme.outlineVariant

@@ -1,11 +1,7 @@
 package org.opencarproject.launcher.presentation.widget
 
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.graphics.PixelFormat
-import android.media.AudioManager
 import android.provider.Settings
 import android.view.Gravity
 import android.view.WindowManager
@@ -46,7 +42,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
@@ -61,7 +56,7 @@ import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.VolumePosition
 import org.opencarproject.launcher.core.model.VolumeSize
 import org.opencarproject.launcher.core.ui.theme.LauncherTheme
-import org.opencarproject.launcher.data.source.StereoVolume
+import org.opencarproject.launcher.data.source.MusicVolume
 import org.opencarproject.launcher.presentation.common.OverlayOwner
 import org.opencarproject.launcher.presentation.common.localized
 import kotlin.math.roundToInt
@@ -73,14 +68,13 @@ import kotlin.math.roundToInt
  */
 object VolumeOverlay {
 
-    /** Hidden SDK constant; the broadcast is receivable. */
-    private const val ACTION_ANDROID_VOLUME = "android.media.VOLUME_CHANGED_ACTION"
-
     private val settings = MutableStateFlow(LauncherSettings())
     /** Percent and a counter that grows on every change, so the same level shown twice re-arms the timer. */
     private val change = MutableStateFlow<Pair<Int, Long>?>(null)
     private var scope: CoroutineScope? = null
-    private var receiver: BroadcastReceiver? = null
+    private var stopListening: (() -> Unit)? = null
+    /** The docked bar is showing the volume: the pill would only repeat it, over or next to it. */
+    internal var shownInBar = false
     private var view: ComposeView? = null
     private var owner: OverlayOwner? = null
 
@@ -97,29 +91,15 @@ object VolumeOverlay {
         }
         if (!next.launcherVolumeIndicator) {
             scope?.cancel(); scope = null
-            receiver?.let { runCatching { app.unregisterReceiver(it) } }
-            receiver = null
+            stopListening?.invoke(); stopListening = null
             hide(app)
             return
         }
         if (scope != null) return
-        val stereo = StereoVolume.get() != null
-        val audio = app.getSystemService(AudioManager::class.java)
-        receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, intent: Intent) {
-                val percent = if (stereo) {
-                    (StereoVolume.get() ?: return) * 100f / StereoVolume.MAX
-                } else {
-                    audio.getStreamVolume(AudioManager.STREAM_MUSIC) * 100f / audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
-                }
-                change.value = percent.roundToInt() to System.nanoTime()
-            }
-        }.also {
-            // ponytail: recent Android versions no longer send VOLUME_CHANGED_ACTION to apps; QF units
-            // use their firmware broadcast. Observe Settings.System volumes if other units need it.
-            // Exported: both come from other processes (the firmware app, the audio service). A forged
-            // one only shows the pill, since the level is always read back from the source.
-            ContextCompat.registerReceiver(app, it, IntentFilter(if (stereo) StereoVolume.ACTION_CHANGED else ACTION_ANDROID_VOLUME), ContextCompat.RECEIVER_EXPORTED)
+        val volume = MusicVolume(app)
+        stopListening = volume.listen {
+            val level = volume.get()
+            if (level != null && !shownInBar) change.value = (level * 100f / volume.max).roundToInt() to System.nanoTime()
         }
         // Retry each time Home comes or goes: the permission may have been granted meanwhile.
         scope = MainScope().apply { launch { FloatingIsland.launcherVisible.collect { show(app) } } }

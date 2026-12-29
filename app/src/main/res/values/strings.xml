@@ -410,7 +410,7 @@
     <string name="settings_climate_bar_docked">Always-visible bar</string>
     <string name="settings_climate_bar_docked_desc">Keeps a bar docked at the bottom, over every app, and shrinks the apps so it never covers them</string>
     <string name="settings_bar_views">What the bar shows</string>
-    <string name="settings_bar_views_desc">Tap the middle of the bar to change it. It always shows something: the air conditioning, or the time. The player comes up when this stereo\'s own music starts, and each new turn shows for a few seconds. The music and the routes of a phone connected by CarPlay or Android Auto don\'t show here</string>
+    <string name="settings_bar_views_desc">Tap the middle of the bar to change it; with nothing else to show, it has the air conditioning or the time. This stereo\'s own music comes up when it starts, and each new turn or warning of rain, snow or possible ice, for a few seconds; no warning doesn’t mean the road is clear. Speed and weather use the location. The music and the routes of a phone connected by CarPlay or Android Auto don\'t show here</string>
     <string name="settings_bar_climate_buttons">Air conditioning buttons</string>
     <string name="settings_bar_climate_buttons_desc">Defoggers, A/C, AUTO and recirculation: the ones your car accepts and that fit</string>
     <string name="bar_next_view">Show something else</string>
@@ -620,7 +620,7 @@
     <string name="assist_status_warned">Last place: warned</string>
     <string name="assist_status_in_time">Last place: no warning, you were going slowly or braked in time</string>
     <string name="assist_status_learning">Last place: still learning it</string>
-    <string name="assist_running">Watching speed and road. Everything stays on this device</string>
+    <string name="assist_running">Using the location for the speed, the road or the weather</string>
     <string name="assist_curve_left">Curve to the left</string>
     <string name="assist_curve_right">Curve to the right</string>
     <string name="assist_curve_detail">Slow down to %1$s</string>

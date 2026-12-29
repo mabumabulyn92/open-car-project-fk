@@ -109,7 +109,7 @@ outside an item's lambda.
 | Widget blank or not added | `presentation/widget/GlassWidgetHostView.kt`, `LauncherActivity` bind/configure flow |
 | Music card empty | `data/source/MediaSessionSource.kt` (needs notification access) |
 | Notifications missing | `data/source/LauncherNotificationListener.kt` |
-| Weather missing | `data/source/WeatherSource.kt` |
+| Weather missing | `data/source/WeatherSource.kt`; in the bottom bar also `WeatherSchedule.isCurrent` (too old) |
 | No speed in the bottom bar | Needs location, and Home shown once after the launcher starts; `DriverAssists.gpsReady`, `core/pure/FreshSpeed.kt` |
 | Speed always 0 | `data/source/SpeedReader.kt` |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |

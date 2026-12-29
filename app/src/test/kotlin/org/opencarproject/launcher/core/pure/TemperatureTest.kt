@@ -25,5 +25,8 @@ class TemperatureTest {
         assertEquals(19, Temperature.display(19.4, fahrenheit = false))
         assertEquals(67, Temperature.display(19.4, fahrenheit = true)) // 66.92
         assertEquals(32, Temperature.display(0.0, fahrenheit = true))
+        assertEquals(34, Temperature.display(1.0, fahrenheit = true)) // 33.8
+        assertEquals(0, Temperature.display(-0.4, fahrenheit = false))
+        assertEquals(-40, Temperature.display(-40.0, fahrenheit = true))
     }
 }

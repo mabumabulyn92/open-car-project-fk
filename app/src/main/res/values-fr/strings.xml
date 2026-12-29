@@ -387,7 +387,7 @@
     <string name="settings_climate_bar_docked">Barre toujours visible</string>
     <string name="settings_climate_bar_docked_desc">Garde une barre fixée en bas, par-dessus toutes les applis, et les réduit pour ne jamais les masquer</string>
     <string name="settings_bar_views">Contenu de la barre</string>
-    <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer. Elle affiche toujours quelque chose : la clim ou l\'heure. Le lecteur apparaît quand la musique de l\'autoradio démarre, et chaque nouveau virage s\'affiche quelques secondes. La musique et les itinéraires d\'un téléphone connecté par CarPlay ou Android Auto ne s\'affichent pas ici</string>
+    <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer ; à défaut, elle affiche la clim ou l\'heure. La musique de l\'autoradio apparaît quand elle démarre, et chaque nouveau virage ou alerte de pluie, de neige ou de verglas possible, quelques secondes ; l’absence d’alerte ne veut pas dire que la route est sûre. La vitesse et la météo utilisent la position. La musique et les itinéraires d\'un téléphone connecté par CarPlay ou Android Auto ne s\'affichent pas ici</string>
     <string name="settings_bar_climate_buttons">Boutons de la climatisation</string>
     <string name="settings_bar_climate_buttons_desc">Désembuage, A/C, AUTO et recyclage : ceux que la voiture accepte et qui tiennent</string>
     <string name="bar_next_view">Afficher autre chose</string>
@@ -590,7 +590,7 @@
     <string name="assist_status_warned">Dernier lieu : averti</string>
     <string name="assist_status_in_time">Dernier lieu : pas d\'alerte, vous rouliez lentement ou avez freiné à temps</string>
     <string name="assist_status_learning">Dernier lieu : apprentissage en cours</string>
-    <string name="assist_running">Surveille la vitesse et la route. Tout reste sur cet appareil</string>
+    <string name="assist_running">Utilise la position pour la vitesse, la route ou la météo</string>
     <string name="assist_curve_left">Virage à gauche</string>
     <string name="assist_curve_right">Virage à droite</string>
     <string name="assist_curve_detail">Ralentissez à %1$s</string>

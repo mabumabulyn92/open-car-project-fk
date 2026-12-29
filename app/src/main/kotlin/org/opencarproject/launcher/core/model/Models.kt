@@ -235,6 +235,9 @@ data class LauncherSettings(
 
     /** The docked bar can show the speed, which it always measures by GPS. */
     val barHasSpeed: Boolean get() = bottomBar && BarView.SPEED in barViews
+
+    /** The speed is measured by GPS, and the weather is the one where the car is. */
+    val barUsesLocation: Boolean get() = barHasSpeed || bottomBar && BarView.WEATHER in barViews
 }
 
 /** Current weather for the dock. */

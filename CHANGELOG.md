@@ -6,6 +6,36 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.45.0] - 2026-12-29
+
+### Added
+
+- **Weather in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. The temperature outside
+  over any app, from the weather service and not from the car's own thermometer, and rain, snow or possible ice in the
+  next 3 hours: each warning also comes up by itself once, for 8 seconds. When the last weather report is more than
+  45 minutes old it goes away instead of showing old weather. So that Android allows the location over other apps, the
+  location service and its fixed notification run while this view is chosen, even with every driver assist off
+- **Volume in the always-visible bar:** the level, with − and + at hand. It follows the knob and the steering wheel, and
+  while it shows, the launcher's floating volume indicator doesn't repeat it
+
+### Changed
+
+- **Location service notification:** it now says what the location is used for: the speed, the road or the weather
+
+### Screenshots
+
+**Weather in the always-visible bar:** the temperature outside, and the warnings of possible ice and rain.
+
+![Bottom bar with 21 °C and Partly cloudy, with Possible ice in about 2 h, and with Rain in about 2 h](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.0/bar-weather.png)
+
+**Volume in the always-visible bar:** − and + at hand over any app.
+
+![Bottom bar with the volume at 60 %, between the buttons − and +](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.0/bar-volume.png)
+
+Choose them in Settings > Bars > **What the bar shows**.
+
+![What the bar shows setting with Weather and Volume on](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.0/setting.png)
+
 ## [0.44.0] - 2026-12-29
 
 ### Added
@@ -1353,7 +1383,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.44.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.0...develop
+[0.45.0]: https://github.com/maldos23/open-car-project/compare/v0.44.0...v0.45.0
 [0.44.0]: https://github.com/maldos23/open-car-project/compare/v0.43.0...v0.44.0
 [0.43.0]: https://github.com/maldos23/open-car-project/compare/v0.42.0...v0.43.0
 [0.42.0]: https://github.com/maldos23/open-car-project/compare/v0.41.0...v0.42.0
