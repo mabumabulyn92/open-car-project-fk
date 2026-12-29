@@ -561,6 +561,12 @@
     <string name="settings_assist_forgotten">Lombadas e curvas aprendidas apagadas</string>
     <string name="settings_assist_always">Avisar sempre nos locais aprendidos</string>
     <string name="settings_assist_always_desc">Também quando você já está freando. Em curvas, só acima de uma velocidade confortável</string>
+    <string name="settings_assist_map">Mapa do México (OpenStreetMap)</string>
+    <string name="settings_assist_map_desc">Acrescenta as lombadas e curvas que já estão no mapa, para avisar desde a primeira vez que você passa. É baixado inteiro (cerca de 22 MB), renovado uma vez por mês e funciona sem conexão. Ao desligar, é apagado</string>
+    <string name="assist_map_ready">Mapa de %1$s, %2$s</string>
+    <string name="assist_map_downloading">Baixando o mapa…</string>
+    <string name="assist_map_waiting">Ainda sem mapa: será baixado assim que possível. Enquanto isso, só locais aprendidos</string>
+    <string name="assist_map_credit">© Colaboradores do OpenStreetMap</string>
     <string name="settings_assist_status">Estado</string>
     <string name="settings_assist_status_desc">O que as assistências estão recebendo agora</string>
     <string name="assist_status_permission">Paradas: falta uma permissão</string>

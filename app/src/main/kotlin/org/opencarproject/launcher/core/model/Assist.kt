@@ -102,6 +102,8 @@ data class RoadPlace(
     val lastSeenUtcMs: Long = 0,
     /** Hardest braking this driver usually leaves for it, in m/s² (curves only). */
     val usualMps2: Float = 0f,
+    /** It comes from the downloaded map, and [score] only says what driving there has shown since. */
+    val mapped: Boolean = false,
 )
 
 /** Time at the wheel since the last real stop. */

@@ -8,6 +8,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
@@ -29,6 +30,7 @@ import org.opencarproject.launcher.core.model.MotionSource
 import org.opencarproject.launcher.core.pure.assist.AssistEngine
 import org.opencarproject.launcher.data.source.AssistStore
 import org.opencarproject.launcher.data.source.DriveReader
+import org.opencarproject.launcher.data.source.RoadMapSource
 import org.opencarproject.launcher.data.source.SpeedReader
 import org.opencarproject.launcher.presentation.widget.FloatingIsland
 
@@ -54,6 +56,9 @@ object DriverAssists {
     private var watcher: CoroutineScope? = null
     private var running: CoroutineScope? = null
     private var engine: AssistEngine? = null
+    private val mapScope = MainScope()
+    private var mapJob: Job? = null
+    private var mapDeleted = false
 
     fun hasPermissions(context: Context) = SpeedReader.hasGpsPermission(context) && Settings.canDrawOverlays(context)
 
@@ -69,6 +74,7 @@ object DriverAssists {
             it.limitKmh = next.assistSpeedLimitKmh
             it.always = next.assistAlways
         }
+        followMap(app, next)
         if (next.driverAssists.isEmpty()) {
             watcher?.cancel(); watcher = null
             // Now, not in the service's onDestroy: turning one on right away must find it stopped.
@@ -93,6 +99,25 @@ object DriverAssists {
         }
     }
 
+    /** Gets the road map while it is on, and frees its space once off. */
+    private fun followMap(app: Context, next: LauncherSettings) {
+        if (!next.assistMap) {
+            // Once: afterwards there is nothing left to delete.
+            if (mapDeleted) return
+            mapDeleted = true
+            mapJob?.cancel(); mapJob = null
+            mapScope.launch { RoadMapSource.delete(app) }
+            return
+        }
+        mapDeleted = false
+        val wanted = DriverAssist.BUMP in next.driverAssists || DriverAssist.CURVE in next.driverAssists
+        if (wanted && mapJob == null) {
+            mapJob = mapScope.launch { RoadMapSource.follow(app) }
+        } else if (!wanted) {
+            mapJob?.cancel(); mapJob = null
+        }
+    }
+
     /** Also called when a permission has just been granted without leaving Home. */
     fun startIfPossible(context: Context) {
         val app = context.applicationContext
@@ -114,6 +139,7 @@ object DriverAssists {
                 assists.limitKmh = settings.value.assistSpeedLimitKmh
                 assists.always = settings.value.assistAlways
                 engine = assists
+                launch { RoadMapSource.state.map { it.map }.distinctUntilChanged().collect { assists.map = it } }
                 var saved = assists.memory
                 suspend fun save() {
                     val memory = assists.memory

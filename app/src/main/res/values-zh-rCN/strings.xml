@@ -551,6 +551,12 @@
     <string name="settings_assist_forgotten">已删除记住的减速带和弯道</string>
     <string name="settings_assist_always">始终提醒已学习的地点</string>
     <string name="settings_assist_always_desc">即使您已在减速也会提醒。弯道仅在超过舒适速度时提醒</string>
+    <string name="settings_assist_map">墨西哥地图（OpenStreetMap）</string>
+    <string name="settings_assist_map_desc">加入地图上已有的减速带和弯道，首次经过即可提醒。整份地图一次下载（约 22 MB），每月更新一次，离线也能使用。关闭后会删除地图</string>
+    <string name="assist_map_ready">地图日期：%1$s，%2$s</string>
+    <string name="assist_map_downloading">正在下载地图…</string>
+    <string name="assist_map_waiting">尚无地图：条件允许时会自动下载。在此期间仅使用已学习的地点</string>
+    <string name="assist_map_credit">© OpenStreetMap 贡献者</string>
     <string name="settings_assist_status">状态</string>
     <string name="settings_assist_status_desc">辅助功能当前接收到的信息</string>
     <string name="assist_status_permission">已停止：缺少权限</string>

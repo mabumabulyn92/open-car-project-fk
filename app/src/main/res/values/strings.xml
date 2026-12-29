@@ -591,6 +591,12 @@
     <string name="settings_assist_forgotten">Learned speed bumps and curves deleted</string>
     <string name="settings_assist_always">Always announce learned places</string>
     <string name="settings_assist_always_desc">Also when you are already slowing down. Curves only above a comfortable speed</string>
+    <string name="settings_assist_map">Map of Mexico (OpenStreetMap)</string>
+    <string name="settings_assist_map_desc">Adds the speed bumps and curves already on the map, to warn you the first time you pass. It is downloaded whole (about 22 MB), renewed once a month and works without a connection. Turning it off deletes it</string>
+    <string name="assist_map_ready">Map from %1$s, %2$s</string>
+    <string name="assist_map_downloading">Downloading the map…</string>
+    <string name="assist_map_waiting">No map yet: it will download as soon as it can. Meanwhile, only learned places</string>
+    <string name="assist_map_credit">© OpenStreetMap contributors</string>
     <string name="settings_assist_status">Status</string>
     <string name="settings_assist_status_desc">What the assists are receiving right now</string>
     <string name="assist_status_permission">Stopped: a permission is missing</string>

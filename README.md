@@ -39,7 +39,7 @@ Built with **Kotlin + Jetpack Compose (Material 3)**, native Android APIs (`AppW
 | **Top bar** | Animated **weather** pill (gradient per condition) and a **speed scene**: a car / SUV / pickup / cat / dog in a city that changes with time of day and weather, turning into a rocket above a configurable speed. Optional standalone speedometer in 22 styles (pixel art, minimalist, tachometers, neon, odometer…). Optional **red speedometer** while you are above the speed you chose. Optional full-screen **takeoff** at ultra speed. |
 | **Notification island** | Dynamic-Island–style pop-up for new notifications, track changes and the next turn of your route that rests as a top-center bubble with the latest notification (in the dock, in the assistant's place, while Android Auto / CarPlay shows). |
 | **Motion glow** | Optional neon light that travels along the screen border towards where the car is going, brightest at that point: left/right in turns (gyroscope, or GPS bearing), up when speeding up, down and red when braking (GPS), corners in between. Adjustable sensitivity and color, with a Test button. |
-| **Driver assists** | Optional alerts over any app from the GPS and motion sensors: **curves** and **speed bumps** learned on your own routes, the **speed** you choose, **lights off** at night (units connected to the car) and **breaks** every 2 h. Learned on the device, never uploaded. An aid only: they can miss things or be wrong. |
+| **Driver assists** | Optional alerts over any app from the GPS and motion sensors: **curves** and **speed bumps** learned on your own routes, the **speed** you choose, **lights off** at night (units connected to the car) and **breaks** every 2 h. An optional map of Mexico from OpenStreetMap warns from the first time you pass, also without a connection. Learned on the device, never uploaded. An aid only: they can miss things or be wrong. |
 | **Bottom dock** | Clock, app drawer, Google Assistant button with rotating suggestions, app shortcuts, hotspot, signal (4G/5G, Wi-Fi standard), volume, notifications, settings. |
 | **Navigation bar** | Optional simple back / home / recents buttons over Android's own, in every app: icon styles, sizes, positions, colors, a fourth button and swipe / hold gestures. |
 | **Settings** | Seven categories and a search box that takes you to the setting. Theme (system/light/dark, or automatic day/night by the headlights and the sun), accent color (incl. Material You), background (solid / wallpaper / animated gradient with particles), units (°C/°F, km/h/mph), 12/24 h, language (5), UI zoom, app-menu style and icon size, what to show in the bars, and more. |
@@ -102,10 +102,11 @@ are in **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
 | `ACCESS_FINE_LOCATION` | Real vehicle speed from GPS (speed scene / speedometer) and the driver assists |
 | Foreground service (location), display over other apps (optional) | Driver assists while another app is in front |
 | `READ_PHONE_STATE` | Mobile network type (4G/5G) in the signal indicator |
-| `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Weather data, signal indicator |
+| `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Weather data, signal indicator, road map of the driver assists |
 | Accessibility service (optional) | Drawing and pressing the navigation bar's buttons; it can't read the screen |
 
 Weather data: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0; free for non-commercial use).
+Road map of the driver assists: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).
 
 ## Contributing
 

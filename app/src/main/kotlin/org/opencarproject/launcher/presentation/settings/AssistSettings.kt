@@ -2,6 +2,8 @@ package org.opencarproject.launcher.presentation.settings
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,7 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.AssistAlert
 import org.opencarproject.launcher.core.model.AssistStatus
@@ -33,9 +37,13 @@ import org.opencarproject.launcher.core.model.SpeedSource
 import org.opencarproject.launcher.core.pure.SpeedUnits
 import org.opencarproject.launcher.core.pure.assist.JoltDetector
 import org.opencarproject.launcher.data.source.DriveReader
+import org.opencarproject.launcher.data.source.RoadMapSource
 import org.opencarproject.launcher.data.source.SpeedReader
 import org.opencarproject.launcher.presentation.assist.DriverAssists
 import org.opencarproject.launcher.presentation.common.activeSpeedAlertKmh
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
@@ -92,6 +100,11 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
         R.string.settings_assist_always, R.string.settings_assist_always_desc, settings.assistAlways,
         parent = R.string.settings_assists, nested = false, visible = DriverAssist.BUMP in on || DriverAssist.CURVE in on,
     ) { v -> onChange { it.copy(assistAlways = v) } }
+    switch(
+        R.string.settings_assist_map, R.string.settings_assist_map_desc, settings.assistMap,
+        parent = R.string.settings_assists, nested = false, visible = DriverAssist.BUMP in on || DriverAssist.CURVE in on,
+        below = if (settings.assistMap) { { RoadMapStatus() } } else null,
+    ) { v -> onChange { it.copy(assistMap = v) } }
     item(R.string.settings_assist_status, about = listOf(R.string.settings_assist_status_desc), parent = R.string.settings_assists, nested = false, visible = firstOn != null) {
         AssistStatusBlock(on)
     }
@@ -117,6 +130,33 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
         }
     }
 }
+
+/** Which map is in use, and the credit its license asks for. */
+@Composable
+private fun RoadMapStatus() {
+    val context = LocalContext.current
+    val state by RoadMapSource.state.collectAsStateWithLifecycle()
+    val map = state.map
+    Text(
+        when {
+            map != null -> stringResource(
+                R.string.assist_map_ready,
+                LocalDate.ofEpochDay(map.epochDay.toLong()).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)),
+                Formatter.formatShortFileSize(context, state.sizeBytes),
+            )
+            state.downloading -> stringResource(R.string.assist_map_downloading)
+            else -> stringResource(R.string.assist_map_waiting)
+        },
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    // Many units have no browser.
+    SettingButton(stringResource(R.string.assist_map_credit), {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, OSM_COPYRIGHT.toUri())) }
+            .onFailure { Toast.makeText(context, OSM_COPYRIGHT, Toast.LENGTH_LONG).show() }
+    })
+}
+
+private const val OSM_COPYRIGHT = "https://www.openstreetmap.org/copyright"
 
 /** What the assists are receiving, once a second: a silent assist and a broken one look the same otherwise. */
 @Composable

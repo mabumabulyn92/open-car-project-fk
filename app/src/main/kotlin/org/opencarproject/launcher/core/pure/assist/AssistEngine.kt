@@ -56,6 +56,9 @@ class AssistEngine(memory: AssistMemory, limitKmh: Int, var enabled: Set<DriverA
     /** What must survive the ignition being turned off. */
     val memory: AssistMemory get() = AssistMemory(road.places, breaks.stint, headlights.proven, headlights.ignored)
 
+    /** Places of the country known beforehand; null to go only by what was learned. */
+    var map: RoadMap? by road::map
+
     fun forgetPlaces() = road.clear()
 
     /** How it is going at [nowMs] (time since boot). */

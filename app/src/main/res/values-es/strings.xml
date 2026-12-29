@@ -561,6 +561,12 @@
     <string name="settings_assist_forgotten">Topes y curvas aprendidos borrados</string>
     <string name="settings_assist_always">Avisar siempre en lugares aprendidos</string>
     <string name="settings_assist_always_desc">También cuando ya vas frenando. En curvas, solo por encima de una velocidad cómoda</string>
+    <string name="settings_assist_map">Mapa de México (OpenStreetMap)</string>
+    <string name="settings_assist_map_desc">Suma los topes y curvas que ya están en el mapa, para avisarte desde la primera vez que pasas. Se descarga completo (unos 22 MB), se renueva una vez al mes y funciona sin conexión. Al apagarlo se borra</string>
+    <string name="assist_map_ready">Mapa del %1$s, %2$s</string>
+    <string name="assist_map_downloading">Descargando el mapa…</string>
+    <string name="assist_map_waiting">Aún sin mapa: se descargará en cuanto se pueda. Mientras tanto, solo lugares aprendidos</string>
+    <string name="assist_map_credit">© Colaboradores de OpenStreetMap</string>
     <string name="settings_assist_status">Estado</string>
     <string name="settings_assist_status_desc">Lo que reciben las asistencias en este momento</string>
     <string name="assist_status_permission">Detenidas: falta un permiso</string>

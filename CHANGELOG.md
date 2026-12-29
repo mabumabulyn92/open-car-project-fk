@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
   turns), how many places they have learned and how many are ready to warn, and why the last place was silent
 - **Always announce learned places (off by default):** warns before every learned bump, even if you are
   already slowing down, and before curves above a comfortable speed
+- **Map of Mexico for the driver assists (off by default):** Settings → Car → **Map of Mexico (OpenStreetMap)** adds
+  the speed bumps and curves already on the map, so the assists can warn the first time you pass. The whole map is
+  downloaded and renewed once a month, and it works without a connection; without a map, the assists go on with what
+  they learn. What you drive corrects it: a place that isn't there stops warning
 
 ### Fixed
 

@@ -561,6 +561,12 @@
     <string name="settings_assist_forgotten">Ralentisseurs et virages appris supprimés</string>
     <string name="settings_assist_always">Toujours annoncer les lieux appris</string>
     <string name="settings_assist_always_desc">Même si vous ralentissez déjà. Dans les virages, seulement au-dessus d\'une vitesse confortable</string>
+    <string name="settings_assist_map">Carte du Mexique (OpenStreetMap)</string>
+    <string name="settings_assist_map_desc">Ajoute les ralentisseurs et virages déjà sur la carte, pour vous avertir dès le premier passage. Elle est téléchargée en entier (environ 22 Mo), renouvelée une fois par mois et fonctionne sans connexion. La désactiver la supprime</string>
+    <string name="assist_map_ready">Carte du %1$s, %2$s</string>
+    <string name="assist_map_downloading">Téléchargement de la carte…</string>
+    <string name="assist_map_waiting">Pas encore de carte : elle sera téléchargée dès que possible. D\'ici là, seulement les lieux appris</string>
+    <string name="assist_map_credit">© Contributeurs d\'OpenStreetMap</string>
     <string name="settings_assist_status">État</string>
     <string name="settings_assist_status_desc">Ce que les assistances reçoivent en ce moment</string>
     <string name="assist_status_permission">Arrêtées : une autorisation manque</string>

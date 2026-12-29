@@ -169,6 +169,8 @@ data class LauncherSettings(
     val assistSound: Boolean = true,
     /** Announces every learned bump, and every curve above its comfortable speed, even if the driver is slowing down. */
     val assistAlways: Boolean = false,
+    /** Also warns about the bumps and curves of the downloaded OpenStreetMap map, not only the learned ones. */
+    val assistMap: Boolean = false,
     /** Full-screen animation when the car turns on (needs "display over other apps"). */
     val startupAnimation: StartupAnimation = StartupAnimation.OFF,
     /** When the car starts, lowers the volume to [wakeVolumePercent] if it was left louder. */

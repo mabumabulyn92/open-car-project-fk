@@ -1,0 +1,61 @@
+name: Road map
+
+# Makes the road map the app downloads (scripts/road-map) and attaches it to the "road-map" prerelease.
+on:
+  schedule:
+    - cron: "17 9 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: road-map
+
+jobs:
+  # Runs third-party packages, so it must never hold a token that can write.
+  extract:
+    name: Extract Mexico
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SOURCE: https://download.geofabrik.de/north-america/mexico-latest.osm.pbf
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: "pip install --require-hashes --only-binary :all: -r scripts/road-map/requirements.txt"
+      - run: python3 scripts/road-map/test_extract.py
+      - name: Download OpenStreetMap
+        run: |
+          curl -sSfL --retry 3 -o mexico-latest.osm.pbf "$SOURCE"
+          curl -sSfL --retry 3 "$SOURCE.md5" | md5sum -c -
+      - run: python3 scripts/road-map/extract.py mexico-latest.osm.pbf MX.roads
+      - uses: actions/upload-artifact@v7
+        with:
+          name: road-map
+          path: MX.roads
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish
+    needs: extract
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: road-map
+      # A prerelease on purpose: the app takes its own updates from the latest release, which skips them.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view road-map > /dev/null 2>&1 || gh release create road-map --prerelease --target main \
+            --title "Road map" --notes "Data the app downloads by itself, renewed every month. © OpenStreetMap contributors, available under the Open Database License: https://www.openstreetmap.org/copyright"
+          gh release upload road-map MX.roads --clobber
