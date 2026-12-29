@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
@@ -47,7 +48,7 @@ import org.opencarproject.launcher.presentation.widget.bar.BottomBar
 import org.opencarproject.launcher.presentation.widget.bar.ClimateView
 
 /** Seconds the bar stays after the last climate change. */
-private const val SHOW_MS = 5_000L
+internal const val CLIMATE_SHOW_MS = 5_000L
 private const val TEMP_BARS = 8
 
 /** Cold-to-hot scale of the temperature bars (data colors, not theme text colors). */
@@ -57,8 +58,8 @@ private val Hot = Color(0xFFE53935)
 /**
  * The launcher's own climate popup: when the climate changes it slides up at the bottom of the
  * home screen for a few seconds, with each side's temperature over blue-to-red bars and the fan.
- * Meant to replace the vendor's popup when that one is switched off. Always on screen, it is the
- * [BottomBar] instead.
+ * Meant to replace the vendor's popup when that one is switched off. With the [BottomBar] always on
+ * screen, that one shows the change, or has [ClimateOverlay] slide up the same [ClimatePopup].
  */
 @Composable
 fun ClimateBar(modifier: Modifier = Modifier) {
@@ -77,16 +78,22 @@ fun ClimateBar(modifier: Modifier = Modifier) {
         shown = state ?: return@LaunchedEffect
         if (previous == null || previous == state) return@LaunchedEffect
         visible = true
-        delay(SHOW_MS)
+        delay(CLIMATE_SHOW_MS)
         visible = false
     }
+    ClimatePopup(visible, shown, modifier)
+}
+
+/** The popup itself, for whoever knows when it has to be [visible]. [margin]: around it, for its shadow in a window of its own. */
+@Composable
+internal fun ClimatePopup(visible: Boolean, state: ClimateState?, modifier: Modifier = Modifier, margin: Dp = 0.dp) {
     AnimatedVisibility(
-        visible = visible && shown != null,
+        visible = visible && state != null,
         enter = slideInVertically { it } + fadeIn(),
         exit = slideOutVertically { it } + fadeOut(),
         modifier = modifier,
     ) {
-        shown?.let { BarContent(it) }
+        state?.let { Box(Modifier.padding(margin)) { BarContent(it) } }
     }
 }
 
