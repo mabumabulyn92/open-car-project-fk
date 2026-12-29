@@ -28,7 +28,7 @@ object DriveReader {
 
     /** Slower or less accurate than this, the bearing and the position say nothing about the road. */
     private const val MIN_SPEED_FOR_BEARING_MPS = 2f
-    private const val MAX_ACCURACY_M = 25f
+    const val MAX_ACCURACY_M = 25f
 
     /** One sample per GPS fix. [useSensors] false takes the turns from the GPS only. */
     fun samples(context: Context, useSensors: Boolean): Flow<DriveSample> = callbackFlow {
@@ -69,6 +69,7 @@ object DriveReader {
             yawRate = motion.yawRate,
             yawFromGps = motion.yawFromGps,
             headlights = headlights,
+            accuracyM = if (hasAccuracy()) accuracy else null,
         )
     }
 
