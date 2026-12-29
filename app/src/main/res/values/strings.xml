@@ -411,6 +411,8 @@
     <string name="settings_climate_bar_docked_desc">Keeps a bar docked at the bottom, over every app, and shrinks the apps so it never covers them</string>
     <string name="settings_bar_views">What the bar shows</string>
     <string name="settings_bar_views_desc">Tap the middle of the bar to change it. It always shows something: the air conditioning, or the time. The player comes up when this stereo\'s own music starts, and leaves out the music of a phone connected by CarPlay or Android Auto</string>
+    <string name="settings_bar_climate_buttons">Air conditioning buttons</string>
+    <string name="settings_bar_climate_buttons_desc">Defoggers, A/C, AUTO and recirculation: the ones your car accepts and that fit</string>
     <string name="bar_next_view">Show something else</string>
     <string name="climate_waiting">Waiting for the car…</string>
     <string name="settings_floating_island">Floating music island</string>

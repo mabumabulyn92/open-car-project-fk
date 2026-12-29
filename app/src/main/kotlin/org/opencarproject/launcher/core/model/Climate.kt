@@ -44,6 +44,18 @@ data class ClimateState(
 )
 
 /**
+ * What a climate button switches: the vendor's `SettingType` that toggles it, and whether the car says
+ * it is on. In order of importance: where not all fit, the first ones stay.
+ */
+enum class ClimateToggle(val command: String, val isOn: (ClimateState) -> Boolean) {
+    FRONT_DEFROST("FrontWindowFogClear", ClimateState::frontDefrost),
+    REAR_DEFROST("BackWindowFogClear", ClimateState::rearDefrost),
+    AC("Ac", ClimateState::ac),
+    AUTO("Auto", ClimateState::auto),
+    RECIRCULATION("Cycle", ClimateState::recirculation),
+}
+
+/**
  * Integration points of the head unit's CAN app, all by name (content of
  * `assets/climate/qf.json`): the launcher reads the vendor's classes and sends its own broadcast,
  * so the vendor maps each command to whatever CAN box and car the system is configured for.

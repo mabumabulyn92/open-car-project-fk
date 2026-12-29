@@ -47,6 +47,7 @@ import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.ClimateState
 import org.opencarproject.launcher.core.model.ClimateStatus
 import org.opencarproject.launcher.core.model.ClimateTemp
+import org.opencarproject.launcher.core.model.ClimateToggle
 import org.opencarproject.launcher.core.pure.ClimateProtocol
 import org.opencarproject.launcher.data.source.ClimateSource
 import kotlin.math.PI
@@ -139,12 +140,12 @@ private fun ClimateControls(status: ClimateStatus.Ready, activity: Float) {
             }
             if (chips) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Toggle("Ac", stringResource(R.string.climate_ac), state?.ac, can, send)
-                    Toggle("Auto", stringResource(R.string.climate_auto), state?.auto, can, send)
-                    Toggle("Cycle", stringResource(R.string.climate_recirculation), state?.recirculation, can, send)
+                    Toggle(ClimateToggle.AC, state, can, send)
+                    Toggle(ClimateToggle.AUTO, state, can, send)
+                    Toggle(ClimateToggle.RECIRCULATION, state, can, send)
                     Toggle(ClimateProtocol.nextAirMode(state), airModeLabel(state), selected = null, can = can, send = send)
-                    Toggle("FrontWindowFogClear", stringResource(R.string.climate_defrost_front), state?.frontDefrost, can, send)
-                    Toggle("BackWindowFogClear", stringResource(R.string.climate_defrost_rear), state?.rearDefrost, can, send)
+                    Toggle(ClimateToggle.FRONT_DEFROST, state, can, send)
+                    Toggle(ClimateToggle.REAR_DEFROST, state, can, send)
                 }
             }
             val note = when {
@@ -178,6 +179,10 @@ private fun TempText(temp: ClimateTemp?, color: Color, compact: Boolean, modifie
     }
 }
 
+@Composable
+private fun Toggle(toggle: ClimateToggle, state: ClimateState?, can: Set<String>, send: (String) -> Unit) =
+    Toggle(toggle.command, stringResource(toggle.label), state?.let(toggle.isOn), can, send)
+
 /** A chip for one command; [selected] null means it just triggers (e.g. the air mode cycle). */
 @Composable
 private fun Toggle(command: String, label: String, selected: Boolean?, can: Set<String>, send: (String) -> Unit) {
@@ -187,7 +192,7 @@ private fun Toggle(command: String, label: String, selected: Boolean?, can: Set<
         onClick = { send(command) },
         label = { Text(label) },
         leadingIcon = when (command) {
-            "Ac" -> ({ Icon(Icons.Rounded.AcUnit, contentDescription = null, Modifier.size(18.dp)) })
+            ClimateToggle.AC.command -> ({ Icon(Icons.Rounded.AcUnit, contentDescription = null, Modifier.size(18.dp)) })
             in ClimateProtocol.AirModeCycle -> ({ Icon(Icons.Rounded.Air, contentDescription = null, Modifier.size(18.dp)) })
             else -> null
         },

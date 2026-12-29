@@ -16,6 +16,9 @@ All notable changes to this project are documented here. The format follows
   the speed bumps and curves already on the map, so the assists can warn the first time you pass. The whole map is
   downloaded and renewed once a month, and it works without a connection; without a map, the assists go on with what
   they learn. What you drive corrects it: a place that isn't there stops warning
+- **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
+  hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
+  is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
 
 ### Fixed
 
