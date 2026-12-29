@@ -6,11 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.45.3] - 2026-12-29
+
 ### Changed
 
 - **Less work while nobody uses the screen:** the decorative animations of the home screen (weather, player colors,
   gradient background, assistant button) stop after 30 seconds without touching it and with no music playing, and go on
   at the next touch. They redrew the whole screen all the time. With **Smooth animations** on they never stop
+
+### Screenshots
+
+**Home screen:** it looks the same, but after 30 seconds without a touch and with no music playing the weather, the
+player colors and the glow of the assistant button stay still until the next touch.
+
+![Home screen with the player paused and the assistant button](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.3/home.png)
 
 ## [0.45.2] - 2026-12-29
 
@@ -1422,7 +1431,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.2...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.3...develop
+[0.45.3]: https://github.com/maldos23/open-car-project/compare/v0.45.2...v0.45.3
 [0.45.2]: https://github.com/maldos23/open-car-project/compare/v0.45.1...v0.45.2
 [0.45.1]: https://github.com/maldos23/open-car-project/compare/v0.45.0...v0.45.1
 [0.45.0]: https://github.com/maldos23/open-car-project/compare/v0.44.0...v0.45.0
