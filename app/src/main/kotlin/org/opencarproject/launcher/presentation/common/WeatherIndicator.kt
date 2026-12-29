@@ -114,7 +114,7 @@ fun WeatherIndicator(unit: TemperatureUnit, modifier: Modifier = Modifier, showW
                         end = Offset(size.width * (2f - d), size.height),
                     ),
                 )
-                if (storm && flashPhase.value in 0.02f..0.06f) drawRect(Color.White.copy(alpha = 0.25f))
+                if (storm && ambientMoving && flashPhase.value in 0.02f..0.06f) drawRect(Color.White.copy(alpha = 0.25f))
             }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
                 if (hasPermission) WeatherStore.refresh() else permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
