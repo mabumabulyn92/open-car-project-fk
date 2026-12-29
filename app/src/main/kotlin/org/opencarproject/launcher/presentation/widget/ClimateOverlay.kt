@@ -13,7 +13,12 @@ import android.view.View
 import android.view.WindowManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
@@ -23,17 +28,23 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.opencarproject.launcher.data.embed.RootAdb
+import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.RootShell
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 import org.opencarproject.launcher.core.model.BarView
+import org.opencarproject.launcher.core.model.ClimateStatus
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.ThemeMode
 import org.opencarproject.launcher.core.pure.DockedStrip
@@ -57,6 +68,9 @@ object ClimateOverlay {
 
     /** Height of the docked strip, reserved at the bottom of the display. */
     private const val DOCKED_HEIGHT_DP = 52
+    /** From the bottom of the area for apps to the popup: above Home's dock. */
+    private const val POPUP_BOTTOM_DP = 104
+    private const val POPUP_MARGIN_DP = 16
     /** Taller than any navigation bar. */
     private const val MAX_BAR_DP = 96
 
@@ -92,6 +106,11 @@ object ClimateOverlay {
     private var view: ComposeView? = null
     private var owner: OverlayOwner? = null
     private var keyboardProbe: View? = null
+    private var popup: View? = null
+    private val popUps = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /** The climate changed and the docked bar keeps showing something else: the change slides up above it. */
+    internal fun popUp() { popUps.tryEmit(Unit) }
 
     /** Follows the settings: called on every change from process start. */
     fun apply(context: Context, next: LauncherSettings) {
@@ -134,25 +153,21 @@ object ClimateOverlay {
             if (docked) place(this, heightPx, displayPx = 0)
         }
         val lifecycle = OverlayOwner().also { owner = it }
-        val compose = ComposeView(app.localized(settings.value.appLanguage)).apply {
-            setViewTreeLifecycleOwner(lifecycle)
-            setViewTreeSavedStateRegistryOwner(lifecycle)
-            setContent {
-                val current by settings.collectAsStateWithLifecycle()
-                // The docked strip is always black, so it always uses the dark palette for its text.
-                LauncherTheme(themeMode = if (docked) ThemeMode.DARK else current.themeMode, accent = current.accentColor) {
-                    if (docked) {
-                        BottomBar(current)
-                    } else {
-                        // Same place as on Home; the padding keeps the slide inside the window.
-                        Box(Modifier.padding(bottom = 104.dp)) { ClimateBar() }
-                    }
+        val compose = composeView(app, lifecycle) { current ->
+            // The docked strip is always black, so it always uses the dark palette for its text.
+            LauncherTheme(themeMode = if (docked) ThemeMode.DARK else current.themeMode, accent = current.accentColor) {
+                if (docked) {
+                    BottomBar(current)
+                } else {
+                    // Same place as on Home; the padding keeps the slide inside the window.
+                    Box(Modifier.padding(bottom = POPUP_BOTTOM_DP.dp)) { ClimateBar() }
                 }
             }
         }
         if (runCatching { wm.addView(compose, p) }.isFailure) return lifecycle.destroy()
         view = compose
         if (docked) {
+            popup = addPopup(app, wm, lifecycle)
             var displayPx = 0
             fun update() {
                 if (view !== compose) return
@@ -174,6 +189,48 @@ object ClimateOverlay {
         }
         lifecycle.resume()
         _active.value = true
+    }
+
+    private fun composeView(app: Context, lifecycle: OverlayOwner, content: @Composable (LauncherSettings) -> Unit) =
+        ComposeView(app.localized(settings.value.appLanguage)).apply {
+            setViewTreeLifecycleOwner(lifecycle)
+            setViewTreeSavedStateRegistryOwner(lifecycle)
+            setContent {
+                val current by settings.collectAsStateWithLifecycle()
+                content(current)
+            }
+        }
+
+    /** A window of its own, as large as the popup (zero-sized while it is hidden): around it, every touch reaches the app. */
+    private fun addPopup(app: Context, wm: WindowManager, lifecycle: OverlayOwner): View? {
+        val p = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT,
+        ).apply {
+            gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+            // Where the undocked bar slides up; taller than the strip, so clear of it whatever was reserved.
+            y = ((POPUP_BOTTOM_DP - POPUP_MARGIN_DP) * app.resources.displayMetrics.density).roundToInt()
+        }
+        val compose = composeView(app, lifecycle) { current ->
+            LauncherTheme(themeMode = current.themeMode, accent = current.accentColor) {
+                val status by ClimateSource.status.collectAsStateWithLifecycle()
+                var visible by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    popUps.collectLatest {
+                        visible = true
+                        delay(CLIMATE_SHOW_MS)
+                        visible = false
+                    }
+                }
+                ClimatePopup(visible, (status as? ClimateStatus.Ready)?.state, margin = POPUP_MARGIN_DP.dp)
+            }
+        }
+        return compose.takeIf { runCatching { wm.addView(it, p) }.isSuccess }
     }
 
     private fun reserve(app: Context, heightPx: Int, onDone: () -> Unit) {
@@ -238,8 +295,8 @@ object ClimateOverlay {
 
     private fun hide(app: Context) {
         val wm = app.getSystemService(WindowManager::class.java)
-        listOfNotNull(view, keyboardProbe).forEach { runCatching { wm.removeView(it) } }
-        keyboardProbe = null
+        listOfNotNull(view, popup, keyboardProbe).forEach { runCatching { wm.removeView(it) } }
+        keyboardProbe = null; popup = null
         owner?.destroy()
         view = null; owner = null
         if (reserved) {

@@ -13,12 +13,14 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 - **Default = as before:** `barViews` is `{CLIMATE}`. Each new view is off until chosen.
 - **One picker decides** (`core/pure/BarViewPicker`), pure and tested. No carousel, no polling: the
   view changes only on events, by priority:
-  1. a timed notice, one at a time and never queued: climate changed (5 s), new turn (8 s),
-     weather warning (8 s, once per warning);
+  1. a timed notice, one at a time and never queued: new turn (8 s), weather warning (8 s, once per warning),
+     and climate changed (5 s), this one only at rest;
   2. the latest of: the view the driver chose by tapping, or the player when the music started (it gives
      way 15 s after a pause; a gap under 3 s, as between tracks, is not a start);
   3. at rest: climate, or the clock if it is enabled and the air conditioning is off or unknown;
      otherwise the first enabled view with something to show.
+- **A climate change never hides the player,** nor a view chosen by tapping, nor another notice: the climate popup slides
+  up above the bar instead (`ClimateOverlay.popUp`), only while the climate is among the chosen views.
 - **The player is for the head unit's own music:** while a phone is connected, sessions of its receiver app and of
   Bluetooth are left out (`MediaSessionSource.ownPlaying`, `core/pure/PhoneAudio`).
 - **Tap the free part of the centre** for the next enabled view that has something to show.
