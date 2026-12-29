@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Player in the always-visible bar:** a change in the air conditioning no longer takes its place: the player stays, and
+  the change slides up above the bar for 5 seconds. The same goes for a view chosen by tapping the bar and for the next
+  turn; with nothing of that on, the bar itself shows the change, as until now
+
 ## [0.45.1] - 2026-12-29
 
 ### Fixed

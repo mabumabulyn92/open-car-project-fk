@@ -2,6 +2,7 @@ package org.opencarproject.launcher.core.pure
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.BarView.CLIMATE
@@ -281,6 +282,48 @@ class BarViewPickerTest {
         assertEquals(CLIMATE, pick(100, all).view)
         picker.musicStarted(200)
         assertEquals(PLAYER, pick(200, all).view)
+    }
+
+    @Test
+    fun `a climate change never takes the player's place`() {
+        pick(0, all)
+        picker.musicStarted(1_000)
+        pick(1_000, all)
+        assertFalse(picker.climateChanged(all, 5_000))
+        assertEquals(Pick(PLAYER, null), pick(5_000, all))
+        // Paused, while it is still there.
+        picker.musicStopped(6_000)
+        assertFalse(picker.climateChanged(all, 7_000))
+        assertEquals(PLAYER, pick(7_000, all).view)
+        assertEquals(CLIMATE, pick(21_000, all).view)
+    }
+
+    @Test
+    fun `music that starts during a climate change brings the player at once`() {
+        pick(0, all, climateOn = false)
+        assertTrue(picker.climateChanged(all, 1_000))
+        assertEquals(CLIMATE, pick(1_000, all, climateOn = false).view)
+        picker.musicStarted(2_000)
+        assertEquals(Pick(PLAYER, null), pick(2_000, all, climateOn = false))
+    }
+
+    @Test
+    fun `a climate change leaves the driver's choice and other notices alone`() {
+        val views = setOf(CLIMATE, CLOCK, ROUTE)
+        pick(0, views)
+        picker.next(views, 1_000)
+        assertFalse(picker.climateChanged(views, 5_000))
+        assertEquals(Pick(CLOCK, null), pick(5_000, views))
+        picker.notice(ROUTE, BarViewPicker.TURN_NOTICE_MS, 6_000)
+        assertFalse(picker.climateChanged(views, 7_000))
+        assertEquals(Pick(ROUTE, 14_000), pick(7_000, views))
+    }
+
+    @Test
+    fun `at rest a climate change shows in the bar`() {
+        pick(0, climateOn = false)
+        assertTrue(picker.climateChanged(both, 1_000))
+        assertEquals(Pick(CLIMATE, 6_000), pick(1_000, climateOn = false))
     }
 
     @Test
