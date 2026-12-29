@@ -51,7 +51,7 @@ directly by composables; that is a deliberate simplification over a full reposit
 | `presentation.widget` | Built-in modules & widget bridge | `NavigationCard`, `MediaPlayerCard`, `NotificationsCard`, `NotificationIsland`, `GlassWidgetHostView` |
 | `presentation.common` | Top/bottom bar pieces | `WeatherIndicator`, `SpeedScene`, `SpeedGauges` (speedometer styles), `StatusIndicators`, `VolumeControl`, `DockFavorites`, `GoogleAssistantButton` |
 | `presentation.assist` | Driver assists over any app | `DriverAssists` (wiring), `AssistService` (location foreground service, also for the speed in the bottom bar), `AssistOverlay` (the alert) |
-| `presentation.navbar` | The launcher's back / home / recents over the system's bar, through an accessibility service | `NavBarService`, `NavBarWindow` (finds and covers the system's bar), `NavBar`, `NavGlyph` |
+| `presentation.navbar` | The launcher's back / home / recents over the system's bar, through an accessibility service | `NavBarService`, `NavBarWindow` (finds and covers the system's bar), `StatusBarButtons` (head units with the buttons in the status bar), `NavBar`, `NavGlyph` |
 | `presentation.drawer` / `settings` / `picker` | App menu, settings, add panel | `AppDrawerSheet`, `AppsPage`, `SettingsScreen`, `WidgetPickerPanel` |
 | `debug` (debug source set) | Test-only helpers | `FakeMediaSessionReceiver` |
 
@@ -117,5 +117,5 @@ outside an item's lambda.
 | Driver assists silent | **Status** in Settings → Car says what they receive (GPS, sensor rate, learned places) and why the last place was silent. They need location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |
 | Road map wrong or missing | Its state is under **Map of Mexico** in Settings → Car. Made by `.github/workflows/road-map.yml` with `scripts/road-map/extract.py` (format in its header) and published in the `road-map` release, which must stay a **prerelease**: the app updates itself from the latest release. Read by `core/pure/assist/RoadMap.kt`, downloaded by `data/source/RoadMapSource.kt` |
 | Bottom bar shows the wrong thing | `core/pure/BarViewPicker.kt` (what goes first, see `docs/BOTTOM_BAR.md`), `presentation/widget/bar/BottomBar.kt` (what is available), `core/pure/PhoneAudio.kt` (whose music it is); its window is `ClimateOverlay` |
-| Navigation bar missing or misplaced | `presentation/navbar/NavBarWindow.kt` (`measure`), `core/pure/NavBarMath.kt`; needs the accessibility service |
+| Navigation bar missing or misplaced | `presentation/navbar/NavBarWindow.kt` (`measure`), `core/pure/NavBarMath.kt`; needs the accessibility service. Buttons in the status bar (QF firmware): `presentation/navbar/StatusBarButtons.kt` |
 | Theme/colors | `core/ui/theme/Theme.kt`, `core/pure/AccentPalette.kt` |

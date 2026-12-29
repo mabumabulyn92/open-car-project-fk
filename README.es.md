@@ -107,7 +107,7 @@ multimedia/GPS/notificaciones simulados, pruebas) están en
 | Servicio en primer plano (ubicación), mostrar sobre otras apps (opcional) | Asistencias de conducción con otra app delante |
 | `READ_PHONE_STATE` | Tipo de red móvil (4G/5G) en el indicador de señal |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Datos del clima, indicador de señal, mapa de las asistencias de conducción |
-| Servicio de accesibilidad (opcional) | Dibujar y pulsar los botones de la barra de navegación; no puede leer la pantalla |
+| Servicio de accesibilidad (opcional) | Dibujar y pulsar los botones de la barra de navegación; no lee la pantalla |
 
 Datos del clima: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0; gratuito para uso no comercial).
 Mapa de las asistencias de conducción: [© Colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).

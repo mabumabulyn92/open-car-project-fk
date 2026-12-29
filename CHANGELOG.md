@@ -6,6 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.45.1] - 2026-12-29
+
+### Fixed
+
+- **Navigation bar on head units with the buttons in the status bar:** Settings > Bars > **Navigation bar** did nothing
+  where back, home and recents are at the top, next to the clock (QF firmware, such as the K706). They now change their
+  icons, size and color in the same places, and step aside while the notification shade is open. The options that don't
+  apply there (position, order and fourth button) are hidden
+
+### Screenshots
+
+**Buttons in the status bar:** the head unit's own home, recents and back, and below them the launcher's in the same places.
+
+![Status bar with the head unit's own home, recents and back buttons](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.1/nav-buttons-before.png)
+
+![Status bar with the launcher's simpler home, recents and back buttons](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.1/nav-buttons-after.png)
+
+Turn them on in Settings > Bars > **Navigation bar**, and tap **Turn on with root** or **Turn on in Accessibility**.
+
 ## [0.45.0] - 2026-12-29
 
 ### Added
@@ -1383,7 +1402,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.1...develop
+[0.45.1]: https://github.com/maldos23/open-car-project/compare/v0.45.0...v0.45.1
 [0.45.0]: https://github.com/maldos23/open-car-project/compare/v0.44.0...v0.45.0
 [0.44.0]: https://github.com/maldos23/open-car-project/compare/v0.43.0...v0.44.0
 [0.43.0]: https://github.com/maldos23/open-car-project/compare/v0.42.0...v0.43.0

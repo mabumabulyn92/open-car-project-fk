@@ -94,7 +94,7 @@ adb shell cmd notification allow_listener \
 | 前台服务（位置）、显示在其他应用上层（可选） | 其他应用在前台时的驾驶辅助 |
 | `READ_PHONE_STATE` | 在信号指示器中显示移动网络类型（4G/5G） |
 | `INTERNET`、`ACCESS_NETWORK_STATE`、`ACCESS_WIFI_STATE` | 天气数据、信号指示器、驾驶辅助地图 |
-| 无障碍服务（可选） | 绘制并触发导航栏按钮；无法读取屏幕内容 |
+| 无障碍服务（可选） | 绘制并触发导航栏按钮；不会读取屏幕内容 |
 
 天气数据：[Open-Meteo.com](https://open-meteo.com/)（CC BY 4.0；非商业用途免费）。
 驾驶辅助地图：[© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)（ODbL）。

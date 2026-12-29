@@ -24,6 +24,18 @@ class NavBarMathTest {
     }
 
     @Test
+    fun `buttons inside the status bar are covered where the firmware draws them`() {
+        // Measured on a K706: home at the left, recents and back at the right.
+        assertEquals(
+            listOf(NavBarBounds(14, 0, 111, 111), NavBarBounds(1670, 0, 236, 111)),
+            NavBarMath.statusBarButtons(1920, barHeight = 111, padding = 14, gap = 14),
+        )
+        // A full-screen app hides the status bar.
+        assertTrue(NavBarMath.statusBarButtons(1920, barHeight = 0, padding = 14, gap = 14).isEmpty())
+        assertTrue(NavBarMath.statusBarButtons(300, barHeight = 111, padding = 14, gap = 14).isEmpty())
+    }
+
+    @Test
     fun `the docked climate bar keeps its strip below the buttons`() {
         fun bottom(apps: Int, reserved: Int = 26) = NavBarMath.usableBottom(720, apps, reserved, barHeight = 48)
         assertEquals(694, bottom(apps = 646)) // Buttons above the strip.
