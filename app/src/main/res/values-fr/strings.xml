@@ -163,7 +163,7 @@
     <string name="settings_speed_scene_desc">Une voiture qui devient fusée quand vous roulez vite. Elle est du côté opposé à la météo.</string>
     <string name="settings_rocket_from">Fusée à partir de (%1$s)</string>
     <string name="settings_speed_alert">Compteur rouge</string>
-    <string name="settings_speed_alert_desc">Tant que vous dépassez cette vitesse, sur l’écran d’accueil</string>
+    <string name="settings_speed_alert_desc">Tant que vous dépassez cette vitesse, sur l’écran d’accueil et dans la barre</string>
     <string name="settings_speed_alert_needs_gps">Nécessite la vitesse du GPS : les capteurs ne font que l’estimer.</string>
     <string name="speed_alert_over">Au-delà de la vitesse choisie</string>
     <string name="settings_ultra_takeoff">Décollage à ultra-vitesse</string>
@@ -387,10 +387,12 @@
     <string name="settings_climate_bar_docked">Barre toujours visible</string>
     <string name="settings_climate_bar_docked_desc">Garde une barre fixée en bas, par-dessus toutes les applis, et les réduit pour ne jamais les masquer</string>
     <string name="settings_bar_views">Contenu de la barre</string>
-    <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer. Elle affiche toujours quelque chose : la clim ou l\'heure. Le lecteur apparaît quand la musique de l\'autoradio démarre et ignore celle d\'un téléphone connecté par CarPlay ou Android Auto</string>
+    <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer. Elle affiche toujours quelque chose : la clim ou l\'heure. Le lecteur apparaît quand la musique de l\'autoradio démarre, et chaque nouveau virage s\'affiche quelques secondes. La musique et les itinéraires d\'un téléphone connecté par CarPlay ou Android Auto ne s\'affichent pas ici</string>
     <string name="settings_bar_climate_buttons">Boutons de la climatisation</string>
     <string name="settings_bar_climate_buttons_desc">Désembuage, A/C, AUTO et recyclage : ceux que la voiture accepte et qui tiennent</string>
     <string name="bar_next_view">Afficher autre chose</string>
+    <string name="bar_route">Prochain virage</string>
+    <string name="bar_route_open">Ouvrir l\'app de navigation</string>
     <string name="climate_waiting">En attente de la voiture…</string>
     <string name="settings_floating_island">Île musicale flottante</string>
     <string name="settings_floating_island_desc">Affiche le lecteur par-dessus les autres apps pendant la lecture. Faites-la glisser pour la déplacer.</string>

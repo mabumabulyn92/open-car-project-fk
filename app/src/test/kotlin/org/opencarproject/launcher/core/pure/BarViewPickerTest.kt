@@ -7,6 +7,8 @@ import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.BarView.CLIMATE
 import org.opencarproject.launcher.core.model.BarView.CLOCK
 import org.opencarproject.launcher.core.model.BarView.PLAYER
+import org.opencarproject.launcher.core.model.BarView.ROUTE
+import org.opencarproject.launcher.core.model.BarView.SPEED
 import org.opencarproject.launcher.core.pure.BarViewPicker.Pick
 
 class BarViewPickerTest {
@@ -31,6 +33,30 @@ class BarViewPickerTest {
         assertEquals(CLOCK, pick(0, climateOn = false).view)
         assertEquals(CLIMATE, pick(10, climateOn = true).view)
         assertEquals(CLOCK, pick(20, climateOn = false).view)
+    }
+
+    @Test
+    fun `a turn and a climate change take each other's place, then the chosen view is back`() {
+        val views = setOf(CLIMATE, ROUTE, SPEED)
+        pick(0, views)
+        picker.next(views, 1_000)
+        picker.next(views, 2_000)
+        assertEquals(SPEED, pick(2_000, views).view)
+        picker.notice(CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS, 10_000)
+        assertEquals(Pick(CLIMATE, 15_000), pick(10_000, views))
+        picker.notice(ROUTE, BarViewPicker.TURN_NOTICE_MS, 12_000)
+        assertEquals(Pick(ROUTE, 20_000), pick(12_000, views))
+        assertEquals(Pick(SPEED, null), pick(20_000, views))
+    }
+
+    @Test
+    fun `the speed gives way without a measurement and is back with the next one`() {
+        val views = setOf(CLIMATE, SPEED)
+        pick(0, views)
+        picker.next(views, 1_000)
+        assertEquals(SPEED, pick(1_000, views).view)
+        assertEquals(CLIMATE, pick(5_000, setOf(CLIMATE)).view)
+        assertEquals(SPEED, pick(9_000, views).view)
     }
 
     @Test

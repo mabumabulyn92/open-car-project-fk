@@ -232,6 +232,9 @@ data class LauncherSettings(
 ) {
     /** The bar docked over every app: it only exists as the climate bar floating over them. */
     val bottomBar: Boolean get() = climateBar && climateBarEverywhere && climateBarDocked
+
+    /** The docked bar can show the speed, which it always measures by GPS. */
+    val barHasSpeed: Boolean get() = bottomBar && BarView.SPEED in barViews
 }
 
 /** Current weather for the dock. */

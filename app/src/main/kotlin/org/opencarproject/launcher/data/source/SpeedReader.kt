@@ -16,8 +16,10 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import org.opencarproject.launcher.core.model.SpeedSource
+import org.opencarproject.launcher.core.pure.FreshSpeed
 import org.opencarproject.launcher.core.pure.SpeedMath
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -26,7 +28,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import kotlin.math.sqrt
 
@@ -101,13 +106,37 @@ object SpeedReader {
         SpeedSource.SENSORS -> sensors(context)
     }
 
+    /** km/h by GPS, for a figure to be read: null as soon as there is no recent fix ([FreshSpeed]). */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun freshKmh(context: Context): Flow<Float?> {
+        val speed = FreshSpeed()
+        return fixSpeeds(context).filterNotNull().transformLatest { kmh ->
+            speed.measured(kmh, SystemClock.elapsedRealtime())
+            emit(speed.at(SystemClock.elapsedRealtime()))
+            delay(FreshSpeed.MAX_AGE_MS)
+            emit(speed.at(SystemClock.elapsedRealtime()))
+        }
+    }
+
     /**
-     * GPS: uses the fix speed; if missing (some receivers or mock locations), computes it
-     * from distance/time between readings. With no signal for a few seconds, it decays to 0.
+     * km/h of each fix: its own; if missing (some receivers or mock locations), computed
+     * from distance/time between readings.
      */
+    private fun fixSpeeds(context: Context): Flow<Float?> = flow {
+        var last: Location? = null
+        GpsFixes.get(context).collect { fix ->
+            val raw = when {
+                fix.hasSpeed() -> fix.speed * 3.6f
+                else -> last?.let { SpeedMath.speedKmh(it.latitude, it.longitude, it.time, fix.latitude, fix.longitude, fix.time) }
+            }
+            last = fix
+            emit(raw)
+        }
+    }
+
+    /** GPS, for the scenes: with no signal for a few seconds, it decays to 0. */
     private fun gps(context: Context): Flow<Float> = callbackFlow {
         trySend(0f)
-        var last: Location? = null
         var smoothed = 0f
         var lastFixAt = 0L
         // No readings (tunnel, or stopped without changing position): speed decays to 0.
@@ -121,13 +150,8 @@ object SpeedReader {
             }
         }
         launch {
-            GpsFixes.get(context).collect { fix ->
+            fixSpeeds(context).collect { raw ->
                 lastFixAt = SystemClock.elapsedRealtime()
-                val raw = when {
-                    fix.hasSpeed() -> fix.speed * 3.6f
-                    else -> last?.let { SpeedMath.speedKmh(it.latitude, it.longitude, it.time, fix.latitude, fix.longitude, fix.time) }
-                }
-                last = fix
                 if (raw != null) {
                     smoothed = SpeedMath.smooth(smoothed, raw, 0.5f)
                     trySend(if (smoothed < 1.5f) 0f else smoothed)

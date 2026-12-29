@@ -163,7 +163,7 @@
     <string name="settings_speed_scene_desc">Um carro que vira foguete quando você anda rápido. Fica do lado oposto ao clima.</string>
     <string name="settings_rocket_from">Foguete a partir de (%1$s)</string>
     <string name="settings_speed_alert">Velocímetro vermelho</string>
-    <string name="settings_speed_alert_desc">Enquanto você estiver acima dessa velocidade, na tela inicial</string>
+    <string name="settings_speed_alert_desc">Enquanto você estiver acima dessa velocidade, na tela inicial e na barra</string>
     <string name="settings_speed_alert_needs_gps">Precisa da velocidade do GPS: os sensores só a estimam.</string>
     <string name="speed_alert_over">Acima da velocidade que você escolheu</string>
     <string name="settings_ultra_takeoff">Decolagem em velocidade ultra</string>
@@ -387,10 +387,12 @@
     <string name="settings_climate_bar_docked">Barra sempre visível</string>
     <string name="settings_climate_bar_docked_desc">Mantém uma barra fixa embaixo, sobre todos os apps, e os reduz para que nunca fiquem cobertos</string>
     <string name="settings_bar_views">O que a barra mostra</string>
-    <string name="settings_bar_views_desc">Toque no meio da barra para trocar. Ela sempre mostra algo: o ar-condicionado ou a hora. O player aparece quando começa a música do próprio som do carro e não mostra a de um celular conectado por CarPlay ou Android Auto</string>
+    <string name="settings_bar_views_desc">Toque no meio da barra para trocar. Ela sempre mostra algo: o ar-condicionado ou a hora. O player aparece quando começa a música do próprio som do carro, e cada nova curva aparece por alguns segundos. A música e as rotas de um celular conectado por CarPlay ou Android Auto não aparecem aqui</string>
     <string name="settings_bar_climate_buttons">Botões do ar-condicionado</string>
     <string name="settings_bar_climate_buttons_desc">Desembaçadores, A/C, AUTO e recirculação: os que o carro aceita e que cabem</string>
     <string name="bar_next_view">Mostrar outra coisa</string>
+    <string name="bar_route">Próxima curva</string>
+    <string name="bar_route_open">Abrir o app de navegação</string>
     <string name="climate_waiting">Aguardando o carro…</string>
     <string name="settings_floating_island">Ilha de música flutuante</string>
     <string name="settings_floating_island_desc">Mostra o player sobre outros apps enquanto toca música. Arraste para mover.</string>

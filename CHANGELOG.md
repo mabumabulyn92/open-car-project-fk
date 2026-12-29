@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Next turn in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. While a navigation app
+  guides on the stereo, each new turn shows for 8 seconds with its arrow, distance and street; tap the middle of the
+  bar to keep it there, and the arrow to open the navigation. It can't show a route running inside CarPlay / Android Auto
+- **Speed in the always-visible bar:** measured by GPS, large and over any app; red while you are above the speed you
+  chose, if **Red speedometer** is on. Without a recent GPS signal it goes away instead of showing an old speed
+
 ## [0.43.0] - 2026-12-29
 
 ### Added
