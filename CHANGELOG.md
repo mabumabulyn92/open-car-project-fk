@@ -6,11 +6,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-29
+
 ### Added
 
 - **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
   hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
   is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
+
+### Screenshots
+
+**Air conditioning buttons in the always-visible bar:** over any app; what the car says is on lights up.
+
+![Bottom bar over another app with the front defogger, rear defogger and A/C buttons lit, and AUTO and recirculation off](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.42.0/bar-climate-buttons.png)
+
+With the air conditioning off, and in a car that only accepts two of them.
+
+![The bar with the air conditioning off and its five buttons, and another with only the rear defogger and AUTO](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.42.0/bar-climate-states.png)
+
+Turn them on in Settings > Bars.
+
+![Air conditioning buttons switch below what the always-visible bar shows](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.42.0/setting.png)
 
 ## [0.41.0] - 2026-12-29
 
@@ -1274,7 +1290,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.41.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.42.0...develop
+[0.42.0]: https://github.com/maldos23/open-car-project/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/maldos23/open-car-project/compare/v0.40.0...v0.41.0
 [0.40.0]: https://github.com/maldos23/open-car-project/compare/v0.39.0...v0.40.0
 [0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.39.0
