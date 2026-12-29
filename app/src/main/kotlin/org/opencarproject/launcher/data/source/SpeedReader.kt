@@ -14,6 +14,7 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import org.opencarproject.launcher.core.model.SpeedSource
 import org.opencarproject.launcher.core.pure.SpeedMath
 import kotlinx.coroutines.CoroutineScope
@@ -49,6 +50,7 @@ internal fun locationListener(onFix: (Location) -> Unit): LocationListener = obj
  */
 internal object GpsFixes {
     private const val MAX_FIX_AGE_NANOS = 10_000_000_000L
+    private const val GPS_RETRY_MS = 10_000L
 
     private var shared: SharedFlow<Location>? = null
 
@@ -73,7 +75,15 @@ internal object GpsFixes {
             if (now - fix.elapsedRealtimeNanos !in 0..MAX_FIX_AGE_NANOS) fix.elapsedRealtimeNanos = now
             trySend(fix)
         }
-        runCatching { manager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, listener, Looper.getMainLooper()) }
+        // Right after boot the GPS may not be there yet: giving up would leave every reader waiting forever.
+        launch {
+            while (true) {
+                val asked = runCatching { manager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, listener, Looper.getMainLooper()) }
+                if (asked.isSuccess) break
+                Log.w("OCP.Gps", "no GPS updates, trying again", asked.exceptionOrNull())
+                delay(GPS_RETRY_MS)
+            }
+        }
         awaitClose { manager.removeUpdates(listener) }
     }
 }

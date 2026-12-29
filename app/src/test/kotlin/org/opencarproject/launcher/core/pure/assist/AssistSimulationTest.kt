@@ -41,7 +41,7 @@ class AssistSimulationTest {
     fun aRoughRoadIsNotFullOfBumps() {
         var learned = 0
         for (seed in seeds) {
-            val sim = DriveSimulator(listOf(Stretch(5000f)), vibration = 1.2f, seed = seed)
+            val sim = DriveSimulator(listOf(Stretch(5000f)), roughness = RidingCar.COBBLES, seed = seed)
             val engine = engine()
             sim.drive(engine) { 40f }
             learned += engine.memory.places.size

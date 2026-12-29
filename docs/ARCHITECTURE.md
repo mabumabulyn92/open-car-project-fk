@@ -40,7 +40,7 @@ directly by composables; that is a deliberate simplification over a full reposit
 |---|---|---|
 | `core.model` | Persisted/shared DTOs and enums | `Models.kt` (`PlacedItem`, `LayoutDefinition`, `LauncherSettings`), `Enums.kt` |
 | `core.pure` | Pure Kotlin logic, fully unit-tested | `GridMath`, `JsonLayoutCodec`, `AccentPalette`, `SpeedMath`, `SpeedUnits`, `Temperature`, `WeatherCodes`, `NetworkLabels`, `VibrantColor`, `TextSearch` |
-| `core.pure.assist` | Driver assists: what to warn about and when, one detector each | `AssistEngine` (priority, one alert at a time), `RoadMemory` (learned bumps and curves), `JoltDetector`, `CurveLearner`, `RoadAheadDetectors`, `SpeedLimitDetector`, `HeadlightsDetector`, `BreakDetector` |
+| `core.pure.assist` | Driver assists: what to warn about and when, one detector each | `AssistEngine` (priority, one alert at a time), `RoadMemory` (learned bumps and curves), `JoltDetector` (bumps, in the bands of the body and the wheels), `CurveLearner`, `RoadAheadDetectors`, `SpeedLimitDetector`, `HeadlightsDetector`, `BreakDetector` |
 | `core.ui.theme` | Material 3 theme, accent colors | `Theme.kt`, `Dimens.kt` |
 | `domain.repository` | Contracts | `LayoutRepository`, `SettingsRepository`, `CatalogRepository`, `WidgetHostGateway` |
 | `domain.usecase` | One operation per class | `AddItem`, `MoveItem`, `ResizeItem`, `ChangeGridSize`, `UpdateSettings`, … |
@@ -113,6 +113,6 @@ outside an item's lambda.
 | Speed always 0 | `data/source/SpeedReader.kt` |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |
-| Driver assists silent | Needs location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |
+| Driver assists silent | **Status** in Settings → Car says what they receive (GPS, sensor rate, learned places) and why the last place was silent. They need location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |
 | Navigation bar missing or misplaced | `presentation/navbar/NavBarWindow.kt` (`measure`), `core/pure/NavBarMath.kt`; needs the accessibility service |
 | Theme/colors | `core/ui/theme/Theme.kt`, `core/pure/AccentPalette.kt` |

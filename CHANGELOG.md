@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Status of the driver assists (Settings → Car):** what they are receiving right now (GPS, motion sensor,
+  turns), how many places they have learned and how many are ready to warn, and why the last place was silent
+- **Always announce learned places (off by default):** warns before every learned bump, even if you are
+  already slowing down, and before curves above a comfortable speed
+
+### Fixed
+
+- **Speed bumps:** wide ones and those crossed slowly are now felt. Each shake is compared with how the road
+  was already moving the car, so cobblestones are no longer taken for bumps
+- **Driver assists that didn't start:** they try again while Home is in front, and so does the GPS when it
+  isn't ready after the car starts
+
 ## [0.39.0] - 2026-12-27
 
 Published together with 0.34.0 to 0.38.0, which have no download of their own. New since 0.33.0:

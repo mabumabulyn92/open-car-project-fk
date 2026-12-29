@@ -165,6 +165,8 @@ data class LauncherSettings(
     val assistSpeedLimitKmh: Int = 110,
     /** Short tone with each driver assist alert. */
     val assistSound: Boolean = true,
+    /** Announces every learned bump, and every curve above its comfortable speed, even if the driver is slowing down. */
+    val assistAlways: Boolean = false,
     /** Full-screen animation when the car turns on (needs "display over other apps"). */
     val startupAnimation: StartupAnimation = StartupAnimation.OFF,
     /** When the car starts, lowers the volume to [wakeVolumePercent] if it was left louder. */
