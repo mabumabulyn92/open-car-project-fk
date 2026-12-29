@@ -106,6 +106,8 @@ enum class BarView {
     /** Air mode and fan of the air conditioning. */
     CLIMATE,
     CLOCK,
+    /** The head unit's own music, not a connected phone's. */
+    PLAYER,
 }
 
 /** App menu type. */

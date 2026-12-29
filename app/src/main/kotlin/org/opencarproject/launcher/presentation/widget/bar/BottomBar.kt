@@ -8,9 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -25,11 +23,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.ClimateState
@@ -38,11 +40,16 @@ import org.opencarproject.launcher.core.model.ClimateTemp
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.pure.BarViewPicker
 import org.opencarproject.launcher.data.source.ClimateSource
+import org.opencarproject.launcher.data.source.MediaSessionSource
+import org.opencarproject.launcher.data.source.NowPlaying
 import org.opencarproject.launcher.presentation.common.VehicleIndicators
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
 import org.opencarproject.launcher.presentation.widget.TempWithBars
 
 private const val FADE_MS = 200
+
+/** Room for the temperature and both tell-tales at the left edge. */
+private val EDGE_WIDTH = 220.dp
 
 /**
  * The strip docked at the bottom of the screen by [ClimateOverlay], laid out like a modern car's:
@@ -57,6 +64,11 @@ fun BottomBar(settings: LauncherSettings) {
         ClimateSource.start(context)
         started = true
         onDispose { ClimateSource.stop() }
+    }
+    val hasPlayer = BarView.PLAYER in settings.barViews
+    DisposableEffect(context, hasPlayer) {
+        if (hasPlayer) MediaSessionSource.start(context)
+        onDispose { if (hasPlayer) MediaSessionSource.stop() }
     }
     Box(Modifier.fillMaxSize().background(Color.Black).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
         // Only then is it known whether the car reports its climate: nothing false shows meanwhile.
@@ -74,6 +86,12 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
     }
     fun pick() = picker.pick(signals.views, signals.climate.power, SystemClock.elapsedRealtime())
     var view by remember { mutableStateOf(pick().view) }
+    val playing = signals.track?.isPlaying == true
+    LaunchedEffect(playing) {
+        val now = SystemClock.elapsedRealtime()
+        if (playing) picker.musicStarted(now) else picker.musicStopped(now)
+        events++
+    }
     LaunchedEffect(signals.views, signals.climate.power, events) {
         while (true) {
             val pick = pick()
@@ -85,19 +103,21 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
     Box(
         Modifier
             .matchParentSize()
-            // Sees every touch before the buttons do, and leaves it to them.
+            // Sees every touch before the buttons do, and leaves it to them unless they have just appeared.
             .pointerInput(picker) {
                 awaitPointerEventScope {
                     while (true) {
-                        awaitPointerEvent(PointerEventPass.Initial)
-                        picker.touched(SystemClock.elapsedRealtime())
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val now = SystemClock.elapsedRealtime()
+                        picker.touched(now)
+                        if (picker.justChanged(now)) event.changes.forEach { it.consume() }
                     }
                 }
             },
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            Modifier.fillMaxHeight().fillMaxWidth(0.5f).clickable(
+            Modifier.centre().clickable(
                 interactionSource = null,
                 indication = null,
                 enabled = signals.views.size > 1,
@@ -113,6 +133,7 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
                     when (it) {
                         BarView.CLIMATE -> ClimateView(signals.climate)
                         BarView.CLOCK -> ClockView(settings.timeFormat)
+                        BarView.PLAYER -> signals.track?.let { track -> PlayerView(track) }
                     }
                 }
             }
@@ -125,12 +146,21 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
     }
 }
 
+/** Half of the bar; less on a narrow one, so it never runs into the temperature and both tell-tales. */
+private fun Modifier.centre() = layout { measurable, constraints ->
+    val width = minOf(constraints.maxWidth / 2, constraints.maxWidth - 2 * EDGE_WIDTH.roundToPx()).coerceAtLeast(0)
+    val content = measurable.measure(Constraints.fixed(width, constraints.maxHeight))
+    layout(width, content.height) { content.place(0, 0) }
+}
+
 /** What the car and the apps say now, as far as the chosen views need it. */
 private class BarSignals(
     /** Last reading of the climate; [OFF] before the first one. */
     val climate: ClimateState,
     /** This head unit has a climate service. */
     val hasClimate: Boolean,
+    /** Live track of the head unit's own music; null while the player isn't chosen. */
+    val track: NowPlaying?,
     /** Chosen views with something to show. */
     val views: Set<BarView>,
 )
@@ -142,10 +172,15 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
     val reading = (status as? ClimateStatus.Ready)?.state
     var climate by remember { mutableStateOf(reading) }
     val hasClimate = status != ClimateStatus.Unavailable
+    val track by remember {
+        // Players report every position: only what the view shows counts.
+        MediaSessionSource.ownPlaying.map { t -> t?.takeIf { it.title.isNotBlank() } }.distinctUntilChanged(::looksTheSame)
+    }.collectAsStateWithLifecycle(null)
     val views = BarViewPicker.showable(settings.barViews) {
         when (it) {
             BarView.CLIMATE -> hasClimate
             BarView.CLOCK -> true
+            BarView.PLAYER -> track != null
         }
     }
     LaunchedEffect(reading) {
@@ -154,7 +189,7 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         climate = reading ?: return@LaunchedEffect
         if (previous != null && previous != reading && BarView.CLIMATE in views) onNotice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
     }
-    return BarSignals(climate ?: OFF, hasClimate, views)
+    return BarSignals(climate ?: OFF, hasClimate, track, views)
 }
 
 /** What the bar shows before the car has reported any climate state. */

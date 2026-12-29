@@ -55,6 +55,7 @@ object PhoneLinkSource {
         if (systemProperty("sys.qf.carplay.connect") == "true") link.value = PhoneLink(connected = true)
         scope.launch {
             link.distinctUntilChangedBy { it.connected }.collectLatest { current ->
+                MediaSessionSource.onPhoneLink(current.connected)
                 // Without root adb the receiver can't be embedded: it keeps its own full screen.
                 _projecting.value = current.connected && withContext(Dispatchers.IO) { RootAdb.available(app) }
                 // Connected from the receiver's full screen: Home comes forward and takes it in.

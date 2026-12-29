@@ -6,6 +6,29 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-29
+
+### Added
+
+- **Player in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. It comes up by itself
+  when the stereo's own music starts, also below CarPlay / Android Auto, with the cover, the title and large buttons,
+  and gives way 15 seconds after a pause. The music of the connected phone doesn't bring it up. The floating music
+  island and the one in the dock don't repeat the same track
+
+### Screenshots
+
+**Player in the always-visible bar:** the stereo's own music, over any app.
+
+![Bottom bar with the cover, the title and the controls of the music, over another app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.41.0/bar-player.png)
+
+With a long title and the headlights and reverse gear on, and paused.
+
+![The player in the bar with a long title next to both indicators, and paused](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.41.0/bar-player-states.png)
+
+Choose it in Settings > Bars.
+
+![Always-visible bar setting with a switch for the time and one for the player](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.41.0/setting.png)
+
 ## [0.40.0] - 2026-12-29
 
 ### Added
@@ -1245,7 +1268,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.40.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.41.0...develop
+[0.41.0]: https://github.com/maldos23/open-car-project/compare/v0.40.0...v0.41.0
 [0.40.0]: https://github.com/maldos23/open-car-project/compare/v0.39.0...v0.40.0
 [0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.39.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0

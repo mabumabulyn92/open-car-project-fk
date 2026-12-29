@@ -381,7 +381,7 @@
     <string name="settings_climate_bar_docked">常驻底栏</string>
     <string name="settings_climate_bar_docked_desc">在所有应用上方固定显示底栏，并缩小应用以免遮挡</string>
     <string name="settings_bar_views">底栏显示的内容</string>
-    <string name="settings_bar_views_desc">点按底栏中间可切换。始终会显示内容：空调或时间</string>
+    <string name="settings_bar_views_desc">点按底栏中间可切换。始终会显示内容：空调或时间。车机自身开始播放音乐时会自动显示播放器，不显示通过 CarPlay 或 Android Auto 连接的手机的音乐</string>
     <string name="bar_next_view">显示其他内容</string>
     <string name="climate_waiting">等待车辆数据…</string>
     <string name="settings_floating_island">悬浮音乐岛</string>
