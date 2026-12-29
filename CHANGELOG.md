@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Less work while nobody uses the screen:** the decorative animations of the home screen (weather, player colors,
+  gradient background, assistant button) stop after 30 seconds without touching it and with no music playing, and go on
+  at the next touch. They redrew the whole screen all the time. With **Smooth animations** on they never stop
+
 ### Fixed
 
 - **Player in the always-visible bar:** a change in the air conditioning no longer takes its place: the player stays, and

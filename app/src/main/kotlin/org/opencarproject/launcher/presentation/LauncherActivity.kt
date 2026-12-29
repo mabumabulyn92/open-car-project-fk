@@ -1,5 +1,6 @@
 package org.opencarproject.launcher.presentation
 
+import org.opencarproject.launcher.presentation.common.wakeAmbientClock
 import org.opencarproject.launcher.presentation.update.UpdateNotifier
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -206,6 +207,16 @@ class LauncherActivity : ComponentActivity() {
             delay(2_000)
             LauncherNotificationListener.ensureBound(this@LauncherActivity)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        wakeAmbientClock()
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        wakeAmbientClock()
     }
 
     override fun onStop() {
