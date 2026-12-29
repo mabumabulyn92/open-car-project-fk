@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
   turns), how many places they have learned and how many are ready to warn, and why the last place was silent
 - **Always announce learned places (off by default):** warns before every learned bump, even if you are
   already slowing down, and before curves above a comfortable speed
+- **Player in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. It comes up by itself
+  when the stereo's own music starts, also below CarPlay / Android Auto, with the cover, the title and large buttons,
+  and gives way 15 seconds after a pause. The music of the connected phone doesn't bring it up. The floating music
+  island and the one in the dock don't repeat the same track
 
 ### Fixed
 
