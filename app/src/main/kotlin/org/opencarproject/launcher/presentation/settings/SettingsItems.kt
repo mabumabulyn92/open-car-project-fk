@@ -39,6 +39,7 @@ import org.opencarproject.launcher.core.model.AppLanguage
 import org.opencarproject.launcher.core.model.AppMenuStyle
 import org.opencarproject.launcher.core.model.AssistantStyle
 import org.opencarproject.launcher.core.model.BackgroundStyle
+import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.DockElement
 import org.opencarproject.launcher.core.model.DockIconSize
 import org.opencarproject.launcher.core.model.GlowColor
@@ -257,7 +258,7 @@ internal fun settingItems(
 ): List<SettingItem> = SettingItems().apply {
     category(SettingsCategory.APPEARANCE) { appearance(settings, device, actions) }
     category(SettingsCategory.HOME) { home(settings, grid, gridError, actions) }
-    category(SettingsCategory.BARS) { bars(settings, actions, work) }
+    category(SettingsCategory.BARS) { bars(settings, nativeAcPopup, actions, work) }
     category(SettingsCategory.SPEED) { speed(settings, actions) }
     category(SettingsCategory.CAR) { car(settings, device, nativeAcPopup, actions, work) }
     category(SettingsCategory.MEDIA) { media(settings, device, nativeAcPopup, actions) }
@@ -363,11 +364,11 @@ private fun SettingItems.home(settings: LauncherSettings, grid: GridSpec, gridEr
     }
 }
 
-private fun SettingItems.bars(settings: LauncherSettings, actions: SettingsActions, work: SettingsWork) {
+private fun SettingItems.bars(settings: LauncherSettings, nativeAcPopup: Boolean?, actions: SettingsActions, work: SettingsWork) {
     val onChange = actions.onChange
     group {
         item(R.string.settings_show, about = listOf(R.string.settings_show_desc), options = DOCK_ELEMENT_LABELS.map { it.second }) {
-            BarElements(settings.hiddenElements, actions.onElementVisibilityChange)
+            SwitchGrid(stringResource(R.string.settings_show), stringResource(R.string.settings_show_desc), DOCK_ELEMENT_LABELS, { it !in settings.hiddenElements }, actions.onElementVisibilityChange)
         }
         choice(
             R.string.settings_dock_icon_size,
@@ -415,6 +416,30 @@ private fun SettingItems.bars(settings: LauncherSettings, actions: SettingsActio
             parent = R.string.settings_assistant_style,
             visible = DockElement.ASSISTANT !in settings.hiddenElements && settings.assistantStyle != AssistantStyle.SPARKLES,
         ) { v -> onChange { it.copy(assistantGlow = v) } }
+    }
+    group {
+        switch(
+            R.string.settings_climate_bar_docked, R.string.settings_climate_bar_docked_desc, settings.bottomBar,
+            below = { OverlayPermission(settings.bottomBar) },
+        ) { v ->
+            // It is the climate bar, over every app: on, it brings those options with it.
+            onChange { if (v) it.copy(climateBar = true, climateBarEverywhere = true, climateBarDocked = true) else it.copy(climateBarDocked = false) }
+        }
+        val views = BAR_VIEW_LABELS.filter { (view) -> view != BarView.CLIMATE || nativeAcPopup != null }
+        // With a single one there is nothing to choose.
+        if (views.size > 1) {
+            item(
+                R.string.settings_bar_views,
+                about = listOf(R.string.settings_bar_views_desc),
+                options = views.map { it.second },
+                parent = R.string.settings_climate_bar_docked,
+                visible = settings.bottomBar,
+            ) {
+                SwitchGrid(stringResource(R.string.settings_bar_views), stringResource(R.string.settings_bar_views_desc), views, { it in settings.barViews }) { view, on ->
+                    onChange { it.copy(barViews = if (on) it.barViews + view else it.barViews - view) }
+                }
+            }
+        }
     }
     group { navigationBar(settings, onChange, work) }
 }
@@ -549,18 +574,12 @@ private fun SettingItems.car(settings: LauncherSettings, device: SettingsDevice,
     if (nativeAcPopup != null) {
         group(R.string.settings_climate) {
             switch(R.string.settings_climate_bar, R.string.settings_climate_bar_desc, settings.climateBar) { v -> onChange { it.copy(climateBar = v) } }
-            val everywhere = settings.climateBar && settings.climateBarEverywhere
             switch(
                 R.string.settings_climate_bar_everywhere, R.string.settings_climate_bar_everywhere_desc, settings.climateBarEverywhere,
                 parent = R.string.settings_climate_bar,
                 visible = settings.climateBar,
-                below = { OverlayPermission(everywhere) },
+                below = { OverlayPermission(settings.climateBar && settings.climateBarEverywhere) },
             ) { v -> onChange { it.copy(climateBarEverywhere = v) } }
-            switch(
-                R.string.settings_climate_bar_docked, R.string.settings_climate_bar_docked_desc, settings.climateBarDocked,
-                parent = R.string.settings_climate_bar_everywhere,
-                visible = everywhere,
-            ) { v -> onChange { it.copy(climateBarDocked = v) } }
             // The value lives in the head unit (its CAN app); this switch only asks it to change.
             switch(R.string.settings_climate_native_popup, R.string.settings_climate_native_popup_desc, nativeAcPopup, onChange = actions.onNativeAcPopupChange)
         }
@@ -707,6 +726,12 @@ private val SIDES = listOf(
     WeatherPosition.LEFT to R.string.position_left,
     WeatherPosition.CENTER to R.string.position_center,
     WeatherPosition.RIGHT to R.string.position_right,
+)
+
+/** What the docked bottom bar can show. */
+internal val BAR_VIEW_LABELS = listOf(
+    BarView.CLIMATE to R.string.settings_climate,
+    BarView.CLOCK to R.string.element_clock,
 )
 
 /** Items that can be hidden from the bars, in the order they appear. */

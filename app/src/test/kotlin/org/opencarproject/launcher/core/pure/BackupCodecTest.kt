@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.Cell
 import org.opencarproject.launcher.core.model.DockElement
 import org.opencarproject.launcher.core.model.GridSpec
@@ -23,6 +24,7 @@ class BackupCodecTest {
         uiScale = 1.1f,
         reverseOverlay = true,
         reverseCameraId = "3",
+        barViews = setOf(BarView.CLOCK),
     )
     private val backup = Backup(LayoutDefinition.DEFAULT.copy(removedWidgetIds = listOf(7)), settings, "1.2.3", "Maker Unit", 1_000L)
 
@@ -48,10 +50,11 @@ class BackupCodecTest {
     @Test
     fun `a value from another version only loses that setting`() {
         val text = BackupCodec.encode(backup).replace("\"DARK\"", "\"SEPIA\"").replace("\"uiScale\": 1.1", "\"uiScale\": \"big\", \"futureSetting\": [1]")
+            .replace("\"CLOCK\"", "\"LYRICS\"")
         val read = read(text).settings
         assertEquals(ThemeMode.SYSTEM, read.themeMode)
         assertEquals(1f, read.uiScale)
-        assertEquals(settings.copy(themeMode = ThemeMode.SYSTEM, uiScale = 1f), read)
+        assertEquals(settings.copy(themeMode = ThemeMode.SYSTEM, uiScale = 1f, barViews = setOf(BarView.CLIMATE)), read)
     }
 
     @Test

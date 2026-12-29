@@ -384,8 +384,11 @@
     <string name="settings_climate_bar_desc">Mostra a temperatura e a ventilação na parte de baixo da tela inicial por alguns segundos quando mudam</string>
     <string name="settings_climate_bar_everywhere">Sobre todos os apps</string>
     <string name="settings_climate_bar_everywhere_desc">Também mostra a barra sobre outros apps, como um mapa. Precisa de \"sobrepor a outros apps\"</string>
-    <string name="settings_climate_bar_docked">Sempre visível</string>
-    <string name="settings_climate_bar_docked_desc">Mantém a barra fixa embaixo e reduz os apps para que nunca fiquem cobertos</string>
+    <string name="settings_climate_bar_docked">Barra sempre visível</string>
+    <string name="settings_climate_bar_docked_desc">Mantém uma barra fixa embaixo, sobre todos os apps, e os reduz para que nunca fiquem cobertos</string>
+    <string name="settings_bar_views">O que a barra mostra</string>
+    <string name="settings_bar_views_desc">Toque no meio da barra para trocar. Ela sempre mostra algo: o ar-condicionado ou a hora</string>
+    <string name="bar_next_view">Mostrar outra coisa</string>
     <string name="climate_waiting">Aguardando o carro…</string>
     <string name="settings_floating_island">Ilha de música flutuante</string>
     <string name="settings_floating_island_desc">Mostra o player sobre outros apps enquanto toca música. Arraste para mover.</string>

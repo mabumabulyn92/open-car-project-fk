@@ -384,8 +384,11 @@
     <string name="settings_climate_bar_desc">Affiche la température et la ventilation en bas de l\'écran d\'accueil quelques secondes quand la clim change</string>
     <string name="settings_climate_bar_everywhere">Sur toutes les applis</string>
     <string name="settings_climate_bar_everywhere_desc">Affiche aussi la barre par-dessus les autres applis, comme une carte. Nécessite \"superposition sur d\'autres applis\"</string>
-    <string name="settings_climate_bar_docked">Toujours visible</string>
-    <string name="settings_climate_bar_docked_desc">Garde la barre fixée en bas et réduit les applis pour ne jamais les masquer</string>
+    <string name="settings_climate_bar_docked">Barre toujours visible</string>
+    <string name="settings_climate_bar_docked_desc">Garde une barre fixée en bas, par-dessus toutes les applis, et les réduit pour ne jamais les masquer</string>
+    <string name="settings_bar_views">Contenu de la barre</string>
+    <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer. Elle affiche toujours quelque chose : la clim ou l\'heure</string>
+    <string name="bar_next_view">Afficher autre chose</string>
     <string name="climate_waiting">En attente de la voiture…</string>
     <string name="settings_floating_island">Île musicale flottante</string>
     <string name="settings_floating_island_desc">Affiche le lecteur par-dessus les autres apps pendant la lecture. Faites-la glisser pour la déplacer.</string>
