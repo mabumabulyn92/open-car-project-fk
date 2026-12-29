@@ -388,6 +388,8 @@
     <string name="settings_climate_bar_docked_desc">Mantém uma barra fixa embaixo, sobre todos os apps, e os reduz para que nunca fiquem cobertos</string>
     <string name="settings_bar_views">O que a barra mostra</string>
     <string name="settings_bar_views_desc">Toque no meio da barra para trocar. Ela sempre mostra algo: o ar-condicionado ou a hora. O player aparece quando começa a música do próprio som do carro e não mostra a de um celular conectado por CarPlay ou Android Auto</string>
+    <string name="settings_bar_climate_buttons">Botões do ar-condicionado</string>
+    <string name="settings_bar_climate_buttons_desc">Desembaçadores, A/C, AUTO e recirculação: os que o carro aceita e que cabem</string>
     <string name="bar_next_view">Mostrar outra coisa</string>
     <string name="climate_waiting">Aguardando o carro…</string>
     <string name="settings_floating_island">Ilha de música flutuante</string>

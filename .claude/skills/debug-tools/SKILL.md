@@ -47,6 +47,10 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ez everywhere true --ez docked true   # docked bar, apps resized
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ei temp 23 --es air front   # face|feet|front, --ez off true
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ez unavailable true   # again a unit without CAN
+# the climate buttons: what the car accepts (all, or SettingType names such as "Ac,Auto"); the fake car answers each press
+# after 300 ms (--ei answerMs N; -1 = never) and logs it (logcat -s FakeCar). Send it with the bar already up
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barClimateButtons=true"
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ei temp 21 --es commands all
 # what the docked bar can show, by BarView name (default CLIMATE); a tap on its centre goes to the next
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK+PLAYER"
 # a phone connected by CarPlay / Android Auto, as ZLink announces it (DISCONNECT ends it); the phone's screen in Home also needs root adb
