@@ -37,7 +37,7 @@ import org.opencarproject.launcher.presentation.widget.label
 
 /** Kept for the state, which is also the free part to tap for the next view. */
 private val STATE_WIDTH = 120.dp
-private val BUTTON_WIDTH = 60.dp
+internal val BUTTON_WIDTH = 60.dp
 
 /**
  * [ClimateView] and, at the right, a button for each of [commands] that fits, whether the climate is on

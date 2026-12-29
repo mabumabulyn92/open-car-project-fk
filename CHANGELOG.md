@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Weather in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. The temperature outside
+  over any app, from the weather service and not from the car's own thermometer, and rain, snow or possible ice in the
+  next 3 hours: each warning also comes up by itself once, for 8 seconds. When the last weather report is more than
+  45 minutes old it goes away instead of showing old weather. So that Android allows the location over other apps, the
+  location service and its fixed notification run while this view is chosen, even with every driver assist off
+- **Volume in the always-visible bar:** the level, with − and + at hand. It follows the knob and the steering wheel, and
+  while it shows, the launcher's floating volume indicator doesn't repeat it
+
+### Changed
+
+- **Location service notification:** it now says what the location is used for: the speed, the road or the weather
+
 ## [0.44.0] - 2026-12-29
 
 ### Added

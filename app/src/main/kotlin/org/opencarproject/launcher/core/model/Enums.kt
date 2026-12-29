@@ -112,6 +112,10 @@ enum class BarView {
     ROUTE,
     /** Measured by GPS. */
     SPEED,
+    /** Outside, from the forecast, with its rain and ice warnings. */
+    WEATHER,
+    /** Of the music, with − and +. */
+    VOLUME,
 }
 
 /** App menu type. */

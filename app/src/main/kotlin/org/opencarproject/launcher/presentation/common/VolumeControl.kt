@@ -2,11 +2,6 @@ package org.opencarproject.launcher.presentation.common
 
 import org.opencarproject.launcher.R
 import androidx.compose.ui.res.stringResource
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
-import android.media.AudioManager
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.spring
@@ -54,13 +49,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import androidx.core.content.ContextCompat
 import kotlinx.coroutines.delay
-import org.opencarproject.launcher.data.source.StereoVolume
+import org.opencarproject.launcher.data.source.MusicVolume
 import kotlin.math.roundToInt
-
-/** `VOLUME_CHANGED_ACTION` is a hidden SDK constant, but the broadcast is receivable. */
-private const val ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
 
 /** The floating control closes itself after this long without being touched. */
 private const val AUTO_HIDE_MS = 4_000L
@@ -73,32 +64,22 @@ private const val AUTO_HIDE_MS = 4_000L
 @Composable
 fun VolumeButton(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val audio = remember { context.getSystemService(AudioManager::class.java) }
-    val stereo = remember { StereoVolume.get() != null }
-    val max = remember { if (stereo) StereoVolume.MAX else audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) }
-    fun read() = if (stereo) StereoVolume.get() ?: 0 else audio.getStreamVolume(AudioManager.STREAM_MUSIC)
+    val volume = remember { MusicVolume(context) }
+    val max = volume.max
+    fun read() = volume.get() ?: 0
     var level by remember { mutableIntStateOf(read()) }
     // Last level before muting, to restore it when unmuting.
     var beforeMute by remember { mutableIntStateOf(max / 2) }
     val popup = remember { MutableTransitionState(false) }
     var lastTouch by remember { mutableStateOf(0L) }
 
-    DisposableEffect(audio) {
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, intent: Intent) {
-                level = read()
-            }
-        }
-        // The stereo's broadcast comes from its firmware app, so that receiver must be exported.
-        if (stereo) ContextCompat.registerReceiver(context, receiver, IntentFilter(StereoVolume.ACTION_CHANGED), ContextCompat.RECEIVER_EXPORTED)
-        else ContextCompat.registerReceiver(context, receiver, IntentFilter(ACTION_VOLUME_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED)
-        onDispose { context.unregisterReceiver(receiver) }
+    DisposableEffect(volume) {
+        val stop = volume.listen { level = read() }
+        onDispose { stop() }
     }
 
     fun setLevel(value: Int) {
-        val clamped = value.coerceIn(0, max)
-        // No FLAG_SHOW_UI: our own control replaces the system panel.
-        if (stereo) StereoVolume.set(clamped) else runCatching { audio.setStreamVolume(AudioManager.STREAM_MUSIC, clamped, 0) }
+        volume.set(value)
         level = read()
         lastTouch = System.currentTimeMillis()
     }
@@ -192,7 +173,7 @@ fun VolumeButton(modifier: Modifier = Modifier) {
     }
 }
 
-private fun volumeIcon(percent: Int): ImageVector = when {
+internal fun volumeIcon(percent: Int): ImageVector = when {
     percent == 0 -> Icons.Rounded.VolumeOff
     percent < 50 -> Icons.Rounded.VolumeDown
     else -> Icons.Rounded.VolumeUp

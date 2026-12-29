@@ -133,8 +133,8 @@ object DriverAssists {
         runCatching { app.startService(Intent(app, AssistService::class.java)) }.onFailure { Log.w(TAG, "service not started", it) }
     }
 
-    /** The speed in the docked bar has the same need: Android gives no GPS to an app that is only an overlay. */
-    private val LauncherSettings.needsGps get() = driverAssists.isNotEmpty() || barHasSpeed
+    /** The speed and the weather in the docked bar have the same need: Android gives no location to an app that is only an overlay. */
+    private val LauncherSettings.needsGps get() = driverAssists.isNotEmpty() || barUsesLocation
 
     /** From [AssistService], once it is in the foreground. */
     internal fun start(app: Context) {

@@ -387,7 +387,7 @@
     <string name="settings_climate_bar_docked">Barra sempre visível</string>
     <string name="settings_climate_bar_docked_desc">Mantém uma barra fixa embaixo, sobre todos os apps, e os reduz para que nunca fiquem cobertos</string>
     <string name="settings_bar_views">O que a barra mostra</string>
-    <string name="settings_bar_views_desc">Toque no meio da barra para trocar. Ela sempre mostra algo: o ar-condicionado ou a hora. O player aparece quando começa a música do próprio som do carro, e cada nova curva aparece por alguns segundos. A música e as rotas de um celular conectado por CarPlay ou Android Auto não aparecem aqui</string>
+    <string name="settings_bar_views_desc">Toque no meio da barra para trocar; sem outra coisa, ela mostra o ar-condicionado ou a hora. A música do próprio som do carro aparece quando começa, e cada nova curva ou aviso de chuva, neve ou possível gelo, por alguns segundos; a falta de aviso não significa que a pista está livre. A velocidade e o clima usam a localização. A música e as rotas de um celular conectado por CarPlay ou Android Auto não aparecem aqui</string>
     <string name="settings_bar_climate_buttons">Botões do ar-condicionado</string>
     <string name="settings_bar_climate_buttons_desc">Desembaçadores, A/C, AUTO e recirculação: os que o carro aceita e que cabem</string>
     <string name="bar_next_view">Mostrar outra coisa</string>
@@ -590,7 +590,7 @@
     <string name="assist_status_warned">Último local: avisou</string>
     <string name="assist_status_in_time">Último local: sem aviso, você ia devagar ou freou a tempo</string>
     <string name="assist_status_learning">Último local: ainda aprendendo</string>
-    <string name="assist_running">Atento à velocidade e à via. Tudo fica neste aparelho</string>
+    <string name="assist_running">Usa a localização para a velocidade, a via ou o clima</string>
     <string name="assist_curve_left">Curva à esquerda</string>
     <string name="assist_curve_right">Curva à direita</string>
     <string name="assist_curve_detail">Reduza para %1$s</string>

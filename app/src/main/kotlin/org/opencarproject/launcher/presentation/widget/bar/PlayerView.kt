@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.util.appIcon
@@ -82,8 +83,8 @@ internal fun PlayerView(track: NowPlaying) {
 
 /** As tall as the bar and wider than tall: easy to hit while driving. */
 @Composable
-private fun ControlButton(icon: ImageVector, description: Int, onClick: () -> Unit) {
-    Box(Modifier.width(64.dp).fillMaxHeight().clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+internal fun ControlButton(icon: ImageVector, description: Int, width: Dp = 64.dp, onClick: () -> Unit) {
+    Box(Modifier.width(width).fillMaxHeight().clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, stringResource(description), Modifier.size(36.dp), tint = MaterialTheme.colorScheme.onSurface)
     }
 }
