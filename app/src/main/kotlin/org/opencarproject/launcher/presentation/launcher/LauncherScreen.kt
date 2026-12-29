@@ -1,5 +1,7 @@
 package org.opencarproject.launcher.presentation.launcher
 
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.delay
 import org.opencarproject.launcher.data.source.AppScreensSource
 import org.opencarproject.launcher.presentation.common.undoTimeoutMs
@@ -251,7 +253,10 @@ fun LauncherScreen(
     // covers nearly everything they freeze: each tick redraws the whole window.
     // Nor behind the settings, except for the assistant buttons drawn on their bars page.
     val hiddenBySettings = settingsOpen && settingsCategory != SettingsCategory.BARS
-    if (!phoneCoversTopBar && !hiddenBySettings) AmbientClockEffect(smooth = settings.smoothAnimations)
+    // They also rest while nobody uses the screen and no music plays.
+    val musicPlaying by remember { MediaSessionSource.nowPlaying.map { it?.isPlaying == true }.distinctUntilChanged() }
+        .collectAsStateWithLifecycle(false)
+    if (!phoneCoversTopBar && !hiddenBySettings) AmbientClockEffect(smooth = settings.smoothAnimations, playing = musicPlaying)
 
     // Ultra speed: the whole screen takes off. Never over the phone's screen, while editing or
     // behind the settings; one of those showing up cuts it short.

@@ -22,6 +22,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import kotlin.math.PI
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 
 /** Maximum pill width (the bottom bar reserves half on each side of the center). */
 val AssistantMaxWidth = 520.dp
@@ -254,6 +256,7 @@ private fun rememberRotatingSuggestion(): String {
     val suggestion by produceState(suggestions.random(), suggestions) {
         while (true) {
             delay(SUGGESTION_MS)
+            snapshotFlow { ambientMoving }.first { it } // the change is animated: it rests with the other loops
             value = (suggestions - value).random()
         }
     }
