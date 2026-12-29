@@ -80,10 +80,11 @@ fun BottomBar(settings: LauncherSettings) {
 private fun BoxScope.BarContent(settings: LauncherSettings) {
     val picker = remember { BarViewPicker() }
     var events by remember { mutableIntStateOf(0) }
-    val signals = rememberBarSignals(settings) { view, durationMs ->
+    fun notice(view: BarView, durationMs: Long) {
         picker.notice(view, durationMs, SystemClock.elapsedRealtime())
         events++
     }
+    val signals = rememberBarSignals(settings, ::notice)
     fun pick() = picker.pick(signals.views, signals.climate.power, SystemClock.elapsedRealtime())
     var view by remember { mutableStateOf(pick().view) }
     val playing = signals.track?.isPlaying == true
@@ -131,7 +132,11 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
             Crossfade(view, animationSpec = tween(FADE_MS), label = "bar view") {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     when (it) {
-                        BarView.CLIMATE -> ClimateView(signals.climate)
+                        BarView.CLIMATE -> ClimateControls(signals.climate, signals.climateCommands) { command ->
+                            ClimateSource.send(command)
+                            // The view stays for the car's answer and the next button, also where it only shows for a while.
+                            notice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
+                        }
                         BarView.CLOCK -> ClockView(settings.timeFormat)
                         BarView.PLAYER -> signals.track?.let { track -> PlayerView(track) }
                     }
@@ -159,6 +164,8 @@ private class BarSignals(
     val climate: ClimateState,
     /** This head unit has a climate service. */
     val hasClimate: Boolean,
+    /** What the car accepts; empty while the climate buttons aren't chosen. */
+    val climateCommands: Set<String>,
     /** Live track of the head unit's own music; null while the player isn't chosen. */
     val track: NowPlaying?,
     /** Chosen views with something to show. */
@@ -169,7 +176,8 @@ private class BarSignals(
 @Composable
 private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, Long) -> Unit): BarSignals {
     val status by ClimateSource.status.collectAsStateWithLifecycle()
-    val reading = (status as? ClimateStatus.Ready)?.state
+    val ready = status as? ClimateStatus.Ready
+    val reading = ready?.state
     var climate by remember { mutableStateOf(reading) }
     val hasClimate = status != ClimateStatus.Unavailable
     val track by remember {
@@ -189,7 +197,8 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         climate = reading ?: return@LaunchedEffect
         if (previous != null && previous != reading && BarView.CLIMATE in views) onNotice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
     }
-    return BarSignals(climate ?: OFF, hasClimate, track, views)
+    val commands = if (settings.barClimateButtons) ready?.commands.orEmpty() else emptySet()
+    return BarSignals(climate ?: OFF, hasClimate, commands, track, views)
 }
 
 /** What the bar shows before the car has reported any climate state. */

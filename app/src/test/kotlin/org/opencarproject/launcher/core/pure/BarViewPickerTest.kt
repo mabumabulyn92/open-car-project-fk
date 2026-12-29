@@ -1,6 +1,7 @@
 package org.opencarproject.launcher.core.pure
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.BarView.CLIMATE
@@ -46,6 +47,21 @@ class BarViewPickerTest {
         assertEquals(Pick(CLIMATE, 6_000), pick(1_000, climateOn = false))
         assertEquals(Pick(CLIMATE, 6_000), pick(5_999, climateOn = false))
         assertEquals(Pick(CLOCK, null), pick(6_000, climateOn = false))
+    }
+
+    @Test
+    fun `a button pressed as the notice ends keeps the view, and the next one works at once`() {
+        pick(0, climateOn = false)
+        picker.notice(CLIMATE, 5_000, nowMs = 1_000)
+        pick(1_000, climateOn = false)
+        picker.touched(5_900)
+        picker.notice(CLIMATE, 5_000, nowMs = 5_900)
+        assertEquals(Pick(CLIMATE, 10_900), pick(5_900, climateOn = false))
+        assertFalse(picker.justChanged(5_900))
+        // The car's answer.
+        picker.notice(CLIMATE, 5_000, nowMs = 6_200)
+        assertEquals(Pick(CLIMATE, 11_200), pick(6_200, climateOn = false))
+        assertEquals(CLOCK, pick(11_200, climateOn = false).view)
     }
 
     @Test

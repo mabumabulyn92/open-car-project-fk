@@ -440,6 +440,13 @@ private fun SettingItems.bars(settings: LauncherSettings, nativeAcPopup: Boolean
                 }
             }
         }
+        if (nativeAcPopup != null) {
+            switch(
+                R.string.settings_bar_climate_buttons, R.string.settings_bar_climate_buttons_desc, settings.barClimateButtons,
+                parent = R.string.settings_bar_views,
+                visible = settings.bottomBar && BarView.CLIMATE in settings.barViews,
+            ) { v -> onChange { it.copy(barClimateButtons = v) } }
+        }
     }
     group { navigationBar(settings, onChange, work) }
 }
