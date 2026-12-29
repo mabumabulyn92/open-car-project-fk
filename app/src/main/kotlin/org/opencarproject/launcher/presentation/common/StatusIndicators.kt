@@ -45,7 +45,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -59,13 +58,14 @@ import androidx.core.content.ContextCompat
 import org.opencarproject.launcher.core.model.TimeFormat
 import org.opencarproject.launcher.core.pure.NetworkLabels
 import org.opencarproject.launcher.presentation.widget.rememberOnResume
-import kotlinx.coroutines.delay
 import java.util.Date
 import java.util.Locale
 
-/** Time (12/24 h per settings) and short date; updates when the minute changes. */
+class ClockTexts(val time: String, val date: String)
+
+/** Time (12/24 h per settings) and short date; updates when the minute changes, on waking up and when the time is set. */
 @Composable
-fun ClockText(timeFormat: TimeFormat, modifier: Modifier = Modifier) {
+fun rememberClock(timeFormat: TimeFormat): ClockTexts {
     val context = LocalContext.current
     val use24h = when (timeFormat) {
         TimeFormat.SYSTEM -> DateFormat.is24HourFormat(context)
@@ -74,21 +74,34 @@ fun ClockText(timeFormat: TimeFormat, modifier: Modifier = Modifier) {
     }
     // Localized pattern ("h:mm a" / "HH:mm" depending on the language).
     val pattern = remember(use24h) { DateFormat.getBestDateTimePattern(Locale.getDefault(), if (use24h) "Hm" else "hma") }
-    val now by produceState(Date()) {
-        while (true) {
-            value = Date()
-            delay(60_000L - System.currentTimeMillis() % 60_000L)
+    var now by remember { mutableStateOf(Date()) }
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) { now = Date() }
         }
+        val filter = IntentFilter(Intent.ACTION_TIME_TICK).apply {
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        }
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { context.unregisterReceiver(receiver) }
     }
+    return ClockTexts(DateFormat.format(pattern, now).toString(), DateFormat.format("EEE d MMM", now).toString())
+}
+
+/** [rememberClock] in two lines. */
+@Composable
+fun ClockText(timeFormat: TimeFormat, modifier: Modifier = Modifier) {
+    val clock = rememberClock(timeFormat)
     Column(modifier, horizontalAlignment = Alignment.Start) {
         Text(
-            text = DateFormat.format(pattern, now).toString(),
+            text = clock.time,
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
-            text = DateFormat.format("EEE d MMM", now).toString(),
+            text = clock.date,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

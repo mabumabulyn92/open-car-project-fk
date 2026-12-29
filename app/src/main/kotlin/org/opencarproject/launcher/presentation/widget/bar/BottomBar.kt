@@ -1,0 +1,165 @@
+package org.opencarproject.launcher.presentation.widget.bar
+
+import android.os.SystemClock
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.delay
+import org.opencarproject.launcher.R
+import org.opencarproject.launcher.core.model.BarView
+import org.opencarproject.launcher.core.model.ClimateState
+import org.opencarproject.launcher.core.model.ClimateStatus
+import org.opencarproject.launcher.core.model.ClimateTemp
+import org.opencarproject.launcher.core.model.LauncherSettings
+import org.opencarproject.launcher.core.pure.BarViewPicker
+import org.opencarproject.launcher.data.source.ClimateSource
+import org.opencarproject.launcher.presentation.common.VehicleIndicators
+import org.opencarproject.launcher.presentation.widget.ClimateOverlay
+import org.opencarproject.launcher.presentation.widget.TempWithBars
+
+private const val FADE_MS = 200
+
+/**
+ * The strip docked at the bottom of the screen by [ClimateOverlay], laid out like a modern car's:
+ * driver temperature at the left edge (with the car tell-tales next to it), passenger temperature at
+ * the right edge, and a centre that changes ([BarViewPicker] says when). Always black, no card.
+ */
+@Composable
+fun BottomBar(settings: LauncherSettings) {
+    val context = LocalContext.current
+    var started by remember { mutableStateOf(false) }
+    DisposableEffect(context) {
+        ClimateSource.start(context)
+        started = true
+        onDispose { ClimateSource.stop() }
+    }
+    Box(Modifier.fillMaxSize().background(Color.Black).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+        // Only then is it known whether the car reports its climate: nothing false shows meanwhile.
+        if (started) BarContent(settings)
+    }
+}
+
+@Composable
+private fun BoxScope.BarContent(settings: LauncherSettings) {
+    val picker = remember { BarViewPicker() }
+    var events by remember { mutableIntStateOf(0) }
+    val signals = rememberBarSignals(settings) { view, durationMs ->
+        picker.notice(view, durationMs, SystemClock.elapsedRealtime())
+        events++
+    }
+    fun pick() = picker.pick(signals.views, signals.climate.power, SystemClock.elapsedRealtime())
+    var view by remember { mutableStateOf(pick().view) }
+    LaunchedEffect(signals.views, signals.climate.power, events) {
+        while (true) {
+            val pick = pick()
+            view = pick.view
+            delay((pick.nextChangeMs ?: break) - SystemClock.elapsedRealtime())
+        }
+    }
+
+    Box(
+        Modifier
+            .matchParentSize()
+            // Sees every touch before the buttons do, and leaves it to them.
+            .pointerInput(picker) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent(PointerEventPass.Initial)
+                        picker.touched(SystemClock.elapsedRealtime())
+                    }
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier.fillMaxHeight().fillMaxWidth(0.5f).clickable(
+                interactionSource = null,
+                indication = null,
+                enabled = signals.views.size > 1,
+                onClickLabel = stringResource(R.string.bar_next_view),
+            ) {
+                picker.next(signals.views, SystemClock.elapsedRealtime())
+                events++
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            Crossfade(view, animationSpec = tween(FADE_MS), label = "bar view") {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    when (it) {
+                        BarView.CLIMATE -> ClimateView(signals.climate)
+                        BarView.CLOCK -> ClockView(settings.timeFormat)
+                    }
+                }
+            }
+        }
+        Row(Modifier.align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
+            if (signals.hasClimate) TempWithBars(signals.climate.leftTemp, signals.climate.power, Modifier.padding(end = 32.dp))
+            VehicleIndicators()
+        }
+        if (signals.hasClimate) TempWithBars(signals.climate.rightTemp, signals.climate.power, Modifier.align(Alignment.CenterEnd))
+    }
+}
+
+/** What the car and the apps say now, as far as the chosen views need it. */
+private class BarSignals(
+    /** Last reading of the climate; [OFF] before the first one. */
+    val climate: ClimateState,
+    /** This head unit has a climate service. */
+    val hasClimate: Boolean,
+    /** Chosen views with something to show. */
+    val views: Set<BarView>,
+)
+
+/** [onNotice]: a chosen view has news worth showing for so many milliseconds. */
+@Composable
+private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, Long) -> Unit): BarSignals {
+    val status by ClimateSource.status.collectAsStateWithLifecycle()
+    val reading = (status as? ClimateStatus.Ready)?.state
+    var climate by remember { mutableStateOf(reading) }
+    val hasClimate = status != ClimateStatus.Unavailable
+    val views = BarViewPicker.showable(settings.barViews) {
+        when (it) {
+            BarView.CLIMATE -> hasClimate
+            BarView.CLOCK -> true
+        }
+    }
+    LaunchedEffect(reading) {
+        // Only real changes: not the first reading after (re)connecting.
+        val previous = climate
+        climate = reading ?: return@LaunchedEffect
+        if (previous != null && previous != reading && BarView.CLIMATE in views) onNotice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
+    }
+    return BarSignals(climate ?: OFF, hasClimate, views)
+}
+
+/** What the bar shows before the car has reported any climate state. */
+private val OFF = ClimateState(
+    power = false, ac = false, auto = false, recirculation = false, dual = false,
+    frontDefrost = false, rearDefrost = false, airWindshield = false, airFace = false, airFeet = false,
+    fanSpeed = 0, leftTemp = ClimateTemp.Unknown, rightTemp = ClimateTemp.Unknown,
+)

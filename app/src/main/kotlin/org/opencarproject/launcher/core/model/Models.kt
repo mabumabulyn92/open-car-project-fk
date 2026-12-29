@@ -147,6 +147,8 @@ data class LauncherSettings(
     val climateBarEverywhere: Boolean = false,
     /** The climate bar stays docked at the bottom over every app, which are resized above it (wm overscan, root adb). */
     val climateBarDocked: Boolean = false,
+    /** What the centre of the docked bar can show; none counts as [BarView.CLIMATE]. */
+    val barViews: Set<BarView> = setOf(BarView.CLIMATE),
     /** A connected phone (Android Auto / CarPlay) also takes the top bar's place, which stops its weather and speed updates and the decorative animations. */
     val phoneCoversTopBar: Boolean = false,
     /** The user turned the stereo's own AC popup off here; the launcher keeps it off. */
@@ -221,7 +223,10 @@ data class LauncherSettings(
     val embeddedMapApp: String = "",
     /** Resolution (% of the card) the embedded app draws at; lower costs less on weak GPUs. */
     val embeddedMapScale: Int = 100,
-)
+) {
+    /** The bar docked over every app: it only exists as the climate bar floating over them. */
+    val bottomBar: Boolean get() = climateBar && climateBarEverywhere && climateBarDocked
+}
 
 /** Current weather for the dock. */
 data class Weather(

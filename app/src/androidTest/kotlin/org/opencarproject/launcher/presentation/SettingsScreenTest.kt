@@ -118,7 +118,7 @@ class SettingsScreenTest {
     fun everyPageComposesToTheEnd() {
         settings = LauncherSettings(
             navBar = true, floatingIsland = true, reverseOverlay = true, reverseCleanImage = true, motionGlow = true, ultraTakeoff = true,
-            climateBar = true, climateBarEverywhere = true, launcherVolumeIndicator = true,
+            climateBar = true, climateBarEverywhere = true, climateBarDocked = true, launcherVolumeIndicator = true,
             themeMode = ThemeMode.AUTO, speedAlert = true, weatherWarnings = true, wakeVolume = true, wakeMusic = true,
         )
         show()

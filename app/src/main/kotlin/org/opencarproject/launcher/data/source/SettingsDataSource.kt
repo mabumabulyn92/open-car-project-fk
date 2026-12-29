@@ -41,6 +41,7 @@ import org.opencarproject.launcher.core.model.TimeFormat
 import org.opencarproject.launcher.core.model.VehicleColor
 import org.opencarproject.launcher.core.model.VehicleShape
 import org.opencarproject.launcher.core.model.WeatherPosition
+import org.opencarproject.launcher.core.pure.BarViewPicker
 import org.opencarproject.launcher.core.pure.ModuleCornerRange
 import org.opencarproject.launcher.core.pure.RocketKmhRange
 import org.opencarproject.launcher.core.pure.WakeVolumeRange
@@ -105,6 +106,7 @@ class SettingsDataSource(private val context: Context) {
     private val climateBarKey = booleanPreferencesKey("climate_bar")
     private val climateBarEverywhereKey = booleanPreferencesKey("climate_bar_everywhere")
     private val climateBarDockedKey = booleanPreferencesKey("climate_bar_docked")
+    private val barViewsKey = stringSetPreferencesKey("bar_views")
     private val phoneCoversTopBarKey = booleanPreferencesKey("phone_covers_top_bar")
     private val hideNativeAcPopupKey = booleanPreferencesKey("hide_native_ac_popup")
     private val launcherDoorAlertKey = booleanPreferencesKey("launcher_door_alert")
@@ -197,6 +199,7 @@ class SettingsDataSource(private val context: Context) {
             prefs[climateBarKey] = next.climateBar
             prefs[climateBarEverywhereKey] = next.climateBarEverywhere
             prefs[climateBarDockedKey] = next.climateBarDocked
+            prefs[barViewsKey] = next.barViews.map { it.name }.toSet()
             prefs[phoneCoversTopBarKey] = next.phoneCoversTopBar
             prefs[hideNativeAcPopupKey] = next.hideNativeAcPopup
             prefs[launcherDoorAlertKey] = next.launcherDoorAlert
@@ -289,6 +292,7 @@ class SettingsDataSource(private val context: Context) {
         climateBar = this[climateBarKey] ?: false,
         climateBarEverywhere = this[climateBarEverywhereKey] ?: false,
         climateBarDocked = this[climateBarDockedKey] ?: false,
+        barViews = BarViewPicker.fromNames(this[barViewsKey]),
         phoneCoversTopBar = this[phoneCoversTopBarKey] ?: false,
         hideNativeAcPopup = this[hideNativeAcPopupKey] ?: false,
         launcherDoorAlert = this[launcherDoorAlertKey] ?: false,
