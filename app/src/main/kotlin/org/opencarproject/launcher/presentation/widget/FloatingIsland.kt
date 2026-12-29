@@ -114,10 +114,10 @@ object FloatingIsland {
         MediaSessionSource.start(app)
         scope = MainScope().apply {
             launch {
-                // The playing app, or null when nothing plays.
-                val playing = MediaSessionSource.nowPlaying
-                    .map { t -> t?.packageName?.takeIf { t.isPlaying && t.title.isNotBlank() } }
-                    .distinctUntilChanged()
+                // The playing app, or null when nothing plays or the docked bar shows it already.
+                val playing = combine(MediaSessionSource.nowPlaying, MediaSessionSource.ownPlaying, ClimateOverlay.showsPlayer) { t, own, inBar ->
+                    t?.packageName?.takeIf { t.isPlaying && t.title.isNotBlank() && !(inBar && it == own?.packageName) }
+                }.distinctUntilChanged()
                 combine(launcherVisible, playing) { home, music -> home to music }
                     // Only watch the app in front while the island could show: the player has its own controls.
                     .flatMapLatest { (home, music) ->

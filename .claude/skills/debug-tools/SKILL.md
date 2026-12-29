@@ -46,8 +46,13 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ei temp 23 --es air front   # face|feet|front, --ez off true
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ez unavailable true   # again a unit without CAN
 # what the docked bar can show, by BarView name (default CLIMATE); a tap on its centre goes to the next
-adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK"
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK+PLAYER"
+# a phone connected by CarPlay / Android Auto, as ZLink announces it (DISCONNECT ends it); the phone's screen in Home also needs root adb
+adb shell am broadcast -p $P -a com.zjinnova.zlink --es status CONNECTED
 ```
+
+The bar's player shows `DEBUG_MEDIA` (above). To test what the connected phone plays, install a second debug build
+with `applicationId = "com.zjinnova.zlink"` and send `DEBUG_MEDIA` to it: its session must not reach the bar.
 
 Door alert (`--ez enable true` turns the launcher's alert on; needs "display over other apps"):
 

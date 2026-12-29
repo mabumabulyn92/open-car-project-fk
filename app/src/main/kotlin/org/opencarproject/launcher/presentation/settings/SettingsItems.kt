@@ -732,6 +732,7 @@ private val SIDES = listOf(
 internal val BAR_VIEW_LABELS = listOf(
     BarView.CLIMATE to R.string.settings_climate,
     BarView.CLOCK to R.string.element_clock,
+    BarView.PLAYER to R.string.module_media,
 )
 
 /** Items that can be hidden from the bars, in the order they appear. */
