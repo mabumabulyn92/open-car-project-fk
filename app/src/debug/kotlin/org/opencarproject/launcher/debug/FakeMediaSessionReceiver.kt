@@ -18,6 +18,7 @@ import org.opencarproject.launcher.data.source.WeatherStore
 import org.opencarproject.launcher.core.pure.WeatherReport
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
 import org.opencarproject.launcher.data.source.SettingsDataSource
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import androidx.core.graphics.createBitmap
 import android.content.Context
@@ -32,6 +33,7 @@ import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.SystemClock
+import android.provider.Settings
 import org.opencarproject.launcher.core.model.RadarSensor
 import org.opencarproject.launcher.core.model.RadarState
 import org.opencarproject.launcher.data.source.ReverseSource
@@ -66,7 +68,8 @@ import org.opencarproject.launcher.data.source.ReverseSource
  *   --es album "Álbum" --ei color 0xE53935 --es state play|pause|stop --el duration 210000 --el position 30000
  *
  * It also publishes a five-track queue with multicolor covers; picking one from the player
- * plays it (`--ez queue false` publishes none).
+ * plays it (`--ez queue false` publishes none). Previous and next go through the same tracks.
+ * The system's sound settings stand in for the app that opens from the cover.
  */
 class FakeMediaSessionReceiver : BroadcastReceiver() {
 
@@ -226,11 +229,18 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
         session.setQueue(if (withQueue) QUEUE.mapIndexed { i, (t, a, c) -> queueItem(i.toLong(), t, a, c) } else null)
         session.setQueueTitle(if (withQueue) "Road trip" else null)
         val activeId = if (withQueue) 0L else -1L
+        val player = Intent(Settings.ACTION_SOUND_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        session.setSessionActivity(PendingIntent.getActivity(context, 0, player, PendingIntent.FLAG_IMMUTABLE))
         session.setCallback(object : MediaSession.Callback() {
             override fun onPlay() = session.setPlaybackState(state(true, 30_000, activeId))
             override fun onPause() = session.setPlaybackState(state(false, 30_000, activeId))
 
+            private var current = 0L
+            override fun onSkipToNext() = onSkipToQueueItem((current + 1).mod(QUEUE.size).toLong())
+            override fun onSkipToPrevious() = onSkipToQueueItem((current - 1).mod(QUEUE.size).toLong())
+
             override fun onSkipToQueueItem(id: Long) {
+                current = id
                 val (t, a, c) = QUEUE[id.toInt()]
                 session.setMetadata(metadata(t, a, "Road trip", duration, c))
                 session.setPlaybackState(state(true, 0, id))
