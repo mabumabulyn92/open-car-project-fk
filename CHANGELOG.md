@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-29
+
 ### Added
 
 - **Status of the driver assists (Settings → Car):** what they are receiving right now (GPS, motion sensor,
@@ -23,6 +25,24 @@ All notable changes to this project are documented here. The format follows
   was already moving the car, so cobblestones are no longer taken for bumps
 - **Driver assists that didn't start:** they try again while Home is in front, and so does the GPS when it
   isn't ready after the car starts
+
+### Screenshots
+
+**Map of Mexico for the driver assists:** a curve announced the first time it is reached, without a connection.
+
+![Warning of a curve to the left with the speed to slow down to, over Home](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/map-warning.png)
+
+Turn it on in Settings > Car.
+
+![Map of Mexico setting, with the date and the size of the saved map](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/map-setting.png)
+
+**Status of the driver assists:** what they receive, what they have learned and what happened at the last place, in Settings > Car.
+
+![Status with the GPS, the motion sensor, the learned bumps and curves, and the last place](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/status.png)
+
+**Always announce learned places:** the switch is in Settings > Car, off by default.
+
+![Always announce learned places setting](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/always-announce.png)
 
 ## [0.42.0] - 2026-12-29
 
@@ -1308,7 +1328,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.42.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.43.0...develop
+[0.43.0]: https://github.com/maldos23/open-car-project/compare/v0.42.0...v0.43.0
 [0.42.0]: https://github.com/maldos23/open-car-project/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/maldos23/open-car-project/compare/v0.40.0...v0.41.0
 [0.40.0]: https://github.com/maldos23/open-car-project/compare/v0.39.0...v0.40.0
