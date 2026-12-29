@@ -20,12 +20,20 @@ class PlaceAhead(val place: RoadPlace, val distanceM: Float, internal val id: In
  * so a repaired pothole stops warning by itself. A curve is either there or it isn't: driving straight
  * through one means the road forks, and nobody can tell which way the car will go. It stays silent
  * there until the curve has been taken many times in a row.
+ *
+ * With a [map], its places near the car join as already proven, and from then on driving decides as with
+ * any other: what was learned always wins, and a wrong one on the map is silenced for good.
  */
 class RoadMemory(places: List<RoadPlace>) {
 
     private class Entry(val id: Int, var place: RoadPlace) {
         /** Last time its score changed: one pass counts once. */
         var scoredAt: Long? = null
+
+        private val original = place
+
+        /** Straight from the map, nothing learned about it: it isn't worth remembering. */
+        val untouched get() = place === original && place.mapped && scoredAt == null
     }
 
     /** A place just driven over, waiting to see whether it is still there. */
@@ -36,17 +44,49 @@ class RoadMemory(places: List<RoadPlace>) {
         val turned get() = entry.place.kind == RoadPlaceKind.CURVE && curvature * abs(entry.place.radiusM) >= CONFIRMED_CURVATURE
     }
 
+    /** Places of the country, besides the learned ones; null to go without. */
+    var map: RoadMap? = null
+        set(value) {
+            if (field === value) return
+            field = value
+            entries.removeAll { it.untouched }
+            surroundingsAt = null
+        }
+    private var surroundingsAt: DriveSample? = null
+
     private var nextId = 0
-    private val entries = places.takeLast(MAX_PLACES).map { Entry(nextId++, it) }.toMutableList()
+    private val entries = places.takeLast(MAX_PLACES).map { Entry(nextId++, it).apply { if (it.mapped) scoredAt = Long.MIN_VALUE / 2 } }.toMutableList()
     private val crossings = mutableListOf<Crossing>()
     private var previous: DriveSample? = null
     private val curvatures = ArrayDeque<Float>()
 
-    val places: List<RoadPlace> get() = entries.map { it.place }
+    val places: List<RoadPlace> get() = entries.filterNot { it.untouched }.map { it.place }
 
     fun clear() {
         entries.clear()
         crossings.clear()
+        surroundingsAt = null
+    }
+
+    /** Brings in the places of the [map] close to the car, and lets go of those left behind. */
+    private fun followMap(sample: DriveSample) {
+        val map = map ?: return
+        val from = surroundingsAt
+        if (from != null && apart(from, sample) < MAP_REFRESH_M) return
+        // A cell is read again only every few hundred meters, and it reaches much further than the warnings.
+        surroundingsAt = sample
+        val near = map.around(sample.latitude, sample.longitude, MAP_AROUND_M)
+        entries.removeAll { entry -> entry.untouched && crossings.none { it.entry === entry } && distance(entry.place, sample) > 2 * MAP_AROUND_M }
+        for (place in near) {
+            if (entries.none { if (it.untouched) it.place == place else samePlace(it.place, place) }) entries += Entry(nextId++, place)
+        }
+    }
+
+    /** Whether [learned] is this [mapped] place: along the road they may differ, but the next carriageway is another road. */
+    private fun samePlace(learned: RoadPlace, mapped: RoadPlace): Boolean {
+        if (learned.kind != mapped.kind || !aligned(learned.bearing, mapped.bearing) || learned.radiusM * mapped.radiusM < 0f) return false
+        val (along, side) = relative(learned.latitude, learned.longitude, learned.bearing, mapped)
+        return abs(along) <= MAP_SAME_PLACE_M && abs(side) <= CORRIDOR_M
     }
 
     /**
@@ -56,6 +96,7 @@ class RoadMemory(places: List<RoadPlace>) {
     fun update(sample: DriveSample, feelsBumps: Boolean) {
         val from = previous
         previous = sample
+        followMap(sample)
         if (from != null) markCrossed(from, sample, feelsBumps)
         // Averaged over a few fixes: a single one is mostly noise.
         curvatures += if (sample.speedMps > 1f) sample.yawRate / sample.speedMps else 0f
@@ -86,7 +127,7 @@ class RoadMemory(places: List<RoadPlace>) {
             .filter { it.second <= SAME_PLACE_M }
             .minByOrNull { it.second }?.first
         if (known == null) {
-            if (entries.size >= MAX_PLACES) evict()
+            if (entries.count { !it.untouched } >= MAX_PLACES) evict()
             entries += Entry(nextId++, RoadPlace(kind, at.latitude, at.longitude, bearing, radiusM = radiusM, lastSeenUtcMs = at.utcMs))
                 .apply { scoredAt = at.elapsedMs }
             return
@@ -126,7 +167,7 @@ class RoadMemory(places: List<RoadPlace>) {
 
     /** The least proven goes first (forks are well proven): one long trip must not wipe out the daily commute. */
     private fun evict() {
-        entries.remove(entries.minWithOrNull(compareBy({ abs(it.place.score) }, { it.place.lastSeenUtcMs })))
+        entries.remove(entries.filterNot { it.untouched }.minWithOrNull(compareBy({ abs(it.place.score) }, { it.place.lastSeenUtcMs })))
     }
 
     private fun markCrossed(from: DriveSample, to: DriveSample, feelsBumps: Boolean) {
@@ -160,6 +201,8 @@ class RoadMemory(places: List<RoadPlace>) {
         entry.place = when {
             found -> entry.place.copy(score = (score + 1).coerceAtMost(MAX_SCORE), lastSeenUtcMs = at.utcMs)
             entry.place.kind == RoadPlaceKind.CURVE && score !in 1 until TRUSTED_SCORE -> entry.place.copy(score = FORK_SCORE)
+            // Forgotten, it would come back from the map on the next trip.
+            entry.place.mapped -> entry.place.copy(score = (score - 1).coerceAtLeast(0), lastSeenUtcMs = at.utcMs)
             score > 1 -> entry.place.copy(score = score - 1)
             else -> {
                 entries.remove(entry)
@@ -175,15 +218,22 @@ class RoadMemory(places: List<RoadPlace>) {
 
     private fun aligned(a: Float, b: Float) = abs(MotionMath.bearingDelta(a, b)) <= ALIGNED_DEGREES
 
+    private fun apart(a: DriveSample, b: DriveSample) = hypot(
+        (a.latitude - b.latitude) * METERS_PER_DEGREE,
+        (a.longitude - b.longitude) * METERS_PER_DEGREE * cos(Math.toRadians(a.latitude)),
+    )
+
     private fun distance(place: RoadPlace, at: DriveSample): Float {
         val (along, side) = relative(at, 0f, place)
         return hypot(along, side)
     }
 
     /** Meters to [place] along [bearing] and to its side (flat earth: it is always close by). */
-    private fun relative(from: DriveSample, bearing: Float, place: RoadPlace): Pair<Float, Float> {
-        val north = (place.latitude - from.latitude) * METERS_PER_DEGREE
-        val east = (place.longitude - from.longitude) * METERS_PER_DEGREE * cos(Math.toRadians(from.latitude))
+    private fun relative(from: DriveSample, bearing: Float, place: RoadPlace) = relative(from.latitude, from.longitude, bearing, place)
+
+    private fun relative(latitude: Double, longitude: Double, bearing: Float, place: RoadPlace): Pair<Float, Float> {
+        val north = (place.latitude - latitude) * METERS_PER_DEGREE
+        val east = (place.longitude - longitude) * METERS_PER_DEGREE * cos(Math.toRadians(latitude))
         val heading = Math.toRadians(bearing.toDouble())
         val along = north * cos(heading) + east * sin(heading)
         val side = east * cos(heading) - north * sin(heading)
@@ -201,6 +251,11 @@ class RoadMemory(places: List<RoadPlace>) {
         // ponytail: linear scan of a capped list once a second; a spatial index if it ever grows.
         const val MAX_PLACES = 500
         const val SAME_PLACE_M = 30f
+
+        /** The drawing of a road and the GPS disagree more than two passes of the GPS. */
+        const val MAP_SAME_PLACE_M = 60f
+        const val MAP_AROUND_M = 1_500f
+        const val MAP_REFRESH_M = 500f
         const val CORRIDOR_M = 15f
 
         const val PASSED_CURVE_M = 35f

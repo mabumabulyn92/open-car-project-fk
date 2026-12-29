@@ -50,9 +50,40 @@ data class DriveSample(
     /** [yawRate] comes from the GPS bearing, about a second late: there is no gyroscope. */
     val yawFromGps: Boolean = false,
     val headlights: Boolean = false,
+    /** Radius of the likely error of the position; null if the receiver doesn't say. */
+    val accuracyM: Float? = null,
 ) {
     val kmh: Float get() = speedMps * 3.6f
 }
+
+/** What happened at the last learned place the car went through. */
+enum class PlaceOutcome {
+    WARNED,
+
+    /** The car was slow, or slowing down in time: nothing to say. */
+    IN_TIME,
+
+    /** Not found enough times yet to be believed. */
+    LEARNING,
+}
+
+/** How the running assists are doing, for the settings: without it, broken and silent look the same. */
+data class AssistStatus(
+    /** Time since the last GPS fix; null if there has been none. */
+    val fixAgeMs: Long?,
+    val accuracyM: Float?,
+    val kmh: Float,
+    /** Accelerometer samples per second; 0 while it is off (parked) or silent. */
+    val sensorHz: Int,
+    /** Hardest shake of the trip, m/s². */
+    val strongestJolt: Float,
+    val turnsFromGps: Boolean,
+    val bumps: Int,
+    val provenBumps: Int,
+    val curves: Int,
+    val provenCurves: Int,
+    val lastPlace: PlaceOutcome?,
+)
 
 @Serializable
 enum class RoadPlaceKind { BUMP, CURVE }
@@ -71,6 +102,8 @@ data class RoadPlace(
     val lastSeenUtcMs: Long = 0,
     /** Hardest braking this driver usually leaves for it, in m/s² (curves only). */
     val usualMps2: Float = 0f,
+    /** It comes from the downloaded map, and [score] only says what driving there has shown since. */
+    val mapped: Boolean = false,
 )
 
 /** Time at the wheel since the last real stop. */

@@ -25,6 +25,7 @@ class BackupCodecTest {
         reverseOverlay = true,
         reverseCameraId = "3",
         barViews = setOf(BarView.CLOCK),
+        barClimateButtons = true,
     )
     private val backup = Backup(LayoutDefinition.DEFAULT.copy(removedWidgetIds = listOf(7)), settings, "1.2.3", "Maker Unit", 1_000L)
 

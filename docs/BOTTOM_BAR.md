@@ -24,6 +24,10 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 - **Tap the free part of the centre** for the next enabled view that has something to show.
 - **Nothing moves under the finger:** no automatic change within 1 s of a touch; taps, on buttons too, are
   ignored for 400 ms after a change. One short fade, no loops, no scrolling text.
+- **Climate buttons** (`barClimateButtons`, off by default) are part of the climate view: only what the car accepts
+  (`ClimateToggle`, in order of importance: where not all fit, the first ones stay), lit only by what the car reports,
+  and in the same place with the climate on or off. Never a power button: an accidental tap in winter fogs the glass.
+  Pressing one keeps the climate for another 5 s, whether or not the car answers.
 - **Never stale:** a view whose data is missing or old is not available, and shows nothing invented.
 - **Without a climate service** (no CAN) there are no temperatures and no climate view: the clock takes
   its place, also when no chosen view has anything to show.
@@ -52,8 +56,8 @@ app is, the speed is not available until Home shows again. The GPS itself is use
 | 0.40.0 | Changing centre, tap to change, clock and climate; the bar also without a CAN service |
 | 0.41.0 | Player of the head unit's own music; automatic, also under CarPlay |
 | 0.42.0 | Climate buttons: defoggers, A/C, AUTO, recirculation (what the car accepts) |
-| 0.43.0 | Next turn, and speed in red above the driver's limit |
-| 0.44.0 | Outside weather with rain and ice warnings, and volume |
+| 0.44.0 | Next turn, and speed in red above the driver's limit |
+| 0.45.0 | Outside weather with rain and ice warnings, and volume |
 
 ## Left out
 

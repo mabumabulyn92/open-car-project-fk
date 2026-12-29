@@ -149,6 +149,8 @@ data class LauncherSettings(
     val climateBarDocked: Boolean = false,
     /** What the centre of the docked bar can show; none counts as [BarView.CLIMATE]. */
     val barViews: Set<BarView> = setOf(BarView.CLIMATE),
+    /** The docked bar's climate view has buttons for what the car accepts: defoggers, A/C, AUTO, recirculation. */
+    val barClimateButtons: Boolean = false,
     /** A connected phone (Android Auto / CarPlay) also takes the top bar's place, which stops its weather and speed updates and the decorative animations. */
     val phoneCoversTopBar: Boolean = false,
     /** The user turned the stereo's own AC popup off here; the launcher keeps it off. */
@@ -167,6 +169,10 @@ data class LauncherSettings(
     val assistSpeedLimitKmh: Int = 110,
     /** Short tone with each driver assist alert. */
     val assistSound: Boolean = true,
+    /** Announces every learned bump, and every curve above its comfortable speed, even if the driver is slowing down. */
+    val assistAlways: Boolean = false,
+    /** Also warns about the bumps and curves of the downloaded OpenStreetMap map, not only the learned ones. */
+    val assistMap: Boolean = false,
     /** Full-screen animation when the car turns on (needs "display over other apps"). */
     val startupAnimation: StartupAnimation = StartupAnimation.OFF,
     /** When the car starts, lowers the volume to [wakeVolumePercent] if it was left louder. */
