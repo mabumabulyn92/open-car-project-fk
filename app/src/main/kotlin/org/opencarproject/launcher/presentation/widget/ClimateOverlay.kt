@@ -36,6 +36,7 @@ import org.opencarproject.launcher.core.pure.DockedStrip
 import org.opencarproject.launcher.core.pure.KeyboardSpace
 import org.opencarproject.launcher.presentation.common.OverlayOwner
 import org.opencarproject.launcher.presentation.common.localized
+import org.opencarproject.launcher.presentation.widget.bar.BottomBar
 import org.opencarproject.launcher.core.ui.theme.LauncherTheme
 
 /**
@@ -43,7 +44,7 @@ import org.opencarproject.launcher.core.ui.theme.LauncherTheme
  * The window wraps the bar (zero-sized while it is hidden) and takes no focus, so the app below
  * keeps the keyboard and every touch outside the bar. Needs "display over other apps"; until then Home shows its own bar.
  *
- * Docked, the bar is a full-width strip that is always shown, and `wm overscan` (through [RootAdb])
+ * Docked, it is the [BottomBar]: a full-width strip that is always shown, and `wm overscan` (through [RootAdb])
  * shrinks the area every app lays out in so nothing ends up under it. Android 10 and older only.
  * Where the system's buttons are on screen the strip goes below them, at the very bottom.
  * Elsewhere it hides while the on-screen keyboard is open, which would otherwise cut it in half.
@@ -134,7 +135,7 @@ object ClimateOverlay {
                 // The docked strip is always black, so it always uses the dark palette for its text.
                 LauncherTheme(themeMode = if (docked) ThemeMode.DARK else current.themeMode, accent = current.accentColor) {
                     if (docked) {
-                        ClimateBar(docked = true)
+                        BottomBar(current)
                     } else {
                         // Same place as on Home; the padding keeps the slide inside the window.
                         Box(Modifier.padding(bottom = 104.dp)) { ClimateBar() }

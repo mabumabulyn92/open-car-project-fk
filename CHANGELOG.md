@@ -6,6 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **The always-visible bar can show the time:** choose it in Settings > Bars > **What the bar shows**, next to the
+  air conditioning. Tap the middle of the bar to change it; the time also shows by itself while the air
+  conditioning is off, and a change in the air conditioning shows for 5 seconds. Without choosing it, the bar stays as it was
+- **Always-visible bar on stereos without a climate service:** it shows the time, without temperatures
+
+### Changed
+
+- The **Always visible** switch of the air conditioning bar is now in Settings > Bars, as **Always-visible bar**,
+  and turns on by itself the options it needs
+
+### Fixed
+
+- The clock is right at once after the stereo wakes up or its time changes, not up to a minute later
+
 ## [0.39.0] - 2026-12-27
 
 Published together with 0.34.0 to 0.38.0, which have no download of their own. New since 0.33.0:

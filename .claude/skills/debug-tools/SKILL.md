@@ -38,11 +38,15 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_RADAR -
 
 The emulator has no CAN service, so the climate settings are hidden. `everywhere` switches the
 bar on (and over every app or not); the bar shows only on a change, so send two readings.
+Docked, starting the bar forgets a reading sent before: it shows the clock until the next one.
 
 ```bash
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ez everywhere true --ei temp 21
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ez everywhere true --ez docked true   # docked bar, apps resized
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ei temp 23 --es air front   # face|feet|front, --ez off true
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ez unavailable true   # again a unit without CAN
+# what the docked bar can show, by BarView name (default CLIMATE); a tap on its centre goes to the next
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK"
 ```
 
 Door alert (`--ez enable true` turns the launcher's alert on; needs "display over other apps"):
@@ -73,7 +77,7 @@ adb shell run-as $P cat no_backup/driver_assists.json   # what they have learned
 On an emulator without hardware acceleration, Home's animations keep the main thread busy: put another
 app in front before feeding GPS and `sensor set acceleration`, or fixes and jolts arrive too late to match.
 
-Any setting, by its `LauncherSettings` field name (no need to open the settings):
+Any setting, by its `LauncherSettings` field name (no need to open the settings; sets of enums as `A+B`):
 
 ```bash
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "navBar=true,themeMode=LIGHT"

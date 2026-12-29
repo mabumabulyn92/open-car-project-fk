@@ -2,6 +2,7 @@ package org.opencarproject.launcher.debug
 
 import org.opencarproject.launcher.core.model.VolumePosition
 import org.opencarproject.launcher.core.model.VolumeSize
+import java.lang.reflect.ParameterizedType
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import org.opencarproject.launcher.core.model.AssistAlert
@@ -46,6 +47,7 @@ import org.opencarproject.launcher.data.source.ReverseSource
  * Fake climate reading (climate bar): ... -a org.opencarproject.launcher.DEBUG_CLIMATE \
  *   --ei temp 22 --ei fan 3 [--es air face|feet|front] [--ez off true] [--ez everywhere true] [--ez docked true]
  *   (the bar only shows on a change, so send two different readings)
+ *   [--ez unavailable true]: a head unit without a climate service
  *
  * Fake doors (door alert): ... -a org.opencarproject.launcher.DEBUG_DOORS \
  *   --es open "fl,fr,rl,rr,trunk,hood" (any subset; "none" closes all) [--ez enable true]
@@ -57,7 +59,7 @@ import org.opencarproject.launcher.data.source.ReverseSource
  * Driver assists on ("all", "none" or names), or a fake alert: ... -a org.opencarproject.launcher.DEBUG_ASSIST \
  *   [--es enable all] [--es show CURVE|BUMP|SPEED|HEADLIGHTS|BREAK] [--ei kmh 60] [--ei minutes 125] [--ez left true]
  *
- * Any setting by its field name: ... -a org.opencarproject.launcher.DEBUG_SETTING --es set "navBar=true,themeMode=LIGHT"
+ * Any setting by its field name: ... -a org.opencarproject.launcher.DEBUG_SETTING --es set "navBar=true,themeMode=LIGHT,barViews=CLIMATE+CLOCK"
  *
  * adb shell am broadcast -n org.opencarproject.launcher/.debug.FakeMediaSessionReceiver \
  *   -a org.opencarproject.launcher.DEBUG_MEDIA --es title "Canción" --es artist "Artista" \
@@ -178,6 +180,10 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
                     SettingsDataSource(app).update { it.copy(climateBar = true, climateBarEverywhere = everywhere, climateBarDocked = docked) }
                 }
             }
+            if (intent.getBooleanExtra("unavailable", false)) {
+                ClimateSource.debugClimate(null)
+                return
+            }
             val air = intent.getStringExtra("air") ?: "face"
             val temp = ClimateTemp.Value(intent.getIntExtra("temp", 22).toFloat(), fahrenheit = false)
             ClimateSource.debugClimate(
@@ -293,6 +299,11 @@ private fun LauncherSettings.setField(name: String, value: String) {
             type == Boolean::class.javaPrimitiveType -> value.toBoolean()
             type == Float::class.javaPrimitiveType -> value.toFloat()
             type == String::class.java -> value
+            // A set of enums: names joined by "+", or nothing for an empty one.
+            type == Set::class.java -> {
+                val options = ((field.genericType as ParameterizedType).actualTypeArguments.single() as Class<*>).enumConstants!!
+                value.split("+").filter { it.isNotEmpty() }.map { option -> options.first { (it as Enum<*>).name == option } }.toSet()
+            }
             else -> value.toLong().toInt()
         },
     )

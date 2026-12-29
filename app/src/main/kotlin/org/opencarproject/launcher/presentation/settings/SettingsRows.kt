@@ -72,7 +72,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.AccentColor
-import org.opencarproject.launcher.core.model.DockElement
 import org.opencarproject.launcher.core.model.GridSpec
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.LayoutDefinition
@@ -211,16 +210,16 @@ private fun ColorSlider(name: String, value: Float, max: Float = 1f, onChange: (
     )
 }
 
-/** Switches for what the bars show, in two columns when they fit. */
+/** A switch for each of the [options], in two columns when they fit. */
 @Composable
-internal fun BarElements(hidden: Set<DockElement>, onVisibilityChange: (DockElement, Boolean) -> Unit) {
+internal fun <T> SwitchGrid(title: String, description: String, options: List<Pair<T, Int>>, isOn: (T) -> Boolean, onChange: (T, Boolean) -> Unit) {
     val columns = if (LocalPaneWidth.current >= TwoColumns) 2 else 1
-    SettingBlock(stringResource(R.string.settings_show), stringResource(R.string.settings_show_desc), contentPadding = 0.dp) {
+    SettingBlock(title, description, contentPadding = 0.dp) {
         Column {
-            DOCK_ELEMENT_LABELS.chunked(columns).forEach { row ->
+            options.chunked(columns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    row.forEach { (element, label) ->
-                        SwitchRow(stringResource(label), null, element !in hidden, Modifier.weight(1f)) { onVisibilityChange(element, it) }
+                    row.forEach { (option, label) ->
+                        SwitchRow(stringResource(label), null, isOn(option), Modifier.weight(1f)) { onChange(option, it) }
                     }
                 }
             }
