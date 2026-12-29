@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.opencarproject.launcher.core.model.ClimateState
 import org.opencarproject.launcher.core.model.ClimateStatus
+import org.opencarproject.launcher.core.model.ClimateToggle
 import org.opencarproject.launcher.core.model.ClimateVendor
 import org.opencarproject.launcher.core.pure.ClimateProtocol
 
@@ -83,10 +84,16 @@ object ClimateSource {
         if (bound) connection = conn else _status.value = ClimateStatus.Unavailable
     }
 
-    /** Debug builds: a fake reading, for the emulator (no CAN service there), or null for a unit without the service. */
-    internal fun debugClimate(state: ClimateState?) {
-        _status.value = if (state == null) ClimateStatus.Unavailable else ClimateStatus.Ready(null, state, emptySet())
+    /**
+     * Debug builds: a fake reading, for the emulator (no CAN service there), or null for a unit without the service.
+     * The car accepts [commands], which go to [onSend].
+     */
+    internal fun debugClimate(state: ClimateState?, commands: Set<String> = emptySet(), onSend: ((String) -> Unit)? = null) {
+        debugCar = onSend
+        _status.value = if (state == null) ClimateStatus.Unavailable else ClimateStatus.Ready(null, state, commands)
     }
+
+    private var debugCar: ((String) -> Unit)? = null
 
     fun stop() {
         if (--users > 0) return
@@ -154,6 +161,7 @@ object ClimateSource {
 
     /** Sends a vendor `SettingType` (e.g. `"Power"`); ignored when not connected. */
     fun send(settingType: String) {
+        debugCar?.let { return it(settingType) }
         val context = app ?: return
         val sent = bridge?.send(context, settingType) ?: return
         if (!sent) Log.w(TAG, "vendor has no SettingType $settingType")
@@ -192,8 +200,6 @@ object ClimateSource {
         b.addAcCallback(cb)
     }
 
-    /** Vendor `SettingType` names the card has buttons for. */
-    private val CARD_COMMANDS = listOf(
-        "Power", "Ac", "Auto", "Cycle", "FrontWindowFogClear", "BackWindowFogClear",
-    ) + ClimateProtocol.AirModeCycle
+    /** Vendor `SettingType` names the launcher has buttons for. */
+    private val CARD_COMMANDS = listOf("Power") + ClimateToggle.entries.map { it.command } + ClimateProtocol.AirModeCycle
 }

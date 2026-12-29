@@ -12,6 +12,7 @@ import org.opencarproject.launcher.presentation.assist.DriverAssists
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.ClimateState
 import org.opencarproject.launcher.core.model.ClimateTemp
+import org.opencarproject.launcher.core.model.ClimateToggle
 import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.DoorSource
 import org.opencarproject.launcher.data.source.WeatherStore
@@ -31,7 +32,10 @@ import android.media.MediaDescription
 import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import org.opencarproject.launcher.core.model.RadarSensor
 import org.opencarproject.launcher.core.model.RadarState
 import org.opencarproject.launcher.data.source.ReverseSource
@@ -48,6 +52,7 @@ import org.opencarproject.launcher.data.source.ReverseSource
  *   --ei temp 22 --ei fan 3 [--es air face|feet|front] [--ez off true] [--ez everywhere true] [--ez docked true]
  *   (the bar only shows on a change, so send two different readings)
  *   [--ez unavailable true]: a head unit without a climate service
+ *   [--es commands all|"Ac,Auto"] [--ei answerMs 300]: what the car accepts; it answers each button after answerMs (-1 = never)
  *
  * Fake doors (door alert): ... -a org.opencarproject.launcher.DEBUG_DOORS \
  *   --es open "fl,fr,rl,rr,trunk,hood" (any subset; "none" closes all) [--ez enable true]
@@ -186,7 +191,9 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
             }
             val air = intent.getStringExtra("air") ?: "face"
             val temp = ClimateTemp.Value(intent.getIntExtra("temp", 22).toFloat(), fahrenheit = false)
-            ClimateSource.debugClimate(
+            val names = intent.getStringExtra("commands").orEmpty()
+            val commands = if (names == "all") ClimateToggle.entries.map { it.command }.toSet() else names.split(",").filter { it.isNotBlank() }.toSet()
+            FakeCar(commands, intent.getIntExtra("answerMs", 300)).report(
                 ClimateState(
                     power = !intent.getBooleanExtra("off", false), ac = true, auto = false, recirculation = false, dual = false,
                     frontDefrost = air == "front", rearDefrost = false, airWindshield = air == "front",
@@ -286,6 +293,25 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
             Triple("Night Ride", "Neon Avenue", 0x8E24AA),
             Triple("Open Road", "Mile Markers", 0x43A047),
         )
+    }
+}
+
+/** Reports a climate and, [answerMs] after each command it accepts, what that command changed. */
+private class FakeCar(private val commands: Set<String>, private val answerMs: Int) {
+    private val handler = Handler(Looper.getMainLooper())
+
+    fun report(state: ClimateState): Unit = ClimateSource.debugClimate(state, commands) { command ->
+        Log.i("FakeCar", command)
+        if (answerMs >= 0) handler.postDelayed({ report(state.after(command)) }, answerMs.toLong())
+    }
+
+    private fun ClimateState.after(command: String): ClimateState = when (ClimateToggle.entries.firstOrNull { it.command == command }) {
+        ClimateToggle.FRONT_DEFROST -> copy(power = true, frontDefrost = !frontDefrost, airWindshield = !frontDefrost, airFace = frontDefrost, airFeet = false)
+        ClimateToggle.REAR_DEFROST -> copy(rearDefrost = !rearDefrost)
+        ClimateToggle.AC -> copy(ac = !ac)
+        ClimateToggle.AUTO -> copy(power = true, auto = !auto)
+        ClimateToggle.RECIRCULATION -> copy(recirculation = !recirculation)
+        null -> this
     }
 }
 

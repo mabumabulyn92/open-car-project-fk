@@ -15,6 +15,9 @@ All notable changes to this project are documented here. The format follows
   when the stereo's own music starts, also below CarPlay / Android Auto, with the cover, the title and large buttons,
   and gives way 15 seconds after a pause. The music of the connected phone doesn't bring it up. The floating music
   island and the one in the dock don't repeat the same track
+- **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
+  hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
+  is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
 - **Always-visible bar on stereos without a climate service:** it shows the time, without temperatures
 
 ### Changed

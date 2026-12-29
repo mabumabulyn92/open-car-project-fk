@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recirculation: a car seen from the side with an arrow turning round inside it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Body, open at the bottom between the wheels. -->
+    <path
+        android:pathData="M4.6,18 L2.9,18 Q1.8,18 1.8,16.9 L1.8,13.6 Q1.8,12.3 3.1,11.9 L5.4,11.2 L8,6.7 Q8.6,5.6 9.9,5.6 L15.6,5.6 Q16.7,5.6 17.4,6.4 L21.4,11.2 Q22.2,12.1 22.2,13.2 L22.2,16.9 Q22.2,18 21.1,18 L19.4,18 M9.2,18 L14.8,18"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M6.9,16.2 a1.8,1.8 0 1,0 0.01,0 Z M17.1,16.2 a1.8,1.8 0 1,0 0.01,0 Z"
+        android:fillColor="#FF000000" />
+    <!-- U-turn arrow. -->
+    <path
+        android:pathData="M9.6,9 L14.4,9 Q16.6,9 16.6,11.2 Q16.6,13.4 14.4,13.4 L11.2,13.4"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M8.4,13.4 L11.6,11.3 L11.6,15.5 Z"
+        android:fillColor="#FF000000" />
+</vector>
