@@ -387,7 +387,7 @@
     <string name="settings_climate_bar_docked">Barra siempre visible</string>
     <string name="settings_climate_bar_docked_desc">Deja una barra fija abajo, sobre todas las apps, y las reduce para que nunca las tape</string>
     <string name="settings_bar_views">Qué muestra la barra</string>
-    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla. Siempre muestra algo: el aire acondicionado o la hora</string>
+    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla. Siempre muestra algo: el aire acondicionado o la hora. El reproductor aparece cuando empieza la música del propio estéreo y no muestra la de un teléfono conectado por CarPlay o Android Auto</string>
     <string name="bar_next_view">Mostrar otra cosa</string>
     <string name="climate_waiting">Esperando al auto…</string>
     <string name="settings_floating_island">Isla de música flotante</string>

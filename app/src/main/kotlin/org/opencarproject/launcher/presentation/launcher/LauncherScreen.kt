@@ -484,6 +484,7 @@ fun LauncherScreen(
 
             // Notification island at top center (above everything except the sheets). While the phone
             // shows, in the middle of the dock instead, so it doesn't rest on the phone's own top edge.
+            val barShowsPlayer by ClimateOverlay.showsPlayer.collectAsStateWithLifecycle(false)
             NotificationIsland(
                 modifier = if (showPhone) {
                     val centering = with(density) { (dockHeight.toDp() - IslandCompactHeight) / 2 }.coerceAtLeast(0.dp)
@@ -502,6 +503,8 @@ fun LauncherScreen(
                 atBottom = showPhone,
                 onShownChange = { islandShown = it },
                 weatherWarnings = settings.weatherWarnings,
+                // In the dock it would sit right above the same track.
+                ownMusic = !(showPhone && barShowsPlayer),
             )
 
             // What was just removed can be put back for a few seconds; each removal starts the wait again.

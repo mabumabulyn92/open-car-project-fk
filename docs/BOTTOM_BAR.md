@@ -15,12 +15,15 @@ three chose next turn, speed and weather; climate buttons and volume completed t
   view changes only on events, by priority:
   1. a timed notice, one at a time and never queued: climate changed (5 s), new turn (8 s),
      weather warning (8 s, once per warning);
-  2. the latest of: the view the driver chose by tapping, or the player when the music started;
+  2. the latest of: the view the driver chose by tapping, or the player when the music started (it gives
+     way 15 s after a pause; a gap under 3 s, as between tracks, is not a start);
   3. at rest: climate, or the clock if it is enabled and the air conditioning is off or unknown;
      otherwise the first enabled view with something to show.
+- **The player is for the head unit's own music:** while a phone is connected, sessions of its receiver app and of
+  Bluetooth are left out (`MediaSessionSource.ownPlaying`, `core/pure/PhoneAudio`).
 - **Tap the free part of the centre** for the next enabled view that has something to show.
-- **Nothing moves under the finger:** no automatic change within 1 s of a touch; taps are ignored for
-  400 ms after a change. One short fade, no loops, no scrolling text.
+- **Nothing moves under the finger:** no automatic change within 1 s of a touch; taps, on buttons too, are
+  ignored for 400 ms after a change. One short fade, no loops, no scrolling text.
 - **Never stale:** a view whose data is missing or old is not available, and shows nothing invented.
 - **Without a climate service** (no CAN) there are no temperatures and no climate view: the clock takes
   its place, also when no chosen view has anything to show.
@@ -32,8 +35,7 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 2. A file in `presentation/widget/bar/`; the compiler asks for it, and for when it is available, in `BottomBar.kt`.
 3. Its source started and stopped in `BottomBar`, only while the view is chosen: never inside the view,
    which comes and goes.
-4. News worth a timed notice: `onNotice` in `rememberBarSignals`, only while the view is chosen. A start
-   that brings the view and keeps it: `BarViewPicker.choose`.
+4. News worth a timed notice: `onNotice` in `rememberBarSignals`, only while the view is chosen.
 5. A name in `BAR_VIEW_LABELS` (settings), left out where the device can't show it.
 
 ## Releases

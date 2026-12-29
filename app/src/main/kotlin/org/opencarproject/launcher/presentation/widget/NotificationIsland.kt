@@ -141,6 +141,8 @@ private val CallGreen = Color(0xFF34C759)
  * the alert was missed: an ongoing call (pulsing green dot), else the route being guided (next
  * turn, kept up to date), else the music playing (level meter), else the newest notification
  * (pulsing dot). A route alerts at each new turn, not at every distance update.
+ *
+ * Without [ownMusic] the head unit's own music is left out: the bottom bar shows it.
  */
 @Composable
 fun NotificationIsland(
@@ -149,6 +151,7 @@ fun NotificationIsland(
     atBottom: Boolean = false,
     onShownChange: (Boolean) -> Unit = {},
     weatherWarnings: Boolean = false,
+    ownMusic: Boolean = true,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -165,10 +168,12 @@ fun NotificationIsland(
     val active by LauncherNotificationListener.notifications.collectAsStateWithLifecycle()
     val newest = active.firstOrNull()
     val call by LauncherNotificationListener.call.collectAsStateWithLifecycle()
-    val playing by produceState<NowPlaying?>(null) {
+    fun leftOut(track: NowPlaying) = !ownMusic && track.packageName == MediaSessionSource.ownPlaying.value?.packageName
+    val leftOutNow by rememberUpdatedState(::leftOut)
+    val playing by produceState<NowPlaying?>(null, ownMusic) {
         // collectLatest: playing again within the grace period cancels the pending hide.
         MediaSessionSource.nowPlaying.collectLatest { track ->
-            if (track?.isPlaying == true && track.title.isNotBlank()) {
+            if (track?.isPlaying == true && track.title.isNotBlank() && !leftOut(track)) {
                 value = track
             } else {
                 delay(MEDIA_GRACE_MS)
@@ -201,7 +206,7 @@ fun NotificationIsland(
             }
             launch { LauncherNotificationListener.posted.collect { enqueue(context.toIslandItem(it)) } }
             // Song change: the island shows the new one with its cover art.
-            launch { MediaSessionSource.trackChanged.collect { enqueue(context.toIslandItem(it)) } }
+            launch { MediaSessionSource.trackChanged.collect { if (!leftOutNow(it)) enqueue(context.toIslandItem(it)) } }
         }
     }
 
