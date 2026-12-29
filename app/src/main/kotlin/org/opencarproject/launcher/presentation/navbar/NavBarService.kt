@@ -18,8 +18,9 @@ import org.opencarproject.launcher.data.source.RootShell
 
 /**
  * Replaces the look of the system's back / home / recents buttons. Only an accessibility service
- * may draw above the system bars and press those buttons; this one asks for no events and can't
- * read the screen (see `res/xml/nav_bar_service.xml`). The system's bar stays underneath, so if the
+ * may draw above the system bars and press those buttons; this one can't inspect the screen (see
+ * `res/xml/nav_bar_service.xml`) and asks for no events, except where the buttons are in the status
+ * bar: there it is told when the notification shade opens and closes. The system's bar stays underneath, so if the
  * launcher stops, the car is never left without buttons.
  */
 class NavBarService : AccessibilityService() {
@@ -29,6 +30,13 @@ class NavBarService : AccessibilityService() {
     override fun onServiceConnected() {
         window?.stop()
         window = NavBarWindow(this).also { it.start() }
+        // Only to know when the notification shade opens over the buttons in the status bar.
+        if (StatusBarButtons.find(this) != null) {
+            serviceInfo = serviceInfo.apply {
+                eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+                packageNames = arrayOf(StatusBarButtons.SYSTEM_UI)
+            }
+        }
         _connected.value = true
     }
 
@@ -48,7 +56,12 @@ class NavBarService : AccessibilityService() {
         _connected.value = false
     }
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        val change = event?.contentChangeTypes ?: return
+        // The text that comes with it (what the shade shows) is never looked at.
+        if (change and AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED != 0) window?.onShade(true)
+        if (change and AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED != 0) window?.onShade(false)
+    }
     override fun onInterrupt() = Unit
 
     companion object {

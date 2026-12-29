@@ -43,6 +43,8 @@ import org.opencarproject.launcher.presentation.navbar.action
 internal fun SettingItems.navigationBar(settings: LauncherSettings, onChange: ((LauncherSettings) -> LauncherSettings) -> Unit, work: SettingsWork) {
     val on = settings.navBar
     val parent = R.string.settings_nav_bar
+    // Buttons that stay in the places of the status bar have no order, position or company to choose.
+    val movable = on && !work.navInStatusBar
     switch(
         parent, R.string.settings_nav_bar_desc, on,
         below = if (on) { { NavBarStatus(settings, work) } } else null,
@@ -80,9 +82,9 @@ internal fun SettingItems.navigationBar(settings: LauncherSettings, onChange: ((
         ),
         settings.navBarAlign,
         parent = parent,
-        visible = on,
+        visible = movable,
     ) { v -> onChange { it.copy(navBarAlign = v) } }
-    switch(R.string.settings_nav_back_right, R.string.settings_nav_back_right_desc, settings.navBackOnRight, parent = parent, visible = on) { v ->
+    switch(R.string.settings_nav_back_right, R.string.settings_nav_back_right_desc, settings.navBackOnRight, parent = parent, visible = movable) { v ->
         onChange { it.copy(navBackOnRight = v) }
     }
     catalog(
@@ -96,7 +98,7 @@ internal fun SettingItems.navigationBar(settings: LauncherSettings, onChange: ((
         settings.navExtraButton,
         onSelect = { v -> onChange { it.copy(navExtraButton = v) } },
         parent = parent,
-        visible = on,
+        visible = movable,
     ) { button, preview ->
         Box(preview.background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
             button.action?.let { NavGlyph(it, settings.navIconStyle, MaterialTheme.colorScheme.onSurface, Modifier.size(24.dp)) }
@@ -115,6 +117,8 @@ internal fun SettingItems.navigationBar(settings: LauncherSettings, onChange: ((
     }
 }
 
+private val STATUS_BAR_ORDER = listOf(NavAction.HOME, NavAction.RECENTS, NavAction.BACK)
+
 /** How to turn the bar's service on while it is off, and the bar as it looks with the options below. */
 @Composable
 private fun NavBarStatus(settings: LauncherSettings, work: SettingsWork) {
@@ -128,8 +132,8 @@ private fun NavBarStatus(settings: LauncherSettings, work: SettingsWork) {
             .height(56.dp)
             .clip(RoundedCornerShape(16.dp))
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
-    ) { NavBar(settings, NavBarState(), onCommand = {}) }
-    Description(stringResource(R.string.settings_nav_bar_gestures))
+    ) { NavBar(settings, NavBarState(), onCommand = {}, fixed = STATUS_BAR_ORDER.takeIf { work.navInStatusBar }) }
+    Description(stringResource(if (work.navInStatusBar) R.string.settings_nav_bar_gestures_status_bar else R.string.settings_nav_bar_gestures))
 }
 
 /** One tap with root; otherwise the system's Accessibility screen. */

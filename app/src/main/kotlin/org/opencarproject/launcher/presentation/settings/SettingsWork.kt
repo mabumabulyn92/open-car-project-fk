@@ -29,6 +29,7 @@ import org.opencarproject.launcher.data.source.UpdateSource
 import org.opencarproject.launcher.data.source.VehicleSignals
 import org.opencarproject.launcher.presentation.navbar.NavBarService
 import org.opencarproject.launcher.presentation.navbar.RootResult
+import org.opencarproject.launcher.presentation.navbar.StatusBarButtons
 import org.opencarproject.launcher.presentation.widget.installedNavigationApps
 
 /** What this device has that some settings need. Empty until [load] answers: those settings aren't listed. */
@@ -107,6 +108,8 @@ internal class SettingsWork(private val context: Context, val scope: CoroutineSc
 
     // ---- Navigation bar ----
 
+    /** This head unit's buttons are in the status bar, each in its own fixed place. */
+    val navInStatusBar by lazy { StatusBarButtons.find(context) != null }
     var enablingNavBar by mutableStateOf(false)
         private set
     var navBarResult by mutableStateOf(RootResult.ON)
