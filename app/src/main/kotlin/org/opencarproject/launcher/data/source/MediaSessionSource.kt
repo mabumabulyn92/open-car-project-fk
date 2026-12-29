@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import org.opencarproject.launcher.core.pure.PhoneAudio
 
 /** What's playing now, read from the active MediaSession. */
 data class NowPlaying(
@@ -63,12 +64,24 @@ object MediaSessionSource {
     private val _nowPlaying = MutableStateFlow<NowPlaying?>(null)
     val nowPlaying: StateFlow<NowPlaying?> = _nowPlaying.asStateFlow()
 
+    private val _ownPlaying = MutableStateFlow<NowPlaying?>(null)
+    /**
+     * The live session of the head unit itself, never a remembered track: [nowPlaying] too, except
+     * while a phone is connected (Android Auto / CarPlay) and the audio of the phone comes first there.
+     */
+    val ownPlaying: StateFlow<NowPlaying?> = _ownPlaying.asStateFlow()
+
     /** Emitted when another track starts (not on pause/resume of the same one). */
     private val _trackChanged = MutableSharedFlow<NowPlaying>(extraBufferCapacity = 4)
     val trackChanged: SharedFlow<NowPlaying> = _trackChanged.asSharedFlow()
 
     var controller: MediaController? = null
         private set
+
+    /** The one behind [ownPlaying]; the same object as [controller] when it is the same session. */
+    var ownController: MediaController? = null
+        private set
+    private var phoneConnected = false
 
     private var users = 0
     private var manager: MediaSessionManager? = null
@@ -79,7 +92,7 @@ object MediaSessionSource {
         override fun onQueueChanged(queue: MutableList<MediaSession.QueueItem>?) = publish()
         override fun onPlaybackStateChanged(state: PlaybackState?) {
             // If another session started playing or this one became unusable, re-select.
-            if (controller?.isUsable() == false) attach(manager?.activeSessionsOrEmpty()) else publish()
+            if (controller?.isUsable() == false || ownController?.isUsable() == false) attach(manager?.activeSessionsOrEmpty()) else publish()
         }
         override fun onSessionDestroyed() = attach(manager?.activeSessionsOrEmpty())
     }
@@ -108,13 +121,19 @@ object MediaSessionSource {
         if (!registered) return register(context)
         val m = manager ?: return
         val sessions = m.activeSessionsOrEmpty()
-        if (pick(sessions)?.sessionToken == controller?.sessionToken) return
+        if (follows(pick(sessions), pickOwn(sessions))) return
         Log.i(TAG, "missed session change, resyncing")
         runCatching {
             m.removeOnActiveSessionsChangedListener(sessionsListener)
             m.addOnActiveSessionsChangedListener(sessionsListener, listenerComponent, main)
         }.onFailure { Log.w(TAG, "can't re-register sessions listener", it) }
         attach(sessions)
+    }
+
+    /** A phone was connected or disconnected (Android Auto / CarPlay): [ownPlaying] may be another session. */
+    fun onPhoneLink(connected: Boolean) {
+        phoneConnected = connected
+        if (registered) attach(manager?.activeSessionsOrEmpty())
     }
 
     /**
@@ -153,9 +172,9 @@ object MediaSessionSource {
         users = 0
         registered = false
         runCatching { manager?.removeOnActiveSessionsChangedListener(sessionsListener) }
-        controller?.unregisterCallback(callback)
-        controller = null
+        follow(null, null)
         manager = null
+        _ownPlaying.value = null
         _nowPlaying.value = null
     }
 
@@ -168,11 +187,23 @@ object MediaSessionSource {
      */
     private fun attach(sessions: List<MediaController>?) {
         val pick = pick(sessions)
-        if (pick?.sessionToken == controller?.sessionToken) return publish()
-        controller?.unregisterCallback(callback)
-        controller = pick?.also { it.registerCallback(callback, main) }
+        val own = pickOwn(sessions)
+        if (!follows(pick, own)) follow(pick, own)
         publish()
     }
+
+    private fun follows(pick: MediaController?, own: MediaController?) =
+        pick?.sessionToken == controller?.sessionToken && own?.sessionToken == ownController?.sessionToken
+
+    private fun follow(pick: MediaController?, own: MediaController?) {
+        setOfNotNull(controller, ownController).forEach { it.unregisterCallback(callback) }
+        controller = pick
+        ownController = if (own?.sessionToken == pick?.sessionToken) pick else own
+        setOfNotNull(controller, ownController).forEach { it.registerCallback(callback, main) }
+    }
+
+    private fun pickOwn(sessions: List<MediaController>?): MediaController? =
+        pick(if (phoneConnected) sessions?.filterNot { PhoneAudio.isFromPhone(it.packageName) } else sessions)
 
     private fun pick(sessions: List<MediaController>?): MediaController? {
         val usable = sessions.orEmpty().filter { it.isUsable() }
@@ -195,6 +226,8 @@ object MediaSessionSource {
 
     private fun publish() {
         val live = controller?.toNowPlaying()
+        // Before the other one: who reads both compares them.
+        _ownPlaying.value = if (ownController === controller) live else ownController?.toNowPlaying()
         live?.let(::remember)
         val next = live ?: lastTrack()
         _nowPlaying.value = next

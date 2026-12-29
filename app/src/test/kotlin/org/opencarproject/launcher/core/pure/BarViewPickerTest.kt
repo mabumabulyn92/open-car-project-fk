@@ -5,12 +5,14 @@ import org.junit.Test
 import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.BarView.CLIMATE
 import org.opencarproject.launcher.core.model.BarView.CLOCK
+import org.opencarproject.launcher.core.model.BarView.PLAYER
 import org.opencarproject.launcher.core.pure.BarViewPicker.Pick
 
 class BarViewPickerTest {
 
     private val picker = BarViewPicker()
     private val both = setOf(CLIMATE, CLOCK)
+    private val all = setOf(CLIMATE, CLOCK, PLAYER)
 
     private fun pick(nowMs: Long, views: Set<BarView> = both, climateOn: Boolean = true) = picker.pick(views, climateOn, nowMs)
 
@@ -78,8 +80,8 @@ class BarViewPickerTest {
     @Test
     fun `the chosen view gives way to a notice and comes back`() {
         pick(0)
-        picker.choose(CLOCK)
-        assertEquals(CLOCK, pick(100).view)
+        picker.next(both, 500)
+        assertEquals(CLOCK, pick(500).view)
         picker.notice(CLIMATE, 5_000, nowMs = 1_000)
         assertEquals(CLIMATE, pick(1_000).view)
         assertEquals(CLOCK, pick(6_000).view)
@@ -114,8 +116,8 @@ class BarViewPickerTest {
 
     @Test
     fun `a chosen view comes back with its data`() {
-        pick(0)
-        picker.choose(CLIMATE)
+        pick(0, climateOn = false)
+        picker.next(both, 500)
         assertEquals(CLOCK, pick(1_000, setOf(CLOCK)).view)
         assertEquals(CLIMATE, pick(2_000, climateOn = false).view)
     }
@@ -143,6 +145,90 @@ class BarViewPickerTest {
     fun `only chosen views with data can be shown`() {
         assertEquals(setOf(CLIMATE), BarViewPicker.showable(emptySet()) { true })
         assertEquals(setOf(CLOCK), BarViewPicker.showable(both) { it != CLIMATE })
-        assertEquals(emptySet<BarView>(), BarViewPicker.showable(setOf(CLIMATE)) { it != CLIMATE })
+        assertEquals(setOf(CLIMATE), BarViewPicker.showable(setOf(CLIMATE, PLAYER)) { it != PLAYER })
+        assertEquals(emptySet<BarView>(), BarViewPicker.showable(setOf(PLAYER)) { it != PLAYER })
+    }
+
+    @Test
+    fun `the clock takes the place of a climate the car doesn't have`() {
+        assertEquals(setOf(CLOCK), BarViewPicker.showable(setOf(CLIMATE)) { it != CLIMATE })
+        assertEquals(setOf(CLOCK, PLAYER), BarViewPicker.showable(setOf(CLIMATE, PLAYER)) { it != CLIMATE })
+    }
+
+    @Test
+    fun `music brings the player, which gives way a while after it stops`() {
+        assertEquals(CLIMATE, pick(0, all).view)
+        picker.musicStarted(10_000)
+        assertEquals(Pick(PLAYER, null), pick(10_000, all))
+        picker.musicStopped(20_000)
+        assertEquals(Pick(PLAYER, 35_000), pick(20_000, all))
+        assertEquals(Pick(PLAYER, 35_000), pick(34_999, all))
+        assertEquals(Pick(CLIMATE, null), pick(35_000, all))
+        picker.musicStarted(50_000)
+        assertEquals(PLAYER, pick(50_000, all).view)
+    }
+
+    @Test
+    fun `music that goes on in time keeps the player`() {
+        pick(0, all)
+        picker.musicStarted(0)
+        picker.musicStopped(10_000)
+        picker.musicStarted(20_000)
+        assertEquals(Pick(PLAYER, null), pick(40_000, all))
+    }
+
+    @Test
+    fun `the player gives way to what the driver had chosen before`() {
+        pick(0, all)
+        picker.next(all, 1_000)
+        picker.musicStarted(10_000)
+        assertEquals(PLAYER, pick(10_000, all).view)
+        picker.musicStopped(20_000)
+        assertEquals(CLOCK, pick(35_000, all).view)
+    }
+
+    @Test
+    fun `a tap wins over the player until music starts again, not between two tracks`() {
+        pick(0, all)
+        picker.musicStarted(1_000)
+        pick(1_000, all)
+        picker.next(all, 2_000)
+        assertEquals(CLIMATE, pick(2_000, all).view)
+        picker.musicStopped(60_000)
+        picker.musicStarted(60_500)
+        assertEquals(CLIMATE, pick(60_500, all).view)
+        picker.musicStopped(70_000)
+        picker.musicStarted(73_000)
+        assertEquals(PLAYER, pick(73_000, all).view)
+    }
+
+    @Test
+    fun `a paused player chosen by a tap stays`() {
+        pick(0, all)
+        picker.musicStarted(0)
+        pick(0, all)
+        picker.musicStopped(10_000)
+        // Away and back before the time is up.
+        for (tap in 1..3) {
+            picker.next(all, 10_000L + tap * 1_000)
+            pick(10_000L + tap * 1_000, all)
+        }
+        assertEquals(Pick(PLAYER, null), pick(60_000, all))
+    }
+
+    @Test
+    fun `music at start-up brings the player at once`() {
+        picker.musicStopped(100)
+        assertEquals(CLIMATE, pick(100, all).view)
+        picker.musicStarted(200)
+        assertEquals(PLAYER, pick(200, all).view)
+    }
+
+    @Test
+    fun `a player that is gone gives way at once`() {
+        pick(0, all)
+        picker.musicStarted(0)
+        assertEquals(PLAYER, pick(0, all).view)
+        assertEquals(CLIMATE, pick(1_000, both).view)
     }
 }

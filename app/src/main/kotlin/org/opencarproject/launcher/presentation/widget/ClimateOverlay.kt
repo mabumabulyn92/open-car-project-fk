@@ -23,13 +23,17 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.opencarproject.launcher.data.embed.RootAdb
 import org.opencarproject.launcher.data.source.RootShell
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
+import org.opencarproject.launcher.core.model.BarView
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.ThemeMode
 import org.opencarproject.launcher.core.pure.DockedStrip
@@ -81,6 +85,9 @@ object ClimateOverlay {
     val active: StateFlow<Boolean> = _active
 
     private val settings = MutableStateFlow(LauncherSettings())
+    /** The docked bar is up with the player among its views: nothing else has to repeat that music. */
+    val showsPlayer: Flow<Boolean> =
+        combine(_active, settings) { up, s -> up && s.climateBarDocked && BarView.PLAYER in s.barViews }.distinctUntilChanged()
     private var scope: CoroutineScope? = null
     private var view: ComposeView? = null
     private var owner: OverlayOwner? = null

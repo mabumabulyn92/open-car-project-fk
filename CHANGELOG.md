@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Player in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. It comes up by itself
+  when the stereo's own music starts, also below CarPlay / Android Auto, with the cover, the title and large buttons,
+  and gives way 15 seconds after a pause. The music of the connected phone doesn't bring it up. The floating music
+  island and the one in the dock don't repeat the same track
+
 ## [0.40.0] - 2026-12-29
 
 ### Added
