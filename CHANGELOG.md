@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Player in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. It comes up by itself
+  when the stereo's own music starts, also below CarPlay / Android Auto, with the cover, the title and large buttons,
+  and gives way 15 seconds after a pause. The music of the connected phone doesn't bring it up. The floating music
+  island and the one in the dock don't repeat the same track
+
 ## [0.40.0] - 2026-12-29
 
 ### Added
@@ -13,10 +20,6 @@ All notable changes to this project are documented here. The format follows
 - **The always-visible bar can show the time:** choose it in Settings > Bars > **What the bar shows**, next to the
   air conditioning. Tap the middle of the bar to change it; the time also shows by itself while the air
   conditioning is off, and a change in the air conditioning shows for 5 seconds. Without choosing it, the bar stays as it was
-- **Player in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. It comes up by itself
-  when the stereo's own music starts, also below CarPlay / Android Auto, with the cover, the title and large buttons,
-  and gives way 15 seconds after a pause. The music of the connected phone doesn't bring it up. The floating music
-  island and the one in the dock don't repeat the same track
 - **Always-visible bar on stereos without a climate service:** it shows the time, without temperatures
 
 ### Changed
