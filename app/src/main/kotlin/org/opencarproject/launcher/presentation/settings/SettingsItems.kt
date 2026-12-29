@@ -435,10 +435,12 @@ private fun SettingItems.bars(settings: LauncherSettings, nativeAcPopup: Boolean
                 parent = R.string.settings_climate_bar_docked,
                 visible = settings.bottomBar,
             ) {
-                SwitchGrid(stringResource(R.string.settings_bar_views), stringResource(R.string.settings_bar_views_desc), views, { it in settings.barViews }) { view, on ->
-                    onChange { it.copy(barViews = if (on) it.barViews + view else it.barViews - view) }
+                Column {
+                    SwitchGrid(stringResource(R.string.settings_bar_views), stringResource(R.string.settings_bar_views_desc), views, { it in settings.barViews }) { view, on ->
+                        onChange { it.copy(barViews = if (on) it.barViews + view else it.barViews - view) }
+                    }
+                    if (BarView.SPEED in settings.barViews) LocationPermission()
                 }
-                if (BarView.SPEED in settings.barViews) LocationPermission()
             }
         }
         if (nativeAcPopup != null) {
