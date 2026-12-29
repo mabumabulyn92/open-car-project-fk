@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-29
+
 ### Added
 
 - **The always-visible bar can show the time:** choose it in Settings > Bars > **What the bar shows**, next to the
@@ -25,6 +27,20 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - The clock is right at once after the stereo wakes up or its time changes, not up to a minute later
+
+### Screenshots
+
+**The always-visible bar can show the time:** the bar with the air conditioning and, after a tap on its middle, with the time.
+
+![Bottom bar with the air conditioning, and the same bar with the time](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.40.0/bar-views.png)
+
+Choose what it shows in Settings > Bars.
+
+![Always-visible bar setting with a switch for the air conditioning and one for the time](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.40.0/setting.png)
+
+**Stereos without a climate service:** the bar shows the time, over any app.
+
+![Bottom bar with only the time, over another app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.40.0/bar-no-climate.png)
 
 ## [0.39.0] - 2026-12-27
 
@@ -1233,7 +1249,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.39.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.40.0...develop
+[0.40.0]: https://github.com/maldos23/open-car-project/compare/v0.39.0...v0.40.0
 [0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.39.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
