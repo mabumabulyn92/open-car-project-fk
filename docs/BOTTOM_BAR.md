@@ -30,7 +30,8 @@ three chose next turn, speed and weather; climate buttons and volume completed t
   Pressing one keeps the climate for another 5 s, whether or not the car answers.
 - **Weather:** at most 45 minutes old (`WeatherSchedule.CURRENT_MAX_AGE_MS`: it is fetched every 15, so two refreshes may
   fail), and only with the location allowed. A warning is announced once (`core/pure/WarningNews`, saved across restarts),
-  however many updates repeat it. It says "possible ice", never ice: the forecast knows the air, not the road.
+  however many updates repeat it; with Home in front and its own warnings on, its island does it instead
+  of the bar. It says "possible ice", never ice: the forecast knows the air, not the road.
 - **Volume:** the stereo's own where there is one, else Android's (`MusicVolume`). Presses count from the level shown, not
   from what the stereo last answered (`core/pure/VolumeDial`). Pressing keeps the view for 5 s, and while it is
   up the launcher's floating volume indicator stays hidden.
@@ -38,6 +39,14 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 - **Without a climate service** (no CAN) there are no temperatures and no climate view: the clock takes
   its place, also when no chosen view has anything to show.
 - Buttons are at least 48 dp; text comes from `strings.xml` in five languages.
+
+## Speed, weather and Android's location rules
+
+Without the background location permission, which the launcher doesn't ask for, Android gives no location to an app that
+is only an overlay. So while the speed or the weather is chosen (`LauncherSettings.barUsesLocation`), `AssistService`
+(the location foreground service of the driver assists, with its fixed notification) runs, whether or not any assist is
+on. It can only start with Home in front: if Android ends the launcher while another app is, there is no speed, and the
+weather can't be fetched for where the car is, until Home shows again. The location is used only with the screen on.
 
 ## Adding a view
 
@@ -55,7 +64,7 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 | 0.40.0 | Changing centre, tap to change, clock and climate; the bar also without a CAN service |
 | 0.41.0 | Player of the head unit's own music; automatic, also under CarPlay |
 | 0.42.0 | Climate buttons: defoggers, A/C, AUTO, recirculation (what the car accepts) |
-| 0.43.0 | Next turn, and speed in red above the driver's limit |
+| 0.44.0 | Next turn, and speed in red above the driver's limit |
 | 0.45.0 | Outside weather with rain and ice warnings, and volume |
 
 ## Left out

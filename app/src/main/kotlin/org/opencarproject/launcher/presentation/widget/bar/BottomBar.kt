@@ -44,6 +44,7 @@ import org.opencarproject.launcher.data.source.MediaSessionSource
 import org.opencarproject.launcher.data.source.NowPlaying
 import org.opencarproject.launcher.presentation.common.VehicleIndicators
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
+import org.opencarproject.launcher.presentation.widget.FloatingIsland
 import org.opencarproject.launcher.presentation.widget.TempWithBars
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
 
@@ -144,6 +145,8 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
                         }
                         BarView.CLOCK -> ClockView(settings.timeFormat)
                         BarView.PLAYER -> signals.track?.let { track -> PlayerView(track) }
+                        BarView.ROUTE -> signals.route?.let { route -> RouteView(route) }
+                        BarView.SPEED -> SpeedView(signals.speed, settings.speedUnit)
                         BarView.WEATHER -> signals.weather?.let { weather -> WeatherView(weather, settings.temperatureUnit) }
                         BarView.VOLUME -> signals.volume.percent?.let { percent ->
                             VolumeView(percent) { steps ->
@@ -180,6 +183,9 @@ private class BarSignals(
     val climateCommands: Set<String>,
     /** Live track of the head unit's own music; null while the player isn't chosen. */
     val track: NowPlaying?,
+    /** The turn being guided; null while the route isn't chosen. */
+    val route: BarRoute?,
+    val speed: BarSpeed,
     /** Null without a recent report, or while the weather isn't chosen. */
     val weather: BarWeather?,
     val volume: BarVolume,
@@ -199,6 +205,8 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         // Players report every position: only what the view shows counts.
         MediaSessionSource.ownPlaying.map { t -> t?.takeIf { it.title.isNotBlank() } }.distinctUntilChanged(::looksTheSame)
     }.collectAsStateWithLifecycle(null)
+    val route = rememberBarRoute(chosen = BarView.ROUTE in settings.barViews)
+    val speed = rememberBarSpeed(settings)
     val weather = rememberBarWeather(chosen = BarView.WEATHER in settings.barViews)
     val volume = rememberBarVolume(chosen = BarView.VOLUME in settings.barViews)
     val views = BarViewPicker.showable(settings.barViews) {
@@ -206,6 +214,8 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
             BarView.CLIMATE -> hasClimate
             BarView.CLOCK -> true
             BarView.PLAYER -> track != null
+            BarView.ROUTE -> route != null
+            BarView.SPEED -> speed.known
             BarView.WEATHER -> weather != null
             BarView.VOLUME -> volume.percent != null
         }
@@ -216,9 +226,13 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         climate = reading ?: return@LaunchedEffect
         if (previous != null && previous != reading && BarView.CLIMATE in views) onNotice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
     }
-    NewWarningEffect(weather?.warning) { onNotice(BarView.WEATHER, BarViewPicker.WARNING_NOTICE_MS) }
+    NewTurnEffect(route) { onNotice(BarView.ROUTE, BarViewPicker.TURN_NOTICE_MS) }
+    NewWarningEffect(weather?.warning) {
+        // Home's island announces the same one.
+        if (!settings.weatherWarnings || !FloatingIsland.launcherVisible.value) onNotice(BarView.WEATHER, BarViewPicker.WARNING_NOTICE_MS)
+    }
     val commands = if (settings.barClimateButtons) ready?.commands.orEmpty() else emptySet()
-    return BarSignals(climate ?: OFF, hasClimate, commands, track, weather, volume, views)
+    return BarSignals(climate ?: OFF, hasClimate, commands, track, route, speed, weather, volume, views)
 }
 
 /** What the bar shows before the car has reported any climate state. */

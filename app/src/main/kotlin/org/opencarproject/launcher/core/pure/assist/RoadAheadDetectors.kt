@@ -56,13 +56,16 @@ class BumpAheadDetector(private val memory: RoadMemory) : AssistDetector {
     private val lateBraking = LateBraking()
     private var shownAt: Long? = null
 
+    /** Speak before every bump, not only when late to slow down. */
+    var always = false
+
     override fun update(sample: DriveSample): AssistAlert? {
         lateBraking.update(sample)
-        if (sample.kmh < MIN_KMH || shownAt?.let { sample.elapsedMs - it < QUIET_MS } == true) return null
+        if (sample.kmh < (if (always) MIN_ALWAYS_KMH else MIN_KMH) || shownAt?.let { sample.elapsedMs - it < QUIET_MS } == true) return null
         val ahead = memory.ahead(RoadPlaceKind.BUMP, sample, sample.speedMps * WARN_SECONDS).firstOrNull { it.trusted } ?: return null
         // Too close to do anything about it: it would only startle.
         if (ahead.distanceM < sample.speedMps * MIN_SECONDS) return null
-        return if (lateBraking.isLate(lateBraking.needed(sample.speedMps, BUMP_SPEED_MPS, ahead.distanceM), LATE_BRAKING_MPS2)) AssistAlert(DriverAssist.BUMP) else null
+        return if (always || lateBraking.isLate(lateBraking.needed(sample.speedMps, BUMP_SPEED_MPS, ahead.distanceM), LATE_BRAKING_MPS2)) AssistAlert(DriverAssist.BUMP) else null
     }
 
     override fun onShown(sample: DriveSample) {
@@ -71,6 +74,9 @@ class BumpAheadDetector(private val memory: RoadMemory) : AssistDetector {
 
     companion object {
         const val MIN_KMH = 35f
+
+        /** Slower than this the bump is no surprise to anyone. */
+        const val MIN_ALWAYS_KMH = 15f
         const val WARN_SECONDS = 7f
         const val MIN_SECONDS = 1.5f
         const val BUMP_SPEED_MPS = 25 / 3.6f
@@ -95,6 +101,9 @@ class CurveAheadDetector(private val memory: RoadMemory) : AssistDetector {
     private var shown: Int? = null
     private var shownAt = 0L
 
+    /** Speak before every curve above its comfortable speed, not only when late to slow down. */
+    var always = false
+
     override fun update(sample: DriveSample): AssistAlert? {
         candidate = null
         lateBraking.update(sample)
@@ -104,9 +113,10 @@ class CurveAheadDetector(private val memory: RoadMemory) : AssistDetector {
         if (ahead.id == shown && sample.elapsedMs - shownAt < QUIET_MS) return null
         val usual = ahead.place.usualMps2 * USUAL_MARGIN
         val limit = if (sample.yawFromGps) usual.coerceIn(LATE_BRAKING_GPS_MPS2, LATE_BRAKING_MPS2) else usual.coerceIn(LATE_BRAKING_MPS2, HARD_BRAKING_MPS2)
-        if (!lateBraking.isLate(needed(sample, ahead), limit)) return null
-        candidate = ahead.id
         val comfortable = (sqrt(COMFORT_LATERAL_MPS2 * abs(ahead.place.radiusM)) * 3.6f / 5).toInt() * 5
+        val announce = always && sample.kmh > comfortable && ahead.distanceM <= sample.speedMps * ANNOUNCE_SECONDS
+        if (!announce && !lateBraking.isLate(needed(sample, ahead), limit)) return null
+        candidate = ahead.id
         return AssistAlert(DriverAssist.CURVE, kmh = comfortable, left = ahead.place.radiusM > 0)
     }
 
@@ -141,6 +151,7 @@ class CurveAheadDetector(private val memory: RoadMemory) : AssistDetector {
         const val HARD_BRAKING_MPS2 = 5f
         const val USUAL_MARGIN = 1.2f
         const val MAX_DISTANCE_M = 300f
+        const val ANNOUNCE_SECONDS = 7f
         const val QUIET_MS = 60_000L
     }
 }

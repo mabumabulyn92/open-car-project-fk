@@ -2,31 +2,50 @@ package org.opencarproject.launcher.presentation.settings
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.AssistAlert
+import org.opencarproject.launcher.core.model.AssistStatus
 import org.opencarproject.launcher.core.model.DriverAssist
 import org.opencarproject.launcher.core.model.LauncherSettings
+import org.opencarproject.launcher.core.model.PlaceOutcome
 import org.opencarproject.launcher.core.model.SpeedSource
 import org.opencarproject.launcher.core.pure.SpeedUnits
+import org.opencarproject.launcher.core.pure.assist.JoltDetector
+import org.opencarproject.launcher.data.source.DriveReader
+import org.opencarproject.launcher.data.source.RoadMapSource
 import org.opencarproject.launcher.data.source.SpeedReader
 import org.opencarproject.launcher.presentation.assist.DriverAssists
-import org.opencarproject.launcher.presentation.common.activeSpeedAlertKmh
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
+import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
 /** Name and description of each driver assist, simplest first. */
 private val ASSIST_LABELS = listOf(
@@ -54,8 +73,8 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
         ) { v -> onChange { it.copy(driverAssists = if (v) it.driverAssists + assist else it.driverAssists - assist) } }
         if (assist == DriverAssist.SPEED) {
             // The same speed for both: the alert says it once, over any app; this one lasts while above it.
-            val shown = settings.speedScene || settings.showSpeedDial
-            val measured = settings.speedSource == SpeedSource.GPS
+            val shown = settings.speedScene || settings.showSpeedDial || settings.barHasSpeed
+            val measured = settings.speedSource == SpeedSource.GPS || settings.barHasSpeed
             switch(
                 R.string.settings_speed_alert,
                 if (measured) R.string.settings_speed_alert_desc else R.string.settings_speed_alert_needs_gps,
@@ -67,7 +86,7 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
                 R.string.settings_assist_speed_limit,
                 titleArg = SpeedUnits.label(SpeedUnits.usesMph(settings.speedUnit, Locale.getDefault().country)),
                 parent = title,
-                visible = assist in on || settings.activeSpeedAlertKmh != null && shown,
+                visible = assist in on || settings.speedAlert && measured && shown,
             ) {
                 SpeedThreshold(R.string.settings_assist_speed_limit, settings.assistSpeedLimitKmh, settings.speedUnit) { v -> onChange { it.copy(assistSpeedLimitKmh = v) } }
             }
@@ -75,6 +94,18 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
     }
     item(R.string.settings_assist_sound, about = listOf(R.string.settings_assist_sound_desc), parent = R.string.settings_assists, nested = false, visible = firstOn != null) {
         SwitchRow(stringResource(R.string.settings_assist_sound), stringResource(R.string.settings_assist_sound_desc), settings.assistSound) { v -> onChange { it.copy(assistSound = v) } }
+    }
+    switch(
+        R.string.settings_assist_always, R.string.settings_assist_always_desc, settings.assistAlways,
+        parent = R.string.settings_assists, nested = false, visible = DriverAssist.BUMP in on || DriverAssist.CURVE in on,
+    ) { v -> onChange { it.copy(assistAlways = v) } }
+    switch(
+        R.string.settings_assist_map, R.string.settings_assist_map_desc, settings.assistMap,
+        parent = R.string.settings_assists, nested = false, visible = DriverAssist.BUMP in on || DriverAssist.CURVE in on,
+        below = if (settings.assistMap) { { RoadMapStatus() } } else null,
+    ) { v -> onChange { it.copy(assistMap = v) } }
+    item(R.string.settings_assist_status, about = listOf(R.string.settings_assist_status_desc), parent = R.string.settings_assists, nested = false, visible = firstOn != null) {
+        AssistStatusBlock(on)
     }
     // Always there: whoever turned the assists off must still be able to erase the places.
     item(R.string.settings_assist_forget) {
@@ -98,6 +129,90 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
         }
     }
 }
+
+/** Which map is in use, and the credit its license asks for. */
+@Composable
+private fun RoadMapStatus() {
+    val context = LocalContext.current
+    val state by RoadMapSource.state.collectAsStateWithLifecycle()
+    val map = state.map
+    Text(
+        when {
+            map != null -> stringResource(
+                R.string.assist_map_ready,
+                LocalDate.ofEpochDay(map.epochDay.toLong()).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)),
+                Formatter.formatShortFileSize(context, state.sizeBytes),
+            )
+            state.downloading -> stringResource(R.string.assist_map_downloading)
+            else -> stringResource(R.string.assist_map_waiting)
+        },
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    // Many units have no browser.
+    SettingButton(stringResource(R.string.assist_map_credit), {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, OSM_COPYRIGHT.toUri())) }
+            .onFailure { Toast.makeText(context, OSM_COPYRIGHT, Toast.LENGTH_LONG).show() }
+    })
+}
+
+private const val OSM_COPYRIGHT = "https://www.openstreetmap.org/copyright"
+
+/** What the assists are receiving, once a second: a silent assist and a broken one look the same otherwise. */
+@Composable
+private fun AssistStatusBlock(on: Set<DriverAssist>) {
+    val context = LocalContext.current
+    val status by produceState(DriverAssists.status()) {
+        while (true) {
+            value = DriverAssists.status()
+            delay(1_000)
+        }
+    }
+    val lines = status?.let { statusLines(it, on) }
+        ?: listOf(stringResource(if (DriverAssists.hasPermissions(context)) R.string.assist_status_starting else R.string.assist_status_permission))
+    SettingBlock(stringResource(R.string.settings_assist_status), stringResource(R.string.settings_assist_status_desc)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        }
+    }
+}
+
+@Composable
+private fun statusLines(status: AssistStatus, on: Set<DriverAssist>): List<String> = buildList {
+    val age = status.fixAgeMs
+    val accuracy = status.accuracyM?.roundToInt()
+    add(
+        when {
+            age == null -> stringResource(R.string.assist_status_gps_none)
+            age > STALE_FIX_MS -> stringResource(R.string.assist_status_gps_lost, (age / 1000).toInt())
+            accuracy == null -> stringResource(R.string.assist_status_gps_ok)
+            accuracy > DriveReader.MAX_ACCURACY_M -> stringResource(R.string.assist_status_gps_poor, accuracy)
+            else -> stringResource(R.string.assist_status_gps, accuracy)
+        },
+    )
+    if (DriverAssist.BUMP in on) {
+        add(
+            when {
+                status.sensorHz == 0 -> stringResource(R.string.assist_status_sensor_off)
+                status.sensorHz < JoltDetector.MIN_RATE_HZ -> stringResource(R.string.assist_status_sensor_slow, status.sensorHz)
+                else -> stringResource(R.string.assist_status_sensor, status.sensorHz, status.strongestJolt)
+            },
+        )
+        add(stringResource(R.string.assist_status_bumps, status.bumps, status.provenBumps))
+    }
+    if (DriverAssist.CURVE in on) {
+        if (age != null) add(stringResource(if (status.turnsFromGps) R.string.assist_status_turns_gps else R.string.assist_status_turns_gyroscope))
+        add(stringResource(R.string.assist_status_curves, status.curves, status.provenCurves))
+    }
+    when (status.lastPlace) {
+        PlaceOutcome.WARNED -> add(stringResource(R.string.assist_status_warned))
+        PlaceOutcome.IN_TIME -> add(stringResource(R.string.assist_status_in_time))
+        PlaceOutcome.LEARNING -> add(stringResource(R.string.assist_status_learning))
+        null -> Unit
+    }
+}
+
+/** A fix comes every second: later than this, the signal is lost. */
+private const val STALE_FIX_MS = 5_000L
 
 private fun Context.toast(@StringRes text: Int) = Toast.makeText(this, getString(text), Toast.LENGTH_LONG).show()
 

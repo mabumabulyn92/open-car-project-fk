@@ -40,17 +40,17 @@ directly by composables; that is a deliberate simplification over a full reposit
 |---|---|---|
 | `core.model` | Persisted/shared DTOs and enums | `Models.kt` (`PlacedItem`, `LayoutDefinition`, `LauncherSettings`), `Enums.kt` |
 | `core.pure` | Pure Kotlin logic, fully unit-tested | `GridMath`, `JsonLayoutCodec`, `AccentPalette`, `SpeedMath`, `SpeedUnits`, `Temperature`, `WeatherCodes`, `NetworkLabels`, `VibrantColor`, `TextSearch` |
-| `core.pure.assist` | Driver assists: what to warn about and when, one detector each | `AssistEngine` (priority, one alert at a time), `RoadMemory` (learned bumps and curves), `JoltDetector`, `CurveLearner`, `RoadAheadDetectors`, `SpeedLimitDetector`, `HeadlightsDetector`, `BreakDetector` |
+| `core.pure.assist` | Driver assists: what to warn about and when, one detector each | `AssistEngine` (priority, one alert at a time), `RoadMemory` (learned bumps and curves, plus those of the map), `RoadMap` (reads the downloaded map), `JoltDetector` (bumps, in the bands of the body and the wheels), `CurveLearner`, `RoadAheadDetectors`, `SpeedLimitDetector`, `HeadlightsDetector`, `BreakDetector` |
 | `core.ui.theme` | Material 3 theme, accent colors | `Theme.kt`, `Dimens.kt` |
 | `domain.repository` | Contracts | `LayoutRepository`, `SettingsRepository`, `CatalogRepository`, `WidgetHostGateway` |
 | `domain.usecase` | One operation per class | `AddItem`, `MoveItem`, `ResizeItem`, `ChangeGridSize`, `UpdateSettings`, … |
-| `data.source` | System I/O and persistence | `LayoutDataSource`, `SettingsDataSource` (DataStore), `SystemCatalogSource`, `LauncherNotificationListener`, `MediaSessionSource`, `WeatherSource`, `SpeedReader`, `HotspotSource`, `DriveReader` (one sample per GPS fix), `AssistStore` (learned places, outside backups) |
+| `data.source` | System I/O and persistence | `LayoutDataSource`, `SettingsDataSource` (DataStore), `SystemCatalogSource`, `LauncherNotificationListener`, `MediaSessionSource`, `WeatherSource`, `SpeedReader`, `HotspotSource`, `DriveReader` (one sample per GPS fix), `AssistStore` (learned places, outside backups), `RoadMapSource` (downloads the OpenStreetMap road map and keeps the last good one) |
 | `data.widget` | Widget host | `LauncherAppWidgetHost` |
 | `presentation.launcher` | Activity, ViewModel, root screen, bars | `LauncherActivity`, `LauncherViewModel`, `LauncherScreen` |
 | `presentation.grid` | Grid, cards, gestures, haptics | `WidgetGrid`, `PlacedItemCard`, `Haptics` |
 | `presentation.widget` | Built-in modules & widget bridge | `NavigationCard`, `MediaPlayerCard`, `NotificationsCard`, `NotificationIsland`, `GlassWidgetHostView` |
 | `presentation.common` | Top/bottom bar pieces | `WeatherIndicator`, `SpeedScene`, `SpeedGauges` (speedometer styles), `StatusIndicators`, `VolumeControl`, `DockFavorites`, `GoogleAssistantButton` |
-| `presentation.assist` | Driver assists over any app | `DriverAssists` (wiring), `AssistService` (location foreground service), `AssistOverlay` (the alert) |
+| `presentation.assist` | Driver assists over any app | `DriverAssists` (wiring), `AssistService` (location foreground service, also for the speed in the bottom bar), `AssistOverlay` (the alert) |
 | `presentation.navbar` | The launcher's back / home / recents over the system's bar, through an accessibility service | `NavBarService`, `NavBarWindow` (finds and covers the system's bar), `NavBar`, `NavGlyph` |
 | `presentation.drawer` / `settings` / `picker` | App menu, settings, add panel | `AppDrawerSheet`, `AppsPage`, `SettingsScreen`, `WidgetPickerPanel` |
 | `debug` (debug source set) | Test-only helpers | `FakeMediaSessionReceiver` |
@@ -110,10 +110,12 @@ outside an item's lambda.
 | Music card empty | `data/source/MediaSessionSource.kt` (needs notification access) |
 | Notifications missing | `data/source/LauncherNotificationListener.kt` |
 | Weather missing | `data/source/WeatherSource.kt`; in the bottom bar also `WeatherSchedule.isCurrent` (too old) |
+| No speed in the bottom bar | Needs location, and Home shown once after the launcher starts; `DriverAssists.gpsReady`, `core/pure/FreshSpeed.kt` |
 | Speed always 0 | `data/source/SpeedReader.kt` |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |
-| Driver assists silent | Needs location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |
+| Driver assists silent | **Status** in Settings → Car says what they receive (GPS, sensor rate, learned places) and why the last place was silent. They need location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |
+| Road map wrong or missing | Its state is under **Map of Mexico** in Settings → Car. Made by `.github/workflows/road-map.yml` with `scripts/road-map/extract.py` (format in its header) and published in the `road-map` release, which must stay a **prerelease**: the app updates itself from the latest release. Read by `core/pure/assist/RoadMap.kt`, downloaded by `data/source/RoadMapSource.kt` |
 | Bottom bar shows the wrong thing | `core/pure/BarViewPicker.kt` (what goes first, see `docs/BOTTOM_BAR.md`), `presentation/widget/bar/BottomBar.kt` (what is available), `core/pure/PhoneAudio.kt` (whose music it is); its window is `ClimateOverlay` |
 | Navigation bar missing or misplaced | `presentation/navbar/NavBarWindow.kt` (`measure`), `core/pure/NavBarMath.kt`; needs the accessibility service |
 | Theme/colors | `core/ui/theme/Theme.kt`, `core/pure/AccentPalette.kt` |

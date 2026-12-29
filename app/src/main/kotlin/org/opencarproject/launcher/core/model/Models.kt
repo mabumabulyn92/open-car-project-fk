@@ -169,6 +169,10 @@ data class LauncherSettings(
     val assistSpeedLimitKmh: Int = 110,
     /** Short tone with each driver assist alert. */
     val assistSound: Boolean = true,
+    /** Announces every learned bump, and every curve above its comfortable speed, even if the driver is slowing down. */
+    val assistAlways: Boolean = false,
+    /** Also warns about the bumps and curves of the downloaded OpenStreetMap map, not only the learned ones. */
+    val assistMap: Boolean = false,
     /** Full-screen animation when the car turns on (needs "display over other apps"). */
     val startupAnimation: StartupAnimation = StartupAnimation.OFF,
     /** When the car starts, lowers the volume to [wakeVolumePercent] if it was left louder. */
@@ -228,6 +232,12 @@ data class LauncherSettings(
 ) {
     /** The bar docked over every app: it only exists as the climate bar floating over them. */
     val bottomBar: Boolean get() = climateBar && climateBarEverywhere && climateBarDocked
+
+    /** The docked bar can show the speed, which it always measures by GPS. */
+    val barHasSpeed: Boolean get() = bottomBar && BarView.SPEED in barViews
+
+    /** The speed is measured by GPS, and the weather is the one where the car is. */
+    val barUsesLocation: Boolean get() = barHasSpeed || bottomBar && BarView.WEATHER in barViews
 }
 
 /** Current weather for the dock. */

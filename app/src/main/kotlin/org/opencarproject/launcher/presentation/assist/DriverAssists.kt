@@ -4,9 +4,11 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.media.ToneGenerator
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
@@ -14,6 +16,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -21,12 +24,14 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.opencarproject.launcher.core.model.AssistAlert
+import org.opencarproject.launcher.core.model.AssistStatus
 import org.opencarproject.launcher.core.model.DriverAssist
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.MotionSource
 import org.opencarproject.launcher.core.pure.assist.AssistEngine
 import org.opencarproject.launcher.data.source.AssistStore
 import org.opencarproject.launcher.data.source.DriveReader
+import org.opencarproject.launcher.data.source.RoadMapSource
 import org.opencarproject.launcher.data.source.SpeedReader
 import org.opencarproject.launcher.presentation.widget.FloatingIsland
 
@@ -42,6 +47,9 @@ object DriverAssists {
     /** The car can be turned off at any moment: at most this much of the trip is forgotten. */
     private const val SAVE_EVERY_MS = 60_000L
 
+    /** Between attempts to start while Home is in front; it costs nothing once running. */
+    private const val RETRY_MS = 30_000L
+
     private const val MOVING_KMH = 5f
     private const val PARKED_AFTER_MS = 60_000L
 
@@ -49,8 +57,18 @@ object DriverAssists {
     private var watcher: CoroutineScope? = null
     private var running: CoroutineScope? = null
     private var engine: AssistEngine? = null
+    private val mapScope = MainScope()
+    private var mapJob: Job? = null
+    private var mapDeleted = false
+
+    private val _gpsReady = MutableStateFlow(false)
+    /** [AssistService] is up: the GPS also works while another app is in front. */
+    val gpsReady: StateFlow<Boolean> = _gpsReady
 
     fun hasPermissions(context: Context) = SpeedReader.hasGpsPermission(context) && Settings.canDrawOverlays(context)
+
+    /** How they are doing right now; null while they aren't running. */
+    fun status(): AssistStatus? = engine?.status(SystemClock.elapsedRealtime())
 
     /** Follows the settings: called on every change from process start. */
     fun apply(context: Context, next: LauncherSettings) {
@@ -59,10 +77,13 @@ object DriverAssists {
         engine?.let {
             it.enabled = next.driverAssists
             it.limitKmh = next.assistSpeedLimitKmh
+            it.always = next.assistAlways
         }
-        if (next.driverAssists.isEmpty()) {
+        followMap(app, next)
+        // Now, not in the service's onDestroy: turning one on right away must find it stopped.
+        if (next.driverAssists.isEmpty()) stopAssists()
+        if (!next.needsGps) {
             watcher?.cancel(); watcher = null
-            // Now, not in the service's onDestroy: turning one on right away must find it stopped.
             stop()
             app.stopService(Intent(app, AssistService::class.java))
             return
@@ -71,20 +92,54 @@ object DriverAssists {
         if (watcher != null) return
         // Android only lets the service use the GPS if it starts while Home is visible; it is also
         // when the permissions may have just been granted.
-        watcher = MainScope().apply { launch { FloatingIsland.launcherVisible.collect { startIfPossible(app) } } }
+        watcher = MainScope().apply {
+            launch {
+                FloatingIsland.launcherVisible.collectLatest { visible ->
+                    // Android may refuse once and accept a moment later.
+                    while (visible) {
+                        startIfPossible(app)
+                        delay(RETRY_MS)
+                    }
+                }
+            }
+        }
+    }
+
+    /** Gets the road map while it is on, and frees its space once off. */
+    private fun followMap(app: Context, next: LauncherSettings) {
+        if (!next.assistMap) {
+            // Once: afterwards there is nothing left to delete.
+            if (mapDeleted) return
+            mapDeleted = true
+            mapJob?.cancel(); mapJob = null
+            mapScope.launch { RoadMapSource.delete(app) }
+            return
+        }
+        mapDeleted = false
+        val wanted = DriverAssist.BUMP in next.driverAssists || DriverAssist.CURVE in next.driverAssists
+        if (wanted && mapJob == null) {
+            mapJob = mapScope.launch { RoadMapSource.follow(app) }
+        } else if (!wanted) {
+            mapJob?.cancel(); mapJob = null
+        }
     }
 
     /** Also called when a permission has just been granted without leaving Home. */
     fun startIfPossible(context: Context) {
         val app = context.applicationContext
-        if (running != null || settings.value.driverAssists.isEmpty() || !FloatingIsland.launcherVisible.value || !hasPermissions(app)) return
+        if (gpsReady.value) return start(app)
+        if (!settings.value.needsGps || !FloatingIsland.launcherVisible.value || !hasPermissions(app)) return
         // Not startForegroundService: Home is visible, and that one crashes the app if the system then refuses.
         runCatching { app.startService(Intent(app, AssistService::class.java)) }.onFailure { Log.w(TAG, "service not started", it) }
     }
 
+    /** The speed and the weather in the docked bar have the same need: Android gives no location to an app that is only an overlay. */
+    private val LauncherSettings.needsGps get() = driverAssists.isNotEmpty() || barUsesLocation
+
     /** From [AssistService], once it is in the foreground. */
     internal fun start(app: Context) {
-        if (running != null) return
+        _gpsReady.value = true
+        if (running != null || settings.value.driverAssists.isEmpty()) return
         val store = AssistStore(app)
         running = MainScope().apply {
             launch {
@@ -93,7 +148,9 @@ object DriverAssists {
                 // The settings may have changed while loading.
                 assists.enabled = settings.value.driverAssists
                 assists.limitKmh = settings.value.assistSpeedLimitKmh
+                assists.always = settings.value.assistAlways
                 engine = assists
+                launch { RoadMapSource.state.map { it.map }.distinctUntilChanged().collect { assists.map = it } }
                 var saved = assists.memory
                 suspend fun save() {
                     val memory = assists.memory
@@ -152,6 +209,11 @@ object DriverAssists {
     }
 
     internal fun stop() {
+        _gpsReady.value = false
+        stopAssists()
+    }
+
+    private fun stopAssists() {
         running?.cancel(); running = null
         engine = null
     }

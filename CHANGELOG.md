@@ -8,14 +8,82 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Next turn in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. While a navigation app
+  guides on the stereo, each new turn shows for 8 seconds with its arrow, distance and street; tap the middle of the
+  bar to keep it there, and the arrow to open the navigation. It can't show a route running inside CarPlay / Android Auto
+- **Speed in the always-visible bar:** measured by GPS, large and over any app; red while you are above the speed you
+  chose, if **Red speedometer** is on. Without a recent GPS signal it goes away instead of showing an old speed
+- **Weather in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. The temperature outside
+  over any app, from the weather service and not from the car's own thermometer, and rain, snow or possible ice in the
+  next 3 hours: each warning also comes up by itself once, for 8 seconds. When the last weather report is more than
+  45 minutes old it goes away instead of showing old weather. So that Android allows the location over other apps, the
+  location service and its fixed notification run while this view is chosen, even with every driver assist off
+- **Volume in the always-visible bar:** the level, with − and + at hand. It follows the knob and the steering wheel, and
+  while it shows, the launcher's floating volume indicator doesn't repeat it
+
+### Changed
+
+- **Location service notification:** it now says what the location is used for: the speed, the road or the weather
+
+## [0.43.0] - 2026-12-29
+
+### Added
+
+- **Status of the driver assists (Settings → Car):** what they are receiving right now (GPS, motion sensor,
+  turns), how many places they have learned and how many are ready to warn, and why the last place was silent
+- **Always announce learned places (off by default):** warns before every learned bump, even if you are
+  already slowing down, and before curves above a comfortable speed
+- **Map of Mexico for the driver assists (off by default):** Settings → Car → **Map of Mexico (OpenStreetMap)** adds
+  the speed bumps and curves already on the map, so the assists can warn the first time you pass. The whole map is
+  downloaded and renewed once a month, and it works without a connection; without a map, the assists go on with what
+  they learn. What you drive corrects it: a place that isn't there stops warning
+
+### Fixed
+
+- **Speed bumps:** wide ones and those crossed slowly are now felt. Each shake is compared with how the road
+  was already moving the car, so cobblestones are no longer taken for bumps
+- **Driver assists that didn't start:** they try again while Home is in front, and so does the GPS when it
+  isn't ready after the car starts
+
+### Screenshots
+
+**Map of Mexico for the driver assists:** a curve announced the first time it is reached, without a connection.
+
+![Warning of a curve to the left with the speed to slow down to, over Home](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/map-warning.png)
+
+Turn it on in Settings > Car.
+
+![Map of Mexico setting, with the date and the size of the saved map](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/map-setting.png)
+
+**Status of the driver assists:** what they receive, what they have learned and what happened at the last place, in Settings > Car.
+
+![Status with the GPS, the motion sensor, the learned bumps and curves, and the last place](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/status.png)
+
+**Always announce learned places:** the switch is in Settings > Car, off by default.
+
+![Always announce learned places setting](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.43.0/always-announce.png)
+
+## [0.42.0] - 2026-12-29
+
+### Added
+
 - **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
   hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
   is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
-- **Weather in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. The outside temperature
-  over any app, and rain, snow or possible ice in the next 3 hours: each warning also comes up by itself once, for
-  8 seconds. When the last weather report is more than 45 minutes old it goes away instead of showing old weather
-- **Volume in the always-visible bar:** the level, with − and + at hand. It follows the knob and the steering wheel, and
-  while it shows, the launcher's floating volume indicator doesn't repeat it
+
+### Screenshots
+
+**Air conditioning buttons in the always-visible bar:** over any app; what the car says is on lights up.
+
+![Bottom bar over another app with the front defogger, rear defogger and A/C buttons lit, and AUTO and recirculation off](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.42.0/bar-climate-buttons.png)
+
+With the air conditioning off, and in a car that only accepts two of them.
+
+![The bar with the air conditioning off and its five buttons, and another with only the rear defogger and AUTO](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.42.0/bar-climate-states.png)
+
+Turn them on in Settings > Bars.
+
+![Air conditioning buttons switch below what the always-visible bar shows](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.42.0/setting.png)
 
 ## [0.41.0] - 2026-12-29
 
@@ -1279,7 +1347,9 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.41.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.43.0...develop
+[0.43.0]: https://github.com/maldos23/open-car-project/compare/v0.42.0...v0.43.0
+[0.42.0]: https://github.com/maldos23/open-car-project/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/maldos23/open-car-project/compare/v0.40.0...v0.41.0
 [0.40.0]: https://github.com/maldos23/open-car-project/compare/v0.39.0...v0.40.0
 [0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.39.0

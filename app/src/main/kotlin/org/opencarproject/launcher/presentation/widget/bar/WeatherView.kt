@@ -43,6 +43,7 @@ import org.opencarproject.launcher.core.pure.WeatherWarnings
 import org.opencarproject.launcher.data.source.DriveReader
 import org.opencarproject.launcher.data.source.WeatherSource
 import org.opencarproject.launcher.data.source.WeatherStore
+import org.opencarproject.launcher.presentation.assist.DriverAssists
 import org.opencarproject.launcher.presentation.common.AnimatedWeatherIcon
 import org.opencarproject.launcher.presentation.common.isDayNow
 import org.opencarproject.launcher.presentation.common.labelRes
@@ -61,9 +62,12 @@ internal fun rememberBarWeather(chosen: Boolean): BarWeather? {
     val weather by produceState<BarWeather?>(null, chosen) {
         value = null
         if (!chosen) return@produceState
-        // Again whenever Home comes or goes: the permission may have changed, and an old report is fetched
-        // again at once, which Home can't do while this follower has the turn.
-        combine(DriveReader.screenOn(context), FloatingIsland.launcherVisible) { on, _ -> on && WeatherSource.hasPermission(context) }.collectLatest { active ->
+        // Again whenever Home comes or goes, or the service that allows the location over other apps starts:
+        // the permission may have changed, and an old report is fetched again at once, which Home can't do
+        // while this follower has the turn.
+        combine(DriveReader.screenOn(context), FloatingIsland.launcherVisible, DriverAssists.gpsReady) { on, _, _ ->
+            on && WeatherSource.hasPermission(context)
+        }.collectLatest { active ->
             if (!active) value = null else coroutineScope {
                 launch { WeatherStore.follow(context) }
                 WeatherStore.current.collectLatest { report ->

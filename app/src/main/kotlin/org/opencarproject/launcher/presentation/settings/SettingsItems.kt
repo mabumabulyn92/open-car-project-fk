@@ -435,10 +435,12 @@ private fun SettingItems.bars(settings: LauncherSettings, nativeAcPopup: Boolean
                 parent = R.string.settings_climate_bar_docked,
                 visible = settings.bottomBar,
             ) {
-                SwitchGrid(stringResource(R.string.settings_bar_views), stringResource(R.string.settings_bar_views_desc), views, { it in settings.barViews }) { view, on ->
-                    onChange { it.copy(barViews = if (on) it.barViews + view else it.barViews - view) }
+                Column {
+                    SwitchGrid(stringResource(R.string.settings_bar_views), stringResource(R.string.settings_bar_views_desc), views, { it in settings.barViews }) { view, on ->
+                        onChange { it.copy(barViews = if (on) it.barViews + view else it.barViews - view) }
+                    }
+                    if (settings.barUsesLocation) LocationPermission()
                 }
-                if (BarView.WEATHER in settings.barViews) LocationPermission()
             }
         }
         if (nativeAcPopup != null) {
@@ -741,6 +743,8 @@ internal val BAR_VIEW_LABELS = listOf(
     BarView.CLIMATE to R.string.settings_climate,
     BarView.CLOCK to R.string.element_clock,
     BarView.PLAYER to R.string.module_media,
+    BarView.ROUTE to R.string.bar_route,
+    BarView.SPEED to R.string.settings_speed_dial,
     BarView.WEATHER to R.string.element_weather,
     BarView.VOLUME to R.string.element_volume,
 )

@@ -108,6 +108,10 @@ enum class BarView {
     CLOCK,
     /** The head unit's own music, not a connected phone's. */
     PLAYER,
+    /** Next turn of the navigation running on the head unit. */
+    ROUTE,
+    /** Measured by GPS. */
+    SPEED,
     /** Outside, from the forecast, with its rain and ice warnings. */
     WEATHER,
     /** Of the music, with − and +. */

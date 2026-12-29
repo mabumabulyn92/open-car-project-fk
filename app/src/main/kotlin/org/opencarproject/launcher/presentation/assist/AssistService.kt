@@ -15,8 +15,8 @@ import org.opencarproject.launcher.R
 import org.opencarproject.launcher.presentation.LauncherActivity
 
 /**
- * Keeps [DriverAssists] alive with GPS and sensors while another app is in front: Android cuts both
- * to apps in the background without a foreground service.
+ * Keeps [DriverAssists] and the speed of the docked bar alive with GPS and sensors while another app
+ * is in front: Android cuts both to apps in the background without a foreground service.
  */
 class AssistService : Service() {
 
@@ -30,7 +30,7 @@ class AssistService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, LauncherActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_menu_mylocation)
-            .setContentTitle(getString(R.string.settings_assists))
+            .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.assist_running))
             .setContentIntent(open)
             .setOngoing(true)

@@ -52,7 +52,7 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barClimateButtons=true"
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ei temp 21 --es commands all
 # what the docked bar can show, by BarView name (default CLIMATE); a tap on its centre goes to the next
-adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK+PLAYER+WEATHER+VOLUME"
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK+PLAYER+ROUTE+SPEED+WEATHER+VOLUME"
 # a phone connected by CarPlay / Android Auto, as ZLink announces it (DISCONNECT ends it); the phone's screen in Home also needs root adb
 adb shell am broadcast -p $P -a com.zjinnova.zlink --es status CONNECTED
 ```
@@ -126,7 +126,21 @@ adb shell cmd location providers set-test-provider-location gps --location 19.43
 Speed is derived from consecutive fixes: send one fix per second, moving
 `speed_m_s / 111320` degrees of latitude each time (script in `docs/DEVELOPMENT.md` §6).
 
+On an emulator (also with Android 10, whose shell has no `cmd location`): `adb emu geo fix -99.1332 19.4326 2240 8 20`
+(longitude, latitude, altitude, satellites, speed: 20 reads as 72 km/h). It then repeats that fix by itself; to lose the
+signal, `adb shell settings put secure location_mode 0` (3 brings it back).
+
 ## Navigation guidance
+
+Fake guidance (debug builds): the same `text` with another `distance` is the same turn. Tapped, it opens the
+system's location settings in place of a navigation app. `angle` turns the arrow clockwise.
+
+```bash
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_ROUTE --es distance "200\ m" --es text "Turn\ right" --ei angle 90
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_ROUTE --ez end true
+```
+
+With Google Maps:
 
 ```bash
 adb shell am start -a android.intent.action.VIEW -d "google.navigation:q=19.4270,-99.1677" -p com.google.android.apps.maps

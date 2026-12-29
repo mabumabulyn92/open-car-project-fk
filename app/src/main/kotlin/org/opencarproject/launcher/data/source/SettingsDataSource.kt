@@ -118,6 +118,8 @@ class SettingsDataSource(private val context: Context) {
     private val driverAssistsKey = stringSetPreferencesKey("driver_assists")
     private val assistSpeedLimitKey = intPreferencesKey("assist_speed_limit_kmh")
     private val assistSoundKey = booleanPreferencesKey("assist_sound")
+    private val assistAlwaysKey = booleanPreferencesKey("assist_always")
+    private val assistMapKey = booleanPreferencesKey("assist_map")
     private val startupAnimationKey = stringPreferencesKey("startup_animation")
     private val wakeVolumeKey = booleanPreferencesKey("wake_volume")
     private val wakeVolumePercentKey = intPreferencesKey("wake_volume_percent")
@@ -212,6 +214,8 @@ class SettingsDataSource(private val context: Context) {
             prefs[driverAssistsKey] = next.driverAssists.map { it.name }.toSet()
             prefs[assistSpeedLimitKey] = next.assistSpeedLimitKmh
             prefs[assistSoundKey] = next.assistSound
+            prefs[assistAlwaysKey] = next.assistAlways
+            prefs[assistMapKey] = next.assistMap
             prefs[startupAnimationKey] = next.startupAnimation.name
             prefs[wakeVolumeKey] = next.wakeVolume
             prefs[wakeVolumePercentKey] = next.wakeVolumePercent
@@ -308,6 +312,8 @@ class SettingsDataSource(private val context: Context) {
             .toSet(),
         assistSpeedLimitKmh = (this[assistSpeedLimitKey] ?: 110).coerceIn(RocketKmhRange),
         assistSound = this[assistSoundKey] ?: true,
+        assistAlways = this[assistAlwaysKey] ?: false,
+        assistMap = this[assistMapKey] ?: false,
         startupAnimation = enumOr(this[startupAnimationKey], StartupAnimation.OFF),
         wakeVolume = this[wakeVolumeKey] ?: false,
         wakeVolumePercent = (this[wakeVolumePercentKey] ?: 30).coerceIn(WakeVolumeRange),
