@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
+  hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
+  is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
+
 ## [0.41.0] - 2026-12-29
 
 ### Added

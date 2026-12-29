@@ -1,5 +1,6 @@
 package org.opencarproject.launcher.presentation.widget
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -30,11 +31,22 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.ClimateState
+import org.opencarproject.launcher.core.model.ClimateToggle
 import org.opencarproject.launcher.core.pure.ClimateProtocol
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
+
+/** Name of what the toggle switches. */
+internal val ClimateToggle.label: Int
+    @StringRes get() = when (this) {
+        ClimateToggle.FRONT_DEFROST -> R.string.climate_defrost_front
+        ClimateToggle.REAR_DEFROST -> R.string.climate_defrost_rear
+        ClimateToggle.AC -> R.string.climate_ac
+        ClimateToggle.AUTO -> R.string.climate_auto
+        ClimateToggle.RECIRCULATION -> R.string.climate_recirculation
+    }
 
 /** Used when the car doesn't report its number of fan levels. */
 private const val DEFAULT_FAN_LEVELS = 8 // ponytail: common value; the car's own count wins when sent
