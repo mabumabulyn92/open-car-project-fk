@@ -16,6 +16,8 @@ adb shell am broadcast $R --es title "Song" --es artist "Artist" --es album "Alb
 adb shell am broadcast $R --es state pause   # or: stop
 ```
 
+Previous / next change the track. The cover opens the system's sound settings, in place of a player app.
+
 Escape spaces in values for the device shell: `--es title "Midnight\ Drive"`.
 
 ## Wallpaper

@@ -8,16 +8,40 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- **The always-visible bar can show the time:** choose it in Settings > Bars > **What the bar shows**, next to the
-  air conditioning. Tap the middle of the bar to change it; the time also shows by itself while the air
-  conditioning is off, and a change in the air conditioning shows for 5 seconds. Without choosing it, the bar stays as it was
+- **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
+  hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
+  is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
+
+## [0.41.0] - 2026-12-29
+
+### Added
+
 - **Player in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. It comes up by itself
   when the stereo's own music starts, also below CarPlay / Android Auto, with the cover, the title and large buttons,
   and gives way 15 seconds after a pause. The music of the connected phone doesn't bring it up. The floating music
   island and the one in the dock don't repeat the same track
-- **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
-  hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
-  is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
+
+### Screenshots
+
+**Player in the always-visible bar:** the stereo's own music, over any app.
+
+![Bottom bar with the cover, the title and the controls of the music, over another app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.41.0/bar-player.png)
+
+With a long title and the headlights and reverse gear on, and paused.
+
+![The player in the bar with a long title next to both indicators, and paused](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.41.0/bar-player-states.png)
+
+Choose it in Settings > Bars.
+
+![Always-visible bar setting with a switch for the time and one for the player](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.41.0/setting.png)
+
+## [0.40.0] - 2026-12-29
+
+### Added
+
+- **The always-visible bar can show the time:** choose it in Settings > Bars > **What the bar shows**, next to the
+  air conditioning. Tap the middle of the bar to change it; the time also shows by itself while the air
+  conditioning is off, and a change in the air conditioning shows for 5 seconds. Without choosing it, the bar stays as it was
 - **Always-visible bar on stereos without a climate service:** it shows the time, without temperatures
 
 ### Changed
@@ -28,6 +52,20 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - The clock is right at once after the stereo wakes up or its time changes, not up to a minute later
+
+### Screenshots
+
+**The always-visible bar can show the time:** the bar with the air conditioning and, after a tap on its middle, with the time.
+
+![Bottom bar with the air conditioning, and the same bar with the time](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.40.0/bar-views.png)
+
+Choose what it shows in Settings > Bars.
+
+![Always-visible bar setting with a switch for the air conditioning and one for the time](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.40.0/setting.png)
+
+**Stereos without a climate service:** the bar shows the time, over any app.
+
+![Bottom bar with only the time, over another app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.40.0/bar-no-climate.png)
 
 ## [0.39.0] - 2026-12-27
 
@@ -1236,7 +1274,9 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.39.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.41.0...develop
+[0.41.0]: https://github.com/maldos23/open-car-project/compare/v0.40.0...v0.41.0
+[0.40.0]: https://github.com/maldos23/open-car-project/compare/v0.39.0...v0.40.0
 [0.39.0]: https://github.com/maldos23/open-car-project/compare/v0.33.0...v0.39.0
 [0.33.0]: https://github.com/maldos23/open-car-project/compare/v0.32.0...v0.33.0
 [0.32.0]: https://github.com/maldos23/open-car-project/compare/v0.31.0...v0.32.0
