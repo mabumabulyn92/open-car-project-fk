@@ -10,6 +10,8 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 
 - **The edges never move:** driver temperature and tell-tales on the left, passenger temperature on
   the right. Only the centre changes. The window's size, flags and reserved area never change.
+- **Nothing under the bar:** its whole height is reserved with `wm overscan` (root, Android 10 or older), and apps end
+  there. An edge-to-edge app that Android insets twice shows an empty band above the bar; that is better than hidden buttons.
 - **Default = as before:** `barViews` is `{CLIMATE}`. Each new view is off until chosen.
 - **One picker decides** (`core/pure/BarViewPicker`), pure and tested. No carousel, no polling: the
   view changes only on events, by priority:

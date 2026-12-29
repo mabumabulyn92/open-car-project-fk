@@ -12,6 +12,12 @@ All notable changes to this project are documented here. The format follows
   gradient background, assistant button) stop after 30 seconds without touching it and with no music playing, and go on
   at the next touch. They redrew the whole screen all the time. With **Smooth animations** on they never stop
 
+### Fixed
+
+- **Always-visible bar over the apps:** on units without back, home and recents buttons at the bottom, such as the K706, the
+  bar covered the last rows of the apps, because only half of its height was kept free. Apps now end where the bar begins.
+  If the unit's root access isn't ready when the launcher starts, it is asked again instead of leaving the bar on top
+
 ## [0.45.2] - 2026-12-29
 
 ### Fixed
