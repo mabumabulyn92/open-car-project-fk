@@ -108,6 +108,10 @@ enum class BarView {
     CLOCK,
     /** The head unit's own music, not a connected phone's. */
     PLAYER,
+    /** Outside, from the forecast, with its rain and ice warnings. */
+    WEATHER,
+    /** Of the music, with − and +. */
+    VOLUME,
 }
 
 /** App menu type. */

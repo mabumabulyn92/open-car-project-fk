@@ -387,7 +387,7 @@
     <string name="settings_climate_bar_docked">Barre toujours visible</string>
     <string name="settings_climate_bar_docked_desc">Garde une barre fixée en bas, par-dessus toutes les applis, et les réduit pour ne jamais les masquer</string>
     <string name="settings_bar_views">Contenu de la barre</string>
-    <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer. Elle affiche toujours quelque chose : la clim ou l\'heure. Le lecteur apparaît quand la musique de l\'autoradio démarre et ignore celle d\'un téléphone connecté par CarPlay ou Android Auto</string>
+    <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer. Elle affiche toujours quelque chose : la clim ou l\'heure. Le lecteur apparaît quand la musique de l\'autoradio démarre et ignore celle d\'un téléphone connecté par CarPlay ou Android Auto. La météo apparaît seule quand de la pluie, de la neige ou un verglas possible approche ; l’absence d’alerte ne veut pas dire que la route est dégagée</string>
     <string name="settings_bar_climate_buttons">Boutons de la climatisation</string>
     <string name="settings_bar_climate_buttons_desc">Désembuage, A/C, AUTO et recyclage : ceux que la voiture accepte et qui tiennent</string>
     <string name="bar_next_view">Afficher autre chose</string>

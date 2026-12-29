@@ -80,6 +80,12 @@ class WeatherWarningsTest {
     }
 
     @Test
+    fun `possible ice starts at 1 degree`() {
+        assertEquals(WeatherWarningKind.ICE, next(weather(at(0, celsius = 1.0, mm = 0.1)))?.kind)
+        assertNull(next(weather(at(0, celsius = 1.1, mm = 0.1))))
+    }
+
+    @Test
     fun `freezing rain is ice and goes before rain, even while it rains`() {
         val hours = arrayOf(rain(1), at(2, celsius = 1.8, condition = WeatherCondition.RAIN, chance = 90, mm = 1.0, freezing = true))
         assertEquals(WeatherWarningKind.ICE, next(weather(*hours))?.kind)

@@ -109,7 +109,7 @@ outside an item's lambda.
 | Widget blank or not added | `presentation/widget/GlassWidgetHostView.kt`, `LauncherActivity` bind/configure flow |
 | Music card empty | `data/source/MediaSessionSource.kt` (needs notification access) |
 | Notifications missing | `data/source/LauncherNotificationListener.kt` |
-| Weather missing | `data/source/WeatherSource.kt` |
+| Weather missing | `data/source/WeatherSource.kt`; in the bottom bar also `WeatherSchedule.isCurrent` (too old) |
 | Speed always 0 | `data/source/SpeedReader.kt` |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |

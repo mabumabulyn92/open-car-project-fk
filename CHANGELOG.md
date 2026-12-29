@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format follows
 - **Air conditioning buttons in the always-visible bar:** front and rear defoggers, A/C, AUTO and recirculation at
   hand also below CarPlay / Android Auto, as far as the car accepts them. Each one lights up only when the car says it
   is on. Turn them on in Settings > Bars > **Air conditioning buttons**; where not all fit, the defoggers stay
+- **Weather in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. The outside temperature
+  over any app, and rain, snow or possible ice in the next 3 hours: each warning also comes up by itself once, for
+  8 seconds. When the last weather report is more than 45 minutes old it goes away instead of showing old weather
+- **Volume in the always-visible bar:** the level, with − and + at hand. It follows the knob and the steering wheel, and
+  while it shows, the launcher's floating volume indicator doesn't repeat it
 
 ## [0.41.0] - 2026-12-29
 

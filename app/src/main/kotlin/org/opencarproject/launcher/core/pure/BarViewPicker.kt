@@ -95,6 +95,8 @@ class BarViewPicker {
         const val TOUCH_LOCK_MS = 1_000L
         const val TAP_LOCK_MS = 400L
         const val CLIMATE_NOTICE_MS = 5_000L
+        const val WARNING_NOTICE_MS = 8_000L
+        const val VOLUME_NOTICE_MS = 5_000L
         const val PAUSE_GRACE_MS = 15_000L
         const val MUSIC_GAP_MS = 3_000L
 

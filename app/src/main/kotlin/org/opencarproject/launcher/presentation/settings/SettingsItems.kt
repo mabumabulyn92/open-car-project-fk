@@ -438,6 +438,7 @@ private fun SettingItems.bars(settings: LauncherSettings, nativeAcPopup: Boolean
                 SwitchGrid(stringResource(R.string.settings_bar_views), stringResource(R.string.settings_bar_views_desc), views, { it in settings.barViews }) { view, on ->
                     onChange { it.copy(barViews = if (on) it.barViews + view else it.barViews - view) }
                 }
+                if (BarView.WEATHER in settings.barViews) LocationPermission()
             }
         }
         if (nativeAcPopup != null) {
@@ -740,6 +741,8 @@ internal val BAR_VIEW_LABELS = listOf(
     BarView.CLIMATE to R.string.settings_climate,
     BarView.CLOCK to R.string.element_clock,
     BarView.PLAYER to R.string.module_media,
+    BarView.WEATHER to R.string.element_weather,
+    BarView.VOLUME to R.string.element_volume,
 )
 
 /** Items that can be hidden from the bars, in the order they appear. */

@@ -387,7 +387,7 @@
     <string name="settings_climate_bar_docked">Barra siempre visible</string>
     <string name="settings_climate_bar_docked_desc">Deja una barra fija abajo, sobre todas las apps, y las reduce para que nunca las tape</string>
     <string name="settings_bar_views">Qué muestra la barra</string>
-    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla. Siempre muestra algo: el aire acondicionado o la hora. El reproductor aparece cuando empieza la música del propio estéreo y no muestra la de un teléfono conectado por CarPlay o Android Auto</string>
+    <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla. Siempre muestra algo: el aire acondicionado o la hora. El reproductor aparece cuando empieza la música del propio estéreo y no muestra la de un teléfono conectado por CarPlay o Android Auto. El tiempo aparece solo cuando se acerca lluvia, nieve o posible hielo; que no avise no significa que el camino esté libre</string>
     <string name="settings_bar_climate_buttons">Botones del aire acondicionado</string>
     <string name="settings_bar_climate_buttons_desc">Desempañadores, A/C, AUTO y recirculación: los que acepte tu auto y quepan</string>
     <string name="bar_next_view">Mostrar otra cosa</string>

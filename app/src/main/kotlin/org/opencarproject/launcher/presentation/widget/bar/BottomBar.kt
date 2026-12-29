@@ -45,6 +45,7 @@ import org.opencarproject.launcher.data.source.NowPlaying
 import org.opencarproject.launcher.presentation.common.VehicleIndicators
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
 import org.opencarproject.launcher.presentation.widget.TempWithBars
+import org.opencarproject.launcher.presentation.widget.VolumeOverlay
 
 private const val FADE_MS = 200
 
@@ -100,6 +101,10 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
             delay((pick.nextChangeMs ?: break) - SystemClock.elapsedRealtime())
         }
     }
+    DisposableEffect(view) {
+        VolumeOverlay.shownInBar = view == BarView.VOLUME
+        onDispose { VolumeOverlay.shownInBar = false }
+    }
 
     Box(
         Modifier
@@ -139,6 +144,13 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
                         }
                         BarView.CLOCK -> ClockView(settings.timeFormat)
                         BarView.PLAYER -> signals.track?.let { track -> PlayerView(track) }
+                        BarView.WEATHER -> signals.weather?.let { weather -> WeatherView(weather, settings.temperatureUnit) }
+                        BarView.VOLUME -> signals.volume.percent?.let { percent ->
+                            VolumeView(percent) { steps ->
+                                signals.volume.press(steps)
+                                notice(BarView.VOLUME, BarViewPicker.VOLUME_NOTICE_MS)
+                            }
+                        }
                     }
                 }
             }
@@ -168,6 +180,9 @@ private class BarSignals(
     val climateCommands: Set<String>,
     /** Live track of the head unit's own music; null while the player isn't chosen. */
     val track: NowPlaying?,
+    /** Null without a recent report, or while the weather isn't chosen. */
+    val weather: BarWeather?,
+    val volume: BarVolume,
     /** Chosen views with something to show. */
     val views: Set<BarView>,
 )
@@ -184,11 +199,15 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         // Players report every position: only what the view shows counts.
         MediaSessionSource.ownPlaying.map { t -> t?.takeIf { it.title.isNotBlank() } }.distinctUntilChanged(::looksTheSame)
     }.collectAsStateWithLifecycle(null)
+    val weather = rememberBarWeather(chosen = BarView.WEATHER in settings.barViews)
+    val volume = rememberBarVolume(chosen = BarView.VOLUME in settings.barViews)
     val views = BarViewPicker.showable(settings.barViews) {
         when (it) {
             BarView.CLIMATE -> hasClimate
             BarView.CLOCK -> true
             BarView.PLAYER -> track != null
+            BarView.WEATHER -> weather != null
+            BarView.VOLUME -> volume.percent != null
         }
     }
     LaunchedEffect(reading) {
@@ -197,8 +216,9 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         climate = reading ?: return@LaunchedEffect
         if (previous != null && previous != reading && BarView.CLIMATE in views) onNotice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
     }
+    NewWarningEffect(weather?.warning) { onNotice(BarView.WEATHER, BarViewPicker.WARNING_NOTICE_MS) }
     val commands = if (settings.barClimateButtons) ready?.commands.orEmpty() else emptySet()
-    return BarSignals(climate ?: OFF, hasClimate, commands, track, views)
+    return BarSignals(climate ?: OFF, hasClimate, commands, track, weather, volume, views)
 }
 
 /** What the bar shows before the car has reported any climate state. */

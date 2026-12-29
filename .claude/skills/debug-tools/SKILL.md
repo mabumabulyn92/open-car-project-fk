@@ -52,7 +52,7 @@ adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barClimateButtons=true"
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_CLIMATE --ei temp 21 --es commands all
 # what the docked bar can show, by BarView name (default CLIMATE); a tap on its centre goes to the next
-adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK+PLAYER"
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barViews=CLIMATE+CLOCK+PLAYER+WEATHER+VOLUME"
 # a phone connected by CarPlay / Android Auto, as ZLink announces it (DISCONNECT ends it); the phone's screen in Home also needs root adb
 adb shell am broadcast -p $P -a com.zjinnova.zlink --es status CONNECTED
 ```
@@ -101,6 +101,10 @@ Weather pill, card and warnings, without internet (`rain`, `ice` or `clear`; a r
 ```bash
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_WEATHER --es kind rain --ei ageMinutes 5
 ```
+
+The docked bar leaves the weather out from 45 minutes of age on, and announces each warning once, also across restarts;
+to see it again: `adb shell run-as $P rm shared_prefs/bar_weather.xml` and restart the launcher.
+Volume from outside the launcher: `adb shell media volume --stream 3 --set 7` (or `input keyevent VOLUME_UP`).
 
 ## Notifications
 

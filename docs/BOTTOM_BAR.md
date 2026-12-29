@@ -28,6 +28,12 @@ three chose next turn, speed and weather; climate buttons and volume completed t
   (`ClimateToggle`, in order of importance: where not all fit, the first ones stay), lit only by what the car reports,
   and in the same place with the climate on or off. Never a power button: an accidental tap in winter fogs the glass.
   Pressing one keeps the climate for another 5 s, whether or not the car answers.
+- **Weather:** at most 45 minutes old (`WeatherSchedule.CURRENT_MAX_AGE_MS`: it is fetched every 15, so two refreshes may
+  fail), and only with the location allowed. A warning is announced once (`core/pure/WarningNews`, saved across restarts),
+  however many updates repeat it. It says "possible ice", never ice: the forecast knows the air, not the road.
+- **Volume:** the stereo's own where there is one, else Android's (`MusicVolume`). Presses count from the level shown, not
+  from what the stereo last answered (`core/pure/VolumeDial`). Pressing keeps the view for 5 s, and while it is
+  up the launcher's floating volume indicator stays hidden.
 - **Never stale:** a view whose data is missing or old is not available, and shows nothing invented.
 - **Without a climate service** (no CAN) there are no temperatures and no climate view: the clock takes
   its place, also when no chosen view has anything to show.
@@ -50,7 +56,7 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 | 0.41.0 | Player of the head unit's own music; automatic, also under CarPlay |
 | 0.42.0 | Climate buttons: defoggers, A/C, AUTO, recirculation (what the car accepts) |
 | 0.43.0 | Next turn, and speed in red above the driver's limit |
-| 0.44.0 | Outside weather with rain and ice warnings, and volume |
+| 0.45.0 | Outside weather with rain and ice warnings, and volume |
 
 ## Left out
 

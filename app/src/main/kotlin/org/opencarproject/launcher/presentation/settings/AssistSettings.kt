@@ -103,7 +103,7 @@ private fun Context.toast(@StringRes text: Int) = Toast.makeText(this, getString
 
 /** Asks for the location while it is missing. */
 @Composable
-private fun LocationPermission() {
+internal fun LocationPermission() {
     val context = LocalContext.current
     var granted by remember { mutableStateOf(SpeedReader.hasGpsPermission(context)) }
     LifecycleResumeEffect(Unit) {

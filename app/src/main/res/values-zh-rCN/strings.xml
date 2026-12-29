@@ -381,7 +381,7 @@
     <string name="settings_climate_bar_docked">常驻底栏</string>
     <string name="settings_climate_bar_docked_desc">在所有应用上方固定显示底栏，并缩小应用以免遮挡</string>
     <string name="settings_bar_views">底栏显示的内容</string>
-    <string name="settings_bar_views_desc">点按底栏中间可切换。始终会显示内容：空调或时间。车机自身开始播放音乐时会自动显示播放器，不显示通过 CarPlay 或 Android Auto 连接的手机的音乐</string>
+    <string name="settings_bar_views_desc">点按底栏中间可切换。始终会显示内容：空调或时间。车机自身开始播放音乐时会自动显示播放器，不显示通过 CarPlay 或 Android Auto 连接的手机的音乐。即将有雨、雪或可能结冰时会自动显示天气；没有提醒并不代表道路安全</string>
     <string name="settings_bar_climate_buttons">空调按钮</string>
     <string name="settings_bar_climate_buttons_desc">除雾、A/C、AUTO 和内循环：仅显示车辆支持且放得下的按钮</string>
     <string name="bar_next_view">显示其他内容</string>

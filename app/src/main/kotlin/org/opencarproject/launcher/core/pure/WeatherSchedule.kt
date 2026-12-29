@@ -12,11 +12,20 @@ object WeatherSchedule {
     /** On returning to the launcher, data younger than this is kept. */
     const val FRESH_MS = 10 * 60 * 1000L
 
+    /**
+     * "Now" can be up to this old: two refreshes in a row may fail (a tunnel, an area without coverage)
+     * before the weather goes away.
+     */
+    const val CURRENT_MAX_AGE_MS = 3 * REFRESH_MS
+
     /** Driving this far from where the weather was fetched means another town or area. */
     const val MOVED_REFRESH_METERS = 5_000f
 
     /** Wait before the next attempt: short after a failure, so the data comes back soon. */
     fun nextWaitMs(lastAttemptFailed: Boolean): Long = if (lastAttemptFailed) RETRY_MS else REFRESH_MS
+
+    /** Whether what was fetched at [fetchedAtMs] can still be shown as the weather now. */
+    fun isCurrent(fetchedAtMs: Long, nowMs: Long): Boolean = nowMs - fetchedAtMs in 0..CURRENT_MAX_AGE_MS
 
     fun hasMovedFarEnough(metersFromFetch: Float): Boolean = metersFromFetch >= MOVED_REFRESH_METERS
 
