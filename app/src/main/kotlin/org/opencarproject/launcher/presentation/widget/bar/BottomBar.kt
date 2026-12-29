@@ -139,6 +139,8 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
                         }
                         BarView.CLOCK -> ClockView(settings.timeFormat)
                         BarView.PLAYER -> signals.track?.let { track -> PlayerView(track) }
+                        BarView.ROUTE -> signals.route?.let { route -> RouteView(route) }
+                        BarView.SPEED -> SpeedView(signals.speed, settings.speedUnit)
                     }
                 }
             }
@@ -168,6 +170,9 @@ private class BarSignals(
     val climateCommands: Set<String>,
     /** Live track of the head unit's own music; null while the player isn't chosen. */
     val track: NowPlaying?,
+    /** The turn being guided; null while the route isn't chosen. */
+    val route: BarRoute?,
+    val speed: BarSpeed,
     /** Chosen views with something to show. */
     val views: Set<BarView>,
 )
@@ -184,11 +189,15 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         // Players report every position: only what the view shows counts.
         MediaSessionSource.ownPlaying.map { t -> t?.takeIf { it.title.isNotBlank() } }.distinctUntilChanged(::looksTheSame)
     }.collectAsStateWithLifecycle(null)
+    val route = rememberBarRoute(chosen = BarView.ROUTE in settings.barViews)
+    val speed = rememberBarSpeed(settings)
     val views = BarViewPicker.showable(settings.barViews) {
         when (it) {
             BarView.CLIMATE -> hasClimate
             BarView.CLOCK -> true
             BarView.PLAYER -> track != null
+            BarView.ROUTE -> route != null
+            BarView.SPEED -> speed.known
         }
     }
     LaunchedEffect(reading) {
@@ -197,8 +206,9 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         climate = reading ?: return@LaunchedEffect
         if (previous != null && previous != reading && BarView.CLIMATE in views) onNotice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
     }
+    NewTurnEffect(route) { onNotice(BarView.ROUTE, BarViewPicker.TURN_NOTICE_MS) }
     val commands = if (settings.barClimateButtons) ready?.commands.orEmpty() else emptySet()
-    return BarSignals(climate ?: OFF, hasClimate, commands, track, views)
+    return BarSignals(climate ?: OFF, hasClimate, commands, track, route, speed, views)
 }
 
 /** What the bar shows before the car has reported any climate state. */

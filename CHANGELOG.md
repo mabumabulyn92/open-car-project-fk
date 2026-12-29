@@ -6,6 +6,31 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.44.0] - 2026-12-29
+
+### Added
+
+- **Next turn in the always-visible bar:** choose it in Settings > Bars > **What the bar shows**. While a navigation app
+  guides on the stereo, each new turn shows for 8 seconds with its arrow, distance and street; tap the middle of the
+  bar to keep it there, and the arrow to open the navigation. It can't show a route running inside CarPlay / Android Auto
+- **Speed in the always-visible bar:** measured by GPS, large and over any app; red while you are above the speed you
+  chose, if **Red speedometer** is on. Without a recent GPS signal it goes away instead of showing an old speed.
+  While it is chosen, a fixed notification keeps the GPS working over other apps
+
+### Screenshots
+
+**Next turn in the always-visible bar:** the arrow opens the navigation.
+
+![Bottom bar over another app with an arrow to the right, 200 m and Turn right onto Main Street](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.44.0/bar-turn.png)
+
+**Speed in the always-visible bar:** normal, and red above the speed you chose.
+
+![Bottom bar with 72 km/h, and with 90 km/h on a red background](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.44.0/bar-speed.png)
+
+Choose them in Settings > Bars > **What the bar shows**.
+
+![What the bar shows setting with Next turn and Speedometer on](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.44.0/setting.png)
+
 ## [0.43.0] - 2026-12-29
 
 ### Added
@@ -1328,7 +1353,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.43.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.44.0...develop
+[0.44.0]: https://github.com/maldos23/open-car-project/compare/v0.43.0...v0.44.0
 [0.43.0]: https://github.com/maldos23/open-car-project/compare/v0.42.0...v0.43.0
 [0.42.0]: https://github.com/maldos23/open-car-project/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/maldos23/open-car-project/compare/v0.40.0...v0.41.0

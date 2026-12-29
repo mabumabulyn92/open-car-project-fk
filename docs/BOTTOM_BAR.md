@@ -33,6 +33,13 @@ three chose next turn, speed and weather; climate buttons and volume completed t
   its place, also when no chosen view has anything to show.
 - Buttons are at least 48 dp; text comes from `strings.xml` in five languages.
 
+## Speed and Android's location rules
+
+Without the background location permission, which the launcher doesn't ask for, Android gives no GPS to an app that is
+only an overlay. So while the speed is chosen, `AssistService` (the location foreground service of the driver assists)
+runs, whether or not any assist is on. It can only start with Home in front: if Android ends the launcher while another
+app is, the speed is not available until Home shows again. The GPS itself is used only with the screen on.
+
 ## Adding a view
 
 1. A constant in `BarView`; its place there is its place in the tap order.
@@ -49,8 +56,8 @@ three chose next turn, speed and weather; climate buttons and volume completed t
 | 0.40.0 | Changing centre, tap to change, clock and climate; the bar also without a CAN service |
 | 0.41.0 | Player of the head unit's own music; automatic, also under CarPlay |
 | 0.42.0 | Climate buttons: defoggers, A/C, AUTO, recirculation (what the car accepts) |
-| 0.43.0 | Next turn, and speed in red above the driver's limit |
-| 0.44.0 | Outside weather with rain and ice warnings, and volume |
+| 0.44.0 | Next turn, and speed in red above the driver's limit |
+| 0.45.0 | Outside weather with rain and ice warnings, and volume |
 
 ## Left out
 

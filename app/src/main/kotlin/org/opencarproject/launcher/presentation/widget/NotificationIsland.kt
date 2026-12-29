@@ -449,7 +449,7 @@ fun NotificationIsland(
 
 /** The app's arrow for the next turn, on the same color as in the navigation card: it may be dark. */
 @Composable
-private fun TurnArrow(arrow: ImageBitmap, size: Dp) {
+internal fun TurnArrow(arrow: ImageBitmap, size: Dp) {
     Image(
         bitmap = arrow,
         contentDescription = null,
