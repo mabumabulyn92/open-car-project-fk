@@ -5,7 +5,6 @@ import org.opencarproject.launcher.core.model.DriveSample
 import org.opencarproject.launcher.core.model.DriverAssist
 import org.opencarproject.launcher.core.pure.turn.GpsBearingYawEstimator
 import java.util.Random
-import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -19,14 +18,13 @@ data class Heard(val alert: AssistAlert, val meters: Float, val kmh: Float, val 
 /**
  * Drives a car along a road and feeds an [AssistEngine] what a head unit would measure: one GPS fix
  * per second with drifting error, a noisy gyroscope with bias, and a 50 Hz accelerometer on a
- * tilted screen with road vibration.
+ * tilted screen, shaken by the road through the suspension.
  */
 class DriveSimulator(
     private val road: List<Stretch>,
     /** Bumps, in meters from the start. */
     private val bumps: List<Float> = emptyList(),
-    /** RMS of the road's vertical vibration, m/s². */
-    private val vibration: Float = 0.5f,
+    private val roughness: Float = RidingCar.ASPHALT,
     seed: Long = 1,
     /** How late the GPS reports the position, speed and bearing. */
     private val lagSeconds: Float = 0f,
@@ -57,6 +55,7 @@ class DriveSimulator(
         var tick = 0
         val gpsTurns = GpsBearingYawEstimator()
         val history = ArrayDeque<State>()
+        val car = RidingCar(random.nextBoolean(), roughness, bumps, Bump.NORMAL, random)
         while (s < length) {
             val radius = radiusAt(s)
             val yaw = if (radius == 0f) 0f else v / radius
@@ -84,7 +83,7 @@ class DriveSimulator(
                 )?.let { heard += Heard(it, s, v * 3.6f, tick / TICKS_PER_FIX) }
             }
             // Screen tilted 30° back: gravity is split between two axes.
-            val vertical = 9.81f + (random.nextGaussian() * vibration).toFloat() + bumpAt(s, v)
+            val vertical = 9.81f + car.ride(s, v, DT)
             val braking = (random.nextGaussian() * 0.3).toFloat()
             engine.onAcceleration(elapsedMs * 1_000_000, 0f, vertical * COS30 + braking * 0.5f, vertical * 0.5f - braking * COS30)
 
@@ -112,17 +111,6 @@ class DriveSimulator(
         return 0f
     }
 
-    /** Both axles over a 0.6 m bump: up, then down, harder the faster the car goes. */
-    private fun bumpAt(s: Float, v: Float): Float {
-        val strength = (v / (20 / 3.6f)).coerceIn(0.3f, 1.6f) * 5f
-        var total = 0f
-        for (bump in bumps) for (axle in listOf(0f, 2.7f)) {
-            val seconds = (s - bump - axle) / v
-            if (seconds in 0f..BUMP_SECONDS) total += strength * sin(2 * PI * seconds / BUMP_SECONDS).toFloat()
-        }
-        return total
-    }
-
     companion object {
         const val LATITUDE = 19.43
         const val LONGITUDE = -99.13
@@ -135,7 +123,6 @@ class DriveSimulator(
         private const val TICK_MS = 20L
         private const val TICKS_PER_FIX = 50
         private const val DT = 0.02f
-        private const val BUMP_SECONDS = 0.3f
         private const val COS30 = 0.8660254f
     }
 }

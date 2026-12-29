@@ -30,7 +30,8 @@ class AssistStore(context: Context) {
             } catch (_: FileNotFoundException) {
                 AssistMemory()
             } catch (e: Exception) {
-                Log.w(TAG, "unreadable memory, starting over", e)
+                // Not the message: it quotes the file, and with it places.
+                Log.w(TAG, "unreadable memory, starting over: ${e.javaClass.simpleName}")
                 AssistMemory()
             }
         }
