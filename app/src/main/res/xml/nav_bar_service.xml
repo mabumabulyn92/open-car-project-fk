@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No event types and no window content: it only draws the bar and presses back/home/recents. -->
+<!-- No event types (NavBarService adds one on some head units) and no window content: it only draws the bar and presses back/home/recents. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:canRetrieveWindowContent="false"

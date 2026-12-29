@@ -25,6 +25,20 @@ object NavBarMath {
     }
 
     /**
+     * Where some head units (QF firmware) draw the buttons inside the status bar: home first, recents
+     * and back last, each a square as tall as the bar ([barHeight]), [padding] from the edges and [gap]
+     * apart. First the area of home, then the one of the other two; empty while the bar is hidden.
+     */
+    fun statusBarButtons(displayWidth: Int, barHeight: Int, padding: Int, gap: Int): List<NavBarBounds> {
+        val pair = 2 * barHeight + gap
+        if (barHeight <= 0 || 2 * padding + barHeight + pair > displayWidth) return emptyList()
+        return listOf(
+            NavBarBounds(padding, 0, barHeight, barHeight),
+            NavBarBounds(displayWidth - padding - pair, 0, pair, barHeight),
+        )
+    }
+
+    /**
      * End of the display area the system's bar can use when [reserved] px at the bottom are kept for
      * the docked climate bar: apps then stop at [appBottom], above both. The reservation may not
      * have been applied (it needs root), which shows in there being no room for a bar of [barHeight].

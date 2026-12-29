@@ -492,7 +492,7 @@
     <string name="settings_nav_bar_desc">Cambia los botones atrás, inicio y recientes de Android por unos más simples y acordes al launcher</string>
     <string name="settings_nav_bar_permission">Activar en Accesibilidad</string>
     <string name="nav_bar_service_summary">Dibuja los botones de navegación del launcher</string>
-    <string name="nav_bar_service_desc">Dibuja los botones atrás, inicio y recientes del launcher sobre los de Android y los pulsa por ti. No puede leer lo que hay en pantalla ni lo que escribes.</string>
+    <string name="nav_bar_service_desc">Dibuja los botones atrás, inicio y recientes del launcher sobre los de Android y los pulsa por ti. No lee lo que hay en pantalla ni lo que escribes.</string>
     <string name="settings_nav_bar_root">Activar con root</string>
     <string name="settings_nav_bar_root_failed">No hay acceso root. Actívala en Accesibilidad</string>
     <string name="settings_nav_bar_background">Color de la barra</string>
@@ -518,6 +518,7 @@
     <string name="settings_nav_bar_dim">Atenuar en reposo</string>
     <string name="settings_nav_bar_dim_desc">Los iconos se atenúan a los 5 segundos y se iluminan de nuevo al tocar la barra</string>
     <string name="settings_nav_bar_gestures">Mantén pulsado Inicio para el asistente o Recientes para la pantalla dividida. Desliza por la barra para volver a la app anterior.</string>
+    <string name="settings_nav_bar_gestures_status_bar">Mantén pulsado Inicio para el asistente o Recientes para la pantalla dividida. En este estéreo los botones conservan su lugar en la barra de estado.</string>
     <string name="nav_previous_app">App anterior</string>
     <string name="settings_nav_bar_not_started">Hay acceso root, pero el servicio no arrancó. Actívala en Accesibilidad</string>
 

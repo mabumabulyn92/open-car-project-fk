@@ -522,7 +522,7 @@
     <string name="settings_nav_bar_desc">Replaces the look of Android\'s back, home and recents buttons with simpler ones that match the launcher</string>
     <string name="settings_nav_bar_permission">Turn on in Accessibility</string>
     <string name="nav_bar_service_summary">Draws the launcher\'s navigation buttons</string>
-    <string name="nav_bar_service_desc">Draws the launcher\'s back, home and recents buttons over Android\'s and presses them for you. It can\'t read what is on the screen or what you type.</string>
+    <string name="nav_bar_service_desc">Draws the launcher\'s back, home and recents buttons over Android\'s and presses them for you. It doesn\'t read what is on the screen or what you type.</string>
     <string name="settings_nav_bar_root">Turn on with root</string>
     <string name="settings_nav_bar_root_failed">Root isn\'t available. Turn it on in Accessibility</string>
     <string name="settings_nav_bar_background">Bar color</string>
@@ -548,6 +548,7 @@
     <string name="settings_nav_bar_dim">Dim when idle</string>
     <string name="settings_nav_bar_dim_desc">The icons fade after 5 seconds and light up again when you touch the bar</string>
     <string name="settings_nav_bar_gestures">Hold Home for the assistant or Recents for split screen. Swipe along the bar for the previous app.</string>
+    <string name="settings_nav_bar_gestures_status_bar">Hold Home for the assistant or Recents for split screen. On this head unit the buttons stay in their places in the status bar.</string>
     <string name="nav_previous_app">Previous app</string>
     <string name="settings_nav_bar_not_started">Root works, but the service didn\'t start. Turn it on in Accessibility</string>
 

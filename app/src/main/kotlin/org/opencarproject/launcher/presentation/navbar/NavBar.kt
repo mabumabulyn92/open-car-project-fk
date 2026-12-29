@@ -74,6 +74,7 @@ import kotlinx.coroutines.launch
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.BackgroundStyle
 import org.opencarproject.launcher.core.model.LauncherSettings
+import org.opencarproject.launcher.core.model.NavBarAlign
 import org.opencarproject.launcher.core.model.NavBarBackground
 import org.opencarproject.launcher.core.model.NavExtraButton
 import org.opencarproject.launcher.core.pure.AccentPalette
@@ -156,18 +157,27 @@ private class DrivingTouch(base: ViewConfiguration, override val touchSlop: Floa
     override val longPressTimeoutMillis: Long = maxOf(HOLD_MS, base.longPressTimeoutMillis)
 }
 
-/** The launcher's navigation bar: three plain line icons on the launcher's background color. */
+/**
+ * The launcher's navigation bar: three plain line icons on the launcher's background color. With
+ * [fixed], just those buttons in equal parts, whatever the settings say about their order and place.
+ */
 @Composable
-fun NavBar(settings: LauncherSettings, state: NavBarState, onCommand: (NavCommand) -> Unit, modifier: Modifier = Modifier) {
+fun NavBar(
+    settings: LauncherSettings,
+    state: NavBarState,
+    onCommand: (NavCommand) -> Unit,
+    modifier: Modifier = Modifier,
+    fixed: List<NavAction>? = null,
+) {
     val base = LocalViewConfiguration.current
     val slop = with(LocalDensity.current) { TOUCH_SLOP.toPx() }
     CompositionLocalProvider(LocalViewConfiguration provides remember(base, slop) { DrivingTouch(base, slop) }) {
-        Bar(settings, state, onCommand, modifier)
+        Bar(settings, state, onCommand, modifier, fixed)
     }
 }
 
 @Composable
-private fun Bar(settings: LauncherSettings, state: NavBarState, onCommand: (NavCommand) -> Unit, modifier: Modifier) {
+private fun Bar(settings: LauncherSettings, state: NavBarState, onCommand: (NavCommand) -> Unit, modifier: Modifier, fixed: List<NavAction>?) {
     val base = barColor(settings)
     val inkOnBase = Color(
         if (settings.navBarAccent) AccentPalette.iconOn(base.toArgb(), MaterialTheme.colorScheme.primary.toArgb())
@@ -222,10 +232,12 @@ private fun Bar(settings: LauncherSettings, state: NavBarState, onCommand: (NavC
             if (vertical) detectVerticalDragGestures(start, end, release) { change, delta -> change.consume(); follow(delta) }
             else detectHorizontalDragGestures(start, end, release) { change, delta -> change.consume(); follow(delta) }
         }
-        val buttons = buttonsOf(settings).let { if (settings.navBackOnRight != vertical) it.reversed() else it }
+        val buttons = fixed ?: buttonsOf(settings).let { if (settings.navBackOnRight != vertical) it.reversed() else it }
         val length = if (vertical) maxHeight.value else maxWidth.value
-        val slot = NavBarMath.slot(buttons.size, length, settings.navIconSize.slotDp.toFloat())
-        Box(Modifier.fillMaxSize().then(swipe)) {
+        val slot = NavBarMath.slot(buttons.size, length, if (fixed != null) length else settings.navIconSize.slotDp.toFloat())
+        val align = if (fixed != null) NavBarAlign.SPREAD else settings.navBarAlign
+        // Apart from each other there is no bar to swipe along.
+        Box(Modifier.fillMaxSize().then(if (fixed != null) Modifier else swipe)) {
             buttons.forEachIndexed { index, action ->
                 key(action) {
                     // One after another when the bar appears.
@@ -233,7 +245,7 @@ private fun Bar(settings: LauncherSettings, state: NavBarState, onCommand: (NavC
                     LaunchedEffect(Unit) { appear.animateTo(1f, tween(APPEAR_MS, delayMillis = index * APPEAR_STEP_MS)) }
                     // Glides to its new place when the order, the position or the size changes.
                     val at by animateDpAsState(
-                        NavBarMath.offset(index, buttons.size, length, slot, settings.navBarAlign).dp,
+                        NavBarMath.offset(index, buttons.size, length, slot, align).dp,
                         spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow),
                         label = "at",
                     )

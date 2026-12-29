@@ -103,7 +103,7 @@ are in **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
 | Foreground service (location), display over other apps (optional) | Driver assists while another app is in front |
 | `READ_PHONE_STATE` | Mobile network type (4G/5G) in the signal indicator |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Weather data, signal indicator, road map of the driver assists |
-| Accessibility service (optional) | Drawing and pressing the navigation bar's buttons; it can't read the screen |
+| Accessibility service (optional) | Drawing and pressing the navigation bar's buttons; it doesn't read the screen |
 
 Weather data: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0; free for non-commercial use).
 Road map of the driver assists: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).

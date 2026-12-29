@@ -482,7 +482,7 @@
     <string name="settings_nav_bar_desc">用更简洁、与桌面风格一致的按钮替换 Android 的返回、主屏幕和最近应用按钮</string>
     <string name="settings_nav_bar_permission">在无障碍中开启</string>
     <string name="nav_bar_service_summary">绘制桌面的导航按钮</string>
-    <string name="nav_bar_service_desc">在 Android 按钮上方绘制桌面的返回、主屏幕和最近应用按钮，并代为执行。它无法读取屏幕内容或您输入的内容。</string>
+    <string name="nav_bar_service_desc">在 Android 按钮上方绘制桌面的返回、主屏幕和最近应用按钮，并代为执行。它不会读取屏幕内容或您输入的内容。</string>
     <string name="settings_nav_bar_root">使用 root 开启</string>
     <string name="settings_nav_bar_root_failed">无法获取 root 权限。请在无障碍中开启</string>
     <string name="settings_nav_bar_background">导航栏颜色</string>
@@ -508,6 +508,7 @@
     <string name="settings_nav_bar_dim">闲置时淡化</string>
     <string name="settings_nav_bar_dim_desc">图标在 5 秒后淡化，触摸导航栏时恢复</string>
     <string name="settings_nav_bar_gestures">长按主屏幕键打开助理，长按最近应用键进入分屏。沿导航栏滑动可返回上一个应用。</string>
+    <string name="settings_nav_bar_gestures_status_bar">长按主屏幕键打开助理，长按最近应用键进入分屏。在此车机上，按钮保留在状态栏中的原有位置。</string>
     <string name="nav_previous_app">上一个应用</string>
     <string name="settings_nav_bar_not_started">已获取 root 权限，但服务未启动。请在无障碍中开启</string>
 

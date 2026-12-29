@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Navigation bar on head units with the buttons in the status bar:** Settings > Bars > **Navigation bar** did nothing
+  where back, home and recents are at the top, next to the clock (QF firmware, such as the K706). They now change their
+  icons, size and color in the same places, and step aside while the notification shade is open. The options that don't
+  apply there (position, order and fourth button) are hidden
+
 ## [0.45.0] - 2026-12-29
 
 ### Added

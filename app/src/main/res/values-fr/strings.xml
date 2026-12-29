@@ -492,7 +492,7 @@
     <string name="settings_nav_bar_desc">Remplace les boutons retour, accueil et récents d\'Android par des boutons plus simples assortis au launcher</string>
     <string name="settings_nav_bar_permission">Activer dans Accessibilité</string>
     <string name="nav_bar_service_summary">Dessine les boutons de navigation du launcher</string>
-    <string name="nav_bar_service_desc">Dessine les boutons retour, accueil et récents du launcher par-dessus ceux d\'Android et les actionne pour vous. Il ne peut pas lire l\'écran ni ce que vous saisissez.</string>
+    <string name="nav_bar_service_desc">Dessine les boutons retour, accueil et récents du launcher par-dessus ceux d\'Android et les actionne pour vous. Il ne lit pas l\'écran ni ce que vous saisissez.</string>
     <string name="settings_nav_bar_root">Activer avec root</string>
     <string name="settings_nav_bar_root_failed">Root indisponible. Activez-la dans Accessibilité</string>
     <string name="settings_nav_bar_background">Couleur de la barre</string>
@@ -518,6 +518,7 @@
     <string name="settings_nav_bar_dim">Atténuer au repos</string>
     <string name="settings_nav_bar_dim_desc">Les icônes s\'estompent après 5 secondes et se rallument quand vous touchez la barre</string>
     <string name="settings_nav_bar_gestures">Maintenez Accueil pour l\'assistant ou Récents pour l\'écran partagé. Balayez la barre pour revenir à l\'appli précédente.</string>
+    <string name="settings_nav_bar_gestures_status_bar">Maintenez Accueil pour l\'assistant ou Récents pour l\'écran partagé. Sur cet autoradio, les boutons gardent leur place dans la barre d\'état.</string>
     <string name="nav_previous_app">Appli précédente</string>
     <string name="settings_nav_bar_not_started">Le root fonctionne, mais le service n\'a pas démarré. Activez-la dans Accessibilité</string>
 

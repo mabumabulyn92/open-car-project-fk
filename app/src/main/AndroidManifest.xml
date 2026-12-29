@@ -66,6 +66,8 @@
         <intent>
             <action android:name="com.qf.vehicle.service.ACTION_CAN_SERVICE" />
         </intent>
+        <!-- Navigation buttons inside the status bar: their size is in its resources. -->
+        <package android:name="com.android.systemui" />
     </queries>
 
     <application
