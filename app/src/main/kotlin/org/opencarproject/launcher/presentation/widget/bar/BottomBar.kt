@@ -86,7 +86,9 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
         picker.notice(view, durationMs, SystemClock.elapsedRealtime())
         events++
     }
-    val signals = rememberBarSignals(settings, ::notice)
+    val signals = rememberBarSignals(settings, ::notice) { views ->
+        if (picker.climateChanged(views, SystemClock.elapsedRealtime())) events++ else ClimateOverlay.popUp()
+    }
     fun pick() = picker.pick(signals.views, signals.climate.power, SystemClock.elapsedRealtime())
     var view by remember { mutableStateOf(pick().view) }
     val playing = signals.track?.isPlaying == true
@@ -193,9 +195,16 @@ private class BarSignals(
     val views: Set<BarView>,
 )
 
-/** [onNotice]: a chosen view has news worth showing for so many milliseconds. */
+/**
+ * [onNotice]: a chosen view has news worth showing for so many milliseconds. [onClimateChange]: the
+ * climate, a chosen view, is not as it was; with the views that can be shown.
+ */
 @Composable
-private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, Long) -> Unit): BarSignals {
+private fun rememberBarSignals(
+    settings: LauncherSettings,
+    onNotice: (BarView, Long) -> Unit,
+    onClimateChange: (Set<BarView>) -> Unit,
+): BarSignals {
     val status by ClimateSource.status.collectAsStateWithLifecycle()
     val ready = status as? ClimateStatus.Ready
     val reading = ready?.state
@@ -224,7 +233,7 @@ private fun rememberBarSignals(settings: LauncherSettings, onNotice: (BarView, L
         // Only real changes: not the first reading after (re)connecting.
         val previous = climate
         climate = reading ?: return@LaunchedEffect
-        if (previous != null && previous != reading && BarView.CLIMATE in views) onNotice(BarView.CLIMATE, BarViewPicker.CLIMATE_NOTICE_MS)
+        if (previous != null && previous != reading && BarView.CLIMATE in views) onClimateChange(views)
     }
     NewTurnEffect(route) { onNotice(BarView.ROUTE, BarViewPicker.TURN_NOTICE_MS) }
     NewWarningEffect(weather?.warning) {

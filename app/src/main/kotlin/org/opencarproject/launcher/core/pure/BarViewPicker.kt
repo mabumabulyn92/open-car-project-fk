@@ -44,10 +44,22 @@ class BarViewPicker {
         noticeEndMs = nowMs + durationMs
     }
 
+    /**
+     * The air conditioning changed. True: it shows here for a while. False: the centre is kept for the
+     * player, the view the driver chose or another notice, and the change has to be shown elsewhere.
+     */
+    fun climateChanged(views: Set<BarView>, nowMs: Long): Boolean {
+        val kept = listOf(notice.takeIf { nowMs < noticeEndMs }, BarView.PLAYER.takeIf { playerUp }, chosen).firstOrNull { it in views }
+        if (kept != null && kept != BarView.CLIMATE) return false
+        notice(BarView.CLIMATE, CLIMATE_NOTICE_MS, nowMs)
+        return true
+    }
+
     /** The music started: the player stays until another view is chosen. Not after a short gap, as between tracks. */
     fun musicStarted(nowMs: Long) {
         val gap = musicStoppedAtMs?.let { nowMs - it < MUSIC_GAP_MS } == true
         if (gap && chosen != null && !playerUp) return
+        if (notice == BarView.CLIMATE) notice = null
         showPlayer(true)
     }
 

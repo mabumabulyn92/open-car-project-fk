@@ -12,6 +12,12 @@ All notable changes to this project are documented here. The format follows
   gradient background, assistant button) stop after 30 seconds without touching it and with no music playing, and go on
   at the next touch. They redrew the whole screen all the time. With **Smooth animations** on they never stop
 
+### Fixed
+
+- **Player in the always-visible bar:** a change in the air conditioning no longer takes its place: the player stays, and
+  the change slides up above the bar for 5 seconds. The same goes for a view chosen by tapping the bar and for the next
+  turn; with nothing of that on, the bar itself shows the change, as until now
+
 ## [0.45.1] - 2026-12-29
 
 ### Fixed
