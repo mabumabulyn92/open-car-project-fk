@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.BufferOverflow
@@ -38,8 +39,10 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.opencarproject.launcher.data.embed.RootAdb
 import org.opencarproject.launcher.data.source.ClimateSource
+import org.opencarproject.launcher.data.source.ForegroundSource
 import org.opencarproject.launcher.data.source.RootShell
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
@@ -71,9 +74,11 @@ object ClimateOverlay {
     /** From the bottom of the area for apps to the popup: above Home's dock. */
     private const val POPUP_BOTTOM_DP = 104
     private const val POPUP_MARGIN_DP = 16
-    /** Taller than any navigation bar. */
-    private const val MAX_BAR_DP = 96
     private const val PREFS = "docked_bar"
+    /** Times each activity takes the reserved area, so the next time it opens right. */
+    private const val PREFS_APPS = "docked_bar_apps"
+    /** Waits before each measure of the app that has come to the front; starting from cold, one may not answer for 10 s. */
+    private val MEASURE_MS = listOf(700L, 1_500L, 3_000L, 5_000L, 10_000L)
     private const val KEY_TAKES_TWICE = "takes_twice"
     /** Waits before asking again for the area: at start-up the unit's root adb may not be listening yet. */
     private val RETRY_MS = listOf(5_000L, 15_000L, 40_000L)
@@ -85,14 +90,9 @@ object ClimateOverlay {
     private val _reservedPx = MutableStateFlow(0)
     /** Pixels asked to be kept free at the bottom of the display for the docked strip. */
     val reservedPx: StateFlow<Int> = _reservedPx
-    private val _doubledPx = MutableStateFlow(0)
-    /**
-     * Android 10 insets edge-to-edge apps by the reserved area twice: the part Home must not leave
-     * empty above the strip.
-     */
-    val doubledPx: StateFlow<Int> = _doubledPx
-    /** Seen once, kept: a full-screen app that hides the buttons must not move the bar. */
-    private var buttons = false
+    /** How many times the app in front takes the reserved area ([DockedStrip.timesTaken]). */
+    private var times = 1
+    private val keyboardOpen = MutableStateFlow(false)
     /** The unit takes the reserved area twice ([DockedStrip.takesTwice]). Kept between starts, as finding out resizes the apps. */
     private var takesTwice = false
     /** Whether the display area was reserved; `null` until root answers. */
@@ -174,7 +174,6 @@ object ClimateOverlay {
         if (docked) {
             popup = addPopup(app, wm, lifecycle)
             var displayPx = 0
-            val maxBarPx = (MAX_BAR_DP * app.resources.displayMetrics.density).roundToInt()
             val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             takesTwice = prefs.getBoolean(KEY_TAKES_TWICE, false)
             fun update() {
@@ -188,13 +187,40 @@ object ClimateOverlay {
                 runCatching { wm.updateViewLayout(compose, p) }
             }
             reserve(app, heightPx, onDone = ::update)
-            keyboardProbe = addKeyboardProbe(app, wm) { open, display, gap ->
+            // Each app gets the reservation that makes it end at the bar. Only where one can be made.
+            if (canReserve) scope?.launch {
+                fun use(next: Int) {
+                    if (view !== compose || next == times) return
+                    times = next
+                    reserve(app, heightPx, onDone = ::update)
+                }
+                val known = app.getSharedPreferences(PREFS_APPS, Context.MODE_PRIVATE)
+                combine(ForegroundSource.resumed(app), FloatingIsland.launcherResumed, keyboardOpen) { activity, home, keyboard ->
+                    // Home takes it once, whatever it embeds, and so does the keyboard, which any app may show.
+                    activity.takeUnless { home || keyboard }
+                }.distinctUntilChanged().collectLatest { activity ->
+                    // Once until measured: an empty band is better than covered buttons.
+                    use(activity?.let { known.getInt(it, 1) } ?: 1)
+                    if (activity == null) return@collectLatest
+                    // More than once, as the app may still be starting; and always, as an update may change it.
+                    for (wait in MEASURE_MS) {
+                        delay(wait)
+                        val px = _reservedPx.value
+                        if (applied != true || displayPx == 0) continue
+                        val tree = withContext(Dispatchers.IO) { ForegroundSource.viewTree(app, activity) } ?: continue
+                        if (px != _reservedPx.value) continue
+                        val taken = DockedStrip.timesTaken(tree, displayPx, px) ?: continue
+                        if (taken != known.getInt(activity, 1)) known.edit().putInt(activity, taken).apply()
+                        use(taken)
+                    }
+                }
+            }
+            keyboardProbe = addKeyboardProbe(app, wm) { open, display ->
+                keyboardOpen.value = open
                 // In its own area it is below the keyboard, and hiding it would leave a gap.
                 compose.visibility = if (open && applied != true) View.INVISIBLE else View.VISIBLE
-                val seen = !open && !buttons && DockedStrip.hasButtons(gap, heightPx, maxBarPx)
-                if (seen) buttons = true
                 // Rotating the display moves its end, and so does a unit that takes the reserved area from it.
-                if (seen || display != displayPx) { displayPx = display; update() }
+                if (display != displayPx) { displayPx = display; update() }
             }
         }
         lifecycle.resume()
@@ -243,22 +269,21 @@ object ClimateOverlay {
         return compose.takeIf { runCatching { wm.addView(it, p) }.isSuccess }
     }
 
-    /**
-     * The whole strip, unless the unit takes the area twice: apps end exactly at the reserved area, so with less
-     * their last rows would be under it.
-     */
+    /** The whole strip, divided by the times it is taken: apps end exactly at the reserved area, so with less their last rows would be under it. */
+    private fun reservePx(heightPx: Int) = DockedStrip.reserve(heightPx, if (takesTwice) 2 else times)
+
     private fun reserve(app: Context, heightPx: Int, attempt: Int = 0, onDone: () -> Unit) {
         val strip = view
-        if (attempt == 0) applied = null
+        // Changing an area that is already reserved, the bar stays as it is meanwhile.
+        if (attempt == 0 && applied != true) applied = null
         reserved = true
-        val px = DockedStrip.reserve(heightPx, takesTwice)
+        val px = reservePx(heightPx)
         _reservedPx.value = px
         // Only the first time through `su`, which may ask the driver.
         overscan(app, "0,0,0,$px", su = attempt == 0) { done ->
             // An answer that arrives after a newer request, or once hidden, no longer counts.
             if (!reserved || view !== strip || _reservedPx.value != px) return@overscan
             applied = done
-            _doubledPx.value = if (done) px else 0
             onDone()
             val wait = RETRY_MS.getOrNull(attempt)
             if (!done && wait != null && canReserve) {
@@ -269,9 +294,9 @@ object ClimateOverlay {
 
     /** Overlays are laid out above the overscan strip and the buttons (FLAG_LAYOUT_IN_OVERSCAN is ignored for them). */
     private fun place(p: WindowManager.LayoutParams, heightPx: Int, displayPx: Int) {
-        val px = DockedStrip.reserve(heightPx, takesTwice)
-        // Above the buttons it would depend on their height; from the top it is exact, whether or not they are showing.
-        val fromTop = buttons && applied == true && displayPx > 0
+        val px = reservePx(heightPx)
+        // From the bottom it would depend on the buttons' height and move with each reservation; from the top it is exact.
+        val fromTop = applied == true && displayPx > 0
         p.gravity = (if (fromTop) Gravity.TOP else Gravity.BOTTOM) or Gravity.CENTER_HORIZONTAL
         p.y = when {
             fromTop -> displayPx + (if (takesTwice) px else 0) - heightPx
@@ -294,7 +319,7 @@ object ClimateOverlay {
      * at the keyboard: an invisible full-height 1 px column tells when it opens and closes.
      * A keyboard in full-screen (extract) mode takes no space, so it is not detected.
      */
-    private fun addKeyboardProbe(app: Context, wm: WindowManager, onChange: (open: Boolean, displayPx: Int, gapPx: Int) -> Unit): View? {
+    private fun addKeyboardProbe(app: Context, wm: WindowManager, onChange: (open: Boolean, displayPx: Int) -> Unit): View? {
         val p = WindowManager.LayoutParams(
             1,
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -316,7 +341,7 @@ object ClimateOverlay {
             val visible = Rect().also(probe::getWindowVisibleDisplayFrame)
             val open = KeyboardSpace.isKeyboardOpen(displayPx, visible.height())
             // Posted: the change belongs to another window, not to this layout pass.
-            probe.post { if (keyboardProbe === probe) onChange(open, displayPx, displayPx - visible.bottom) }
+            probe.post { if (keyboardProbe === probe) onChange(open, displayPx) }
         }
         return probe.takeIf { runCatching { wm.addView(it, p) }.isSuccess }
     }
@@ -327,9 +352,10 @@ object ClimateOverlay {
         keyboardProbe = null; popup = null
         owner?.destroy()
         view = null; owner = null
+        times = 1; keyboardOpen.value = false
         if (reserved) {
             reserved = false; applied = null
-            _reservedPx.value = 0; _doubledPx.value = 0
+            _reservedPx.value = 0
             overscan(app, "reset")
         }
         _active.value = false
