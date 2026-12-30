@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Always-visible bar over the apps:** on units without back, home and recents buttons at the bottom, such as the K706, the
+  bar covered the last rows of the apps, because only half of its height was kept free. Apps now end where the bar begins.
+  If the unit's root access isn't ready when the launcher starts, it is asked again instead of leaving the bar on top
+
 ## [0.45.3] - 2026-12-29
 
 ### Changed
