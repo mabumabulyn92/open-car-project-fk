@@ -86,6 +86,11 @@ object FloatingIsland {
 
     /** Home is in front (it has its own island there); set by the launcher Activity. */
     val launcherVisible = MutableStateFlow(false)
+    /**
+     * The same, but false as soon as another app comes to the front: Android may take seconds to stop Home. An app
+     * embedded in Home doesn't change it, as each display has its own resumed activity.
+     */
+    val launcherResumed = MutableStateFlow(false)
 
     private val settings = MutableStateFlow(LauncherSettings())
     /** Shrunk to the small bubble; kept for the whole process, like the position. */

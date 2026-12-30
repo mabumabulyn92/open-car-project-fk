@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.45.6] - 2026-12-30
+
+### Fixed
+
+- **Empty band above the always-visible bar:** on Android 10, Home, the settings and the app drawer ended one bar's height
+  too early, and other apps (Google Maps, YouTube, Waze) did too. The launcher now measures each app and keeps free only what
+  it needs. The first time an app is opened, the band may show for a moment until it is measured
+
+### Screenshots
+
+**Nothing empty above the bar:** the launcher's settings and an app that takes the reserved area twice, both ending right
+where the bar begins. Taken on a K706.
+
+![The launcher's settings ending right above the always-visible bar](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.6/settings.png)
+
+![The unit's settings ending right above the always-visible bar](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.6/app.png)
+
 ## [0.45.5] - 2026-12-30
 
 ### Fixed
@@ -1461,7 +1478,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.5...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.6...develop
+[0.45.6]: https://github.com/maldos23/open-car-project/compare/v0.45.5...v0.45.6
 [0.45.5]: https://github.com/maldos23/open-car-project/compare/v0.45.4...v0.45.5
 [0.45.4]: https://github.com/maldos23/open-car-project/compare/v0.45.3...v0.45.4
 [0.45.3]: https://github.com/maldos23/open-car-project/compare/v0.45.2...v0.45.3
