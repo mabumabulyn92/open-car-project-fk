@@ -6,11 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.45.5] - 2026-12-30
+
 ### Fixed
 
 - **Always-visible bar twice as tall:** on units that take the reserved area twice (seen on a K706), version 0.45.4 left an
   empty band under the bar, as tall as the bar itself. The launcher now checks what the unit does and reserves half there,
   so the bar is back at the bottom edge and apps end right above it
+
+### Screenshots
+
+**The bar at the bottom edge:** nothing below it, and the app ends right above. Taken on an emulator.
+
+![The always-visible bar at the bottom edge of the screen, below an app](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.5/bar.png)
 
 ## [0.45.4] - 2026-12-30
 
@@ -1453,7 +1461,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.4...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.5...develop
+[0.45.5]: https://github.com/maldos23/open-car-project/compare/v0.45.4...v0.45.5
 [0.45.4]: https://github.com/maldos23/open-car-project/compare/v0.45.3...v0.45.4
 [0.45.3]: https://github.com/maldos23/open-car-project/compare/v0.45.2...v0.45.3
 [0.45.2]: https://github.com/maldos23/open-car-project/compare/v0.45.1...v0.45.2
