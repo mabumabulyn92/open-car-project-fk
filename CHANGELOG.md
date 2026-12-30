@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Empty band above the always-visible bar:** on Android 10, Home, the settings and the app drawer ended one bar's height
+  too early, and other apps (Google Maps, YouTube, Waze) did too. The launcher now measures each app and keeps free only what
+  it needs. The first time an app is opened, the band may show for a moment until it is measured
+
 ## [0.45.5] - 2026-12-30
 
 ### Fixed
