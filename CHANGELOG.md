@@ -6,11 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.45.4] - 2026-12-30
+
 ### Fixed
 
 - **Always-visible bar over the apps:** on units without back, home and recents buttons at the bottom, such as the K706, the
   bar covered the last rows of the apps, because only half of its height was kept free. Apps now end where the bar begins.
   If the unit's root access isn't ready when the launcher starts, it is asked again instead of leaving the bar on top
+
+### Screenshots
+
+**Apps end where the bar begins:** the end of an app, and the home screen with its whole dock above the bar.
+
+![The end of an app right above the always-visible bar](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.4/app.png)
+
+![Home screen with its dock above the always-visible bar](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.45.4/home.png)
 
 ## [0.45.3] - 2026-12-29
 
@@ -1437,7 +1447,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.3...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.4...develop
+[0.45.4]: https://github.com/maldos23/open-car-project/compare/v0.45.3...v0.45.4
 [0.45.3]: https://github.com/maldos23/open-car-project/compare/v0.45.2...v0.45.3
 [0.45.2]: https://github.com/maldos23/open-car-project/compare/v0.45.1...v0.45.2
 [0.45.1]: https://github.com/maldos23/open-car-project/compare/v0.45.0...v0.45.1
