@@ -74,7 +74,7 @@ class KiaSignalsTest {
 
     @Test
     fun repeatsLightsWhileTheyMatterMore() {
-        val none = CarSignals(left = false, right = false, hazard = false, brake = false, lever = null)
+        val none = CarSignals(left = false, right = false, hazard = false, brake = false)
         for (turning in listOf(none.copy(left = true), none.copy(right = true), none.copy(hazard = true))) {
             assertTrue(KiaSignals.lightsAgain(turning, engineOff = false, speedAgeMs = 999))
             assertFalse(KiaSignals.lightsAgain(turning, engineOff = false, speedAgeMs = 1_000))

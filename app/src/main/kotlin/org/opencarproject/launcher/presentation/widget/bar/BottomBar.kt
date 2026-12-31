@@ -5,6 +5,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
@@ -39,10 +41,14 @@ import org.opencarproject.launcher.core.model.ClimateStatus
 import org.opencarproject.launcher.core.model.ClimateTemp
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.pure.BarViewPicker
+import org.opencarproject.launcher.core.pure.GearLever
 import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.MediaSessionSource
 import org.opencarproject.launcher.data.source.NowPlaying
+import org.opencarproject.launcher.data.source.ObdSource
+import org.opencarproject.launcher.presentation.common.TurnSignal
 import org.opencarproject.launcher.presentation.common.VehicleIndicators
+import org.opencarproject.launcher.presentation.common.rememberVehicleSignals
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
 import org.opencarproject.launcher.presentation.widget.FloatingIsland
 import org.opencarproject.launcher.presentation.widget.TempWithBars
@@ -52,6 +58,9 @@ private const val FADE_MS = 200
 
 /** Room for the temperature and both tell-tales at the left edge. */
 private val EDGE_WIDTH = 220.dp
+
+/** Room for a turn signal at each side of the centre, or the gear lever at the right edge. */
+private val SIGNAL_WIDTH = 60.dp
 
 /**
  * The strip docked at the bottom of the screen by [ClimateOverlay], laid out like a modern car's:
@@ -109,6 +118,14 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
         onDispose { VolumeOverlay.shownInBar = false }
     }
 
+    val context = LocalContext.current
+    val turnSignals by rememberCarValue(settings.barTurnSignals) { ObdSource.signals(context) }
+    val obdLever by rememberCarValue(settings.barGearLever) { ObdSource.lever(context) }
+    val vehicle = rememberVehicleSignals()
+    // The reverse wire tells at once; the adapter, a few seconds later.
+    val lever = if (settings.barGearLever && vehicle.reverse) GearLever.REVERSE else obdLever
+    val edge = if (settings.barTurnSignals || settings.barGearLever) EDGE_WIDTH + SIGNAL_WIDTH else EDGE_WIDTH
+
     Box(
         Modifier
             .matchParentSize()
@@ -126,7 +143,7 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            Modifier.centre().clickable(
+            Modifier.centre(edge).clickable(
                 interactionSource = null,
                 indication = null,
                 enabled = signals.views.size > 1,
@@ -162,15 +179,26 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
         }
         Row(Modifier.align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
             if (signals.hasClimate) TempWithBars(signals.climate.leftTemp, signals.climate.power, Modifier.padding(end = 32.dp))
-            VehicleIndicators()
+            // One R is enough.
+            VehicleIndicators(state = vehicle.copy(reverse = vehicle.reverse && lever == null))
         }
-        if (signals.hasClimate) TempWithBars(signals.climate.rightTemp, signals.climate.power, Modifier.align(Alignment.CenterEnd))
+        if (settings.barTurnSignals) {
+            Row(Modifier.centre(edge, extra = SIGNAL_WIDTH), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                TurnSignal(turnSignals, right = false)
+                TurnSignal(turnSignals, right = true)
+            }
+        }
+        Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+            lever?.let { GearLeverView(it) }
+            if (signals.hasClimate) TempWithBars(signals.climate.rightTemp, signals.climate.power, Modifier.padding(start = 32.dp))
+        }
     }
 }
 
-/** Half of the bar; less on a narrow one, so it never runs into the temperature and both tell-tales. */
-private fun Modifier.centre() = layout { measurable, constraints ->
-    val width = minOf(constraints.maxWidth / 2, constraints.maxWidth - 2 * EDGE_WIDTH.roundToPx()).coerceAtLeast(0)
+/** Half of the bar; less on a narrow one, so it never runs into what is at the edges, of width [edge]. With [extra] room at each side. */
+private fun Modifier.centre(edge: Dp, extra: Dp = 0.dp) = layout { measurable, constraints ->
+    val half = minOf(constraints.maxWidth / 2, constraints.maxWidth - 2 * edge.roundToPx()).coerceAtLeast(0)
+    val width = (half + 2 * extra.roundToPx()).coerceAtMost(constraints.maxWidth)
     val content = measurable.measure(Constraints.fixed(width, constraints.maxHeight))
     layout(width, content.height) { content.place(0, 0) }
 }

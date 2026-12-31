@@ -4,7 +4,7 @@ package org.opencarproject.launcher.core.pure
 enum class GearLever { PARK_OR_NEUTRAL, REVERSE, DRIVE }
 
 /** What the driver is doing with the car; with [hazard] on, neither [left] nor [right] is. */
-data class CarSignals(val left: Boolean, val right: Boolean, val hazard: Boolean, val brake: Boolean, val lever: GearLever?) {
+data class CarSignals(val left: Boolean, val right: Boolean, val hazard: Boolean, val brake: Boolean) {
     val turning: Boolean get() = left || right || hazard
 }
 

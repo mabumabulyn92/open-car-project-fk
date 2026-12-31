@@ -108,6 +108,8 @@ class SettingsDataSource(private val context: Context) {
     private val climateBarDockedKey = booleanPreferencesKey("climate_bar_docked")
     private val barViewsKey = stringSetPreferencesKey("bar_views")
     private val barClimateButtonsKey = booleanPreferencesKey("bar_climate_buttons")
+    private val barTurnSignalsKey = booleanPreferencesKey("bar_turn_signals")
+    private val barGearLeverKey = booleanPreferencesKey("bar_gear_lever")
     private val phoneCoversTopBarKey = booleanPreferencesKey("phone_covers_top_bar")
     private val hideNativeAcPopupKey = booleanPreferencesKey("hide_native_ac_popup")
     private val launcherDoorAlertKey = booleanPreferencesKey("launcher_door_alert")
@@ -204,6 +206,8 @@ class SettingsDataSource(private val context: Context) {
             prefs[climateBarDockedKey] = next.climateBarDocked
             prefs[barViewsKey] = next.barViews.map { it.name }.toSet()
             prefs[barClimateButtonsKey] = next.barClimateButtons
+            prefs[barTurnSignalsKey] = next.barTurnSignals
+            prefs[barGearLeverKey] = next.barGearLever
             prefs[phoneCoversTopBarKey] = next.phoneCoversTopBar
             prefs[hideNativeAcPopupKey] = next.hideNativeAcPopup
             prefs[launcherDoorAlertKey] = next.launcherDoorAlert
@@ -300,6 +304,8 @@ class SettingsDataSource(private val context: Context) {
         climateBarDocked = this[climateBarDockedKey] ?: false,
         barViews = BarViewPicker.fromNames(this[barViewsKey]),
         barClimateButtons = this[barClimateButtonsKey] ?: false,
+        barTurnSignals = this[barTurnSignalsKey] ?: false,
+        barGearLever = this[barGearLeverKey] ?: false,
         phoneCoversTopBar = this[phoneCoversTopBarKey] ?: false,
         hideNativeAcPopup = this[hideNativeAcPopupKey] ?: false,
         launcherDoorAlert = this[launcherDoorAlertKey] ?: false,

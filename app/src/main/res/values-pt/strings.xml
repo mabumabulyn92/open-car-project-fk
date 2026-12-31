@@ -329,6 +329,7 @@
     <string name="lever_park_neutral">P · N</string>
     <string name="lever_reverse">R</string>
     <string name="lever_drive">D</string>
+    <string name="lever_reading">Câmbio: %1$s</string>
     <string name="tachometer_reading">Conta-giros: %1$d rpm</string>
 
     <string name="hotspot_active">Hotspot ativo</string>
@@ -406,6 +407,10 @@
     <string name="settings_bar_views_desc">Toque no meio da barra para trocar; sem outra coisa, ela mostra o ar-condicionado ou a hora. A música do próprio som do carro aparece quando começa, e cada nova curva ou aviso de chuva, neve ou possível gelo, por alguns segundos; a falta de aviso não significa que a pista está livre. A velocidade e o clima usam a localização. A música e as rotas de um celular conectado por CarPlay ou Android Auto não aparecem aqui</string>
     <string name="settings_bar_climate_buttons">Botões do ar-condicionado</string>
     <string name="settings_bar_climate_buttons_desc">Desembaçadores, A/C, AUTO e recirculação: os que o carro aceita e que cabem</string>
+    <string name="settings_bar_turn_signals">Setas na barra</string>
+    <string name="settings_bar_turn_signals_desc">Setas verdes que piscam como as do painel; as duas com o pisca-alerta. Precisa do adaptador OBD e de um carro que as informe</string>
+    <string name="settings_bar_gear_lever">Câmbio na barra</string>
+    <string name="settings_bar_gear_lever_desc">P·N, R ou D; P e N são lidos como iguais. Precisa do adaptador OBD e de um carro que o informe</string>
     <string name="bar_next_view">Mostrar outra coisa</string>
     <string name="bar_route">Próxima curva</string>
     <string name="bar_route_open">Abrir o app de navegação</string>

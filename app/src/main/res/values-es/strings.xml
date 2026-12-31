@@ -329,6 +329,7 @@
     <string name="lever_park_neutral">P · N</string>
     <string name="lever_reverse">R</string>
     <string name="lever_drive">D</string>
+    <string name="lever_reading">Palanca: %1$s</string>
     <string name="tachometer_reading">Tacómetro: %1$d rpm</string>
 
     <string name="hotspot_active">Hotspot activo</string>
@@ -406,6 +407,10 @@
     <string name="settings_bar_views_desc">Toca el centro de la barra para cambiarla; si no hay otra cosa, muestra el aire acondicionado o la hora. La música del propio estéreo aparece cuando empieza, y cada giro nuevo o aviso de lluvia, nieve o posible hielo, unos segundos; que no avise no significa que el camino esté despejado. La velocidad y el clima usan la ubicación. La música y las rutas de un teléfono conectado por CarPlay o Android Auto no se muestran aquí</string>
     <string name="settings_bar_climate_buttons">Botones del aire acondicionado</string>
     <string name="settings_bar_climate_buttons_desc">Desempañadores, A/C, AUTO y recirculación: los que acepte tu auto y quepan</string>
+    <string name="settings_bar_turn_signals">Direccionales en la barra</string>
+    <string name="settings_bar_turn_signals_desc">Flechas verdes que parpadean como las del tablero; las dos con las intermitentes. Requiere el adaptador OBD y un auto que las reporte</string>
+    <string name="settings_bar_gear_lever">Palanca en la barra</string>
+    <string name="settings_bar_gear_lever_desc">P·N, R o D; P y N se leen igual. Requiere el adaptador OBD y un auto que la reporte</string>
     <string name="bar_next_view">Mostrar otra cosa</string>
     <string name="bar_route">Próximo giro</string>
     <string name="bar_route_open">Abrir la app de navegación</string>

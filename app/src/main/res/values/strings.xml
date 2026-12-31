@@ -352,6 +352,7 @@
     <string name="lever_park_neutral">P · N</string>
     <string name="lever_reverse">R</string>
     <string name="lever_drive">D</string>
+    <string name="lever_reading">Gear lever: %1$s</string>
     <string name="tachometer_reading">Tachometer: %1$d rpm</string>
 
     <!-- Hotspot -->
@@ -429,6 +430,10 @@
     <string name="settings_bar_views_desc">Tap the middle of the bar to change it; with nothing else to show, it has the air conditioning or the time. This stereo\'s own music comes up when it starts, and each new turn or warning of rain, snow or possible ice, for a few seconds; no warning doesn’t mean the road is clear. Speed and weather use the location. The music and the routes of a phone connected by CarPlay or Android Auto don\'t show here</string>
     <string name="settings_bar_climate_buttons">Air conditioning buttons</string>
     <string name="settings_bar_climate_buttons_desc">Defoggers, A/C, AUTO and recirculation: the ones your car accepts and that fit</string>
+    <string name="settings_bar_turn_signals">Turn signals in the bar</string>
+    <string name="settings_bar_turn_signals_desc">Green arrows that blink like the dashboard’s, both with the hazard lights. Needs the OBD adapter and a car that reports them</string>
+    <string name="settings_bar_gear_lever">Gear lever in the bar</string>
+    <string name="settings_bar_gear_lever_desc">P·N, R or D; P and N read the same. Needs the OBD adapter and a car that reports it</string>
     <string name="bar_next_view">Show something else</string>
     <string name="bar_route">Next turn</string>
     <string name="bar_route_open">Open the navigation app</string>

@@ -450,6 +450,18 @@ private fun SettingItems.bars(settings: LauncherSettings, nativeAcPopup: Boolean
                 visible = settings.bottomBar && BarView.CLIMATE in settings.barViews,
             ) { v -> onChange { it.copy(barClimateButtons = v) } }
         }
+        switch(
+            R.string.settings_bar_turn_signals, R.string.settings_bar_turn_signals_desc, settings.barTurnSignals,
+            parent = R.string.settings_climate_bar_docked,
+            visible = settings.bottomBar,
+            below = if (settings.barTurnSignals) { { ObdPermission() } } else null,
+        ) { v -> onChange { it.copy(barTurnSignals = v) } }
+        switch(
+            R.string.settings_bar_gear_lever, R.string.settings_bar_gear_lever_desc, settings.barGearLever,
+            parent = R.string.settings_climate_bar_docked,
+            visible = settings.bottomBar,
+            below = if (settings.barGearLever && !settings.barTurnSignals) { { ObdPermission() } } else null,
+        ) { v -> onChange { it.copy(barGearLever = v) } }
     }
     group { navigationBar(settings, onChange, work) }
 }

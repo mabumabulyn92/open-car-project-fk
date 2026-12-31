@@ -329,6 +329,7 @@
     <string name="lever_park_neutral">P · N</string>
     <string name="lever_reverse">R</string>
     <string name="lever_drive">D</string>
+    <string name="lever_reading">Levier de vitesses : %1$s</string>
     <string name="tachometer_reading">Compte-tours : %1$d tr/min</string>
 
     <string name="hotspot_active">Point d\'accès actif</string>
@@ -406,6 +407,10 @@
     <string name="settings_bar_views_desc">Touchez le milieu de la barre pour en changer ; à défaut, elle affiche la clim ou l\'heure. La musique de l\'autoradio apparaît quand elle démarre, et chaque nouveau virage ou alerte de pluie, de neige ou de verglas possible, quelques secondes ; l’absence d’alerte ne veut pas dire que la route est sûre. La vitesse et la météo utilisent la position. La musique et les itinéraires d\'un téléphone connecté par CarPlay ou Android Auto ne s\'affichent pas ici</string>
     <string name="settings_bar_climate_buttons">Boutons de la climatisation</string>
     <string name="settings_bar_climate_buttons_desc">Désembuage, A/C, AUTO et recyclage : ceux que la voiture accepte et qui tiennent</string>
+    <string name="settings_bar_turn_signals">Clignotants dans la barre</string>
+    <string name="settings_bar_turn_signals_desc">Flèches vertes qui clignotent comme au tableau de bord ; les deux avec les feux de détresse. Nécessite l’adaptateur OBD et une voiture qui les signale</string>
+    <string name="settings_bar_gear_lever">Levier de vitesses dans la barre</string>
+    <string name="settings_bar_gear_lever_desc">P·N, R ou D ; P et N sont lus de la même façon. Nécessite l’adaptateur OBD et une voiture qui le signale</string>
     <string name="bar_next_view">Afficher autre chose</string>
     <string name="bar_route">Prochain virage</string>
     <string name="bar_route_open">Ouvrir l\'app de navigation</string>

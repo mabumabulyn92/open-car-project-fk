@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turn signal tell-tale (ISO 2575): a solid arrow, pointing left; the right one is this one turned around. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M1.5,12L11.5,3V8H22.5V16H11.5V21z" />
+</vector>

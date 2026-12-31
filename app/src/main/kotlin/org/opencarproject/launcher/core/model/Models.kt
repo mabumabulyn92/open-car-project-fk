@@ -151,6 +151,10 @@ data class LauncherSettings(
     val barViews: Set<BarView> = setOf(BarView.CLIMATE),
     /** The docked bar's climate view has buttons for what the car accepts: defoggers, A/C, AUTO, recirculation. */
     val barClimateButtons: Boolean = false,
+    /** The docked bar has the turn signals at the sides of its centre, from the OBD adapter. */
+    val barTurnSignals: Boolean = false,
+    /** The docked bar has the gear lever's position, from the OBD adapter. */
+    val barGearLever: Boolean = false,
     /** A connected phone (Android Auto / CarPlay) also takes the top bar's place, which stops its weather and speed updates and the decorative animations. */
     val phoneCoversTopBar: Boolean = false,
     /** The user turned the stereo's own AC popup off here; the launcher keeps it off. */

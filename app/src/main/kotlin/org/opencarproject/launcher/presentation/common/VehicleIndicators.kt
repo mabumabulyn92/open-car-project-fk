@@ -26,10 +26,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.data.source.VehicleSignals
 
+@Composable
+fun rememberVehicleSignals(): VehicleSignals.State {
+    val state by remember { VehicleSignals.observe() }.collectAsStateWithLifecycle(VehicleSignals.State())
+    return state
+}
+
 /** Dashboard-style tell-tales in the dock: headlights on, reverse gear. Nothing while both are off. */
 @Composable
-fun VehicleIndicators(modifier: Modifier = Modifier) {
-    val state by remember { VehicleSignals.observe() }.collectAsStateWithLifecycle(VehicleSignals.State())
+fun VehicleIndicators(modifier: Modifier = Modifier, state: VehicleSignals.State = rememberVehicleSignals()) {
     if (!state.headlights && !state.reverse) return
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         if (state.headlights) {
@@ -62,4 +67,4 @@ fun VehicleIndicators(modifier: Modifier = Modifier) {
     }
 }
 
-private val TELLTALE_GREEN = Color(0xFF2EB84B)
+internal val TELLTALE_GREEN = Color(0xFF2EB84B)

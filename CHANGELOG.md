@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows
 - **RPM module:** a tachometer for the home screen with the engine speed from the same adapter
 - **Car status module:** turn signals, hazard lights, brake pedal and gear lever. Read from a 2016 Kia Sportage; other
   cars may not report them. P and N show as one position
+- **Turn signals and gear lever in the always-visible bar:** green arrows that blink like the dashboard's, and the lever's
+  position. Two new switches, off by default. The car is only asked for what is on screen
 
 ## [0.45.6] - 2026-12-30
 
