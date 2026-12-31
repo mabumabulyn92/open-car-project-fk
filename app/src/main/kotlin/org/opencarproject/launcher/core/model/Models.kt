@@ -151,6 +151,15 @@ data class LauncherSettings(
     val barViews: Set<BarView> = setOf(BarView.CLIMATE),
     /** The docked bar's climate view has buttons for what the car accepts: defoggers, A/C, AUTO, recirculation. */
     val barClimateButtons: Boolean = false,
+    /** Turn signals from the OBD adapter, at [turnSignalsPlace]. */
+    val barTurnSignals: Boolean = false,
+    /** Gear lever's position from the OBD adapter, at [leverPlace]. */
+    val barGearLever: Boolean = false,
+    /** Chosen spots; read [leverPlace] and [turnSignalsPlace] instead. */
+    val leverPosition: LeverPosition = LeverPosition.BOTTOM_RIGHT,
+    val turnSignalsPosition: TurnSignalsPosition = TurnSignalsPosition.BOTTOM,
+    val gearStyle: GearStyle = GearStyle.PLATE,
+    val islandPosition: IslandPosition = IslandPosition.TOP,
     /** A connected phone (Android Auto / CarPlay) also takes the top bar's place, which stops its weather and speed updates and the decorative animations. */
     val phoneCoversTopBar: Boolean = false,
     /** The user turned the stereo's own AC popup off here; the launcher keeps it off. */
@@ -233,7 +242,36 @@ data class LauncherSettings(
     /** The bar docked over every app: it only exists as the climate bar floating over them. */
     val bottomBar: Boolean get() = climateBar && climateBarEverywhere && climateBarDocked
 
-    /** The docked bar can show the speed, which it always measures by GPS. */
+    /** Without the docked bar, the same side of the top. */
+    val leverPlace: LeverPosition
+        get() = if (bottomBar) leverPosition
+        else if (leverPosition.left) LeverPosition.TOP_LEFT else LeverPosition.TOP_RIGHT
+
+    /** Next to the lever only if there is one, and at the bottom only with the docked bar. */
+    val turnSignalsPlace: TurnSignalsPosition
+        get() = when {
+            turnSignalsPosition == TurnSignalsPosition.WITH_LEVER && barGearLever -> TurnSignalsPosition.WITH_LEVER
+            turnSignalsPosition == TurnSignalsPosition.TOP_LEFT || turnSignalsPosition == TurnSignalsPosition.TOP_RIGHT -> turnSignalsPosition
+            bottomBar -> TurnSignalsPosition.BOTTOM
+            barGearLever -> TurnSignalsPosition.WITH_LEVER
+            else -> TurnSignalsPosition.TOP_RIGHT
+        }
+
+    /** The gear lever is at that side of Home's top bar. */
+    fun leverOnTop(left: Boolean): Boolean = barGearLever && leverPlace.top && leverPlace.left == left
+
+    /** The turn signals are at that side of Home's top bar; around the lever if it is there too. */
+    fun turnSignalsOnTop(left: Boolean): Boolean = barTurnSignals && when (turnSignalsPlace) {
+        TurnSignalsPosition.WITH_LEVER -> leverOnTop(left)
+        TurnSignalsPosition.TOP_LEFT -> left
+        TurnSignalsPosition.TOP_RIGHT -> !left
+        TurnSignalsPosition.BOTTOM -> false
+    }
+
+    /** Home's top bar has the turn signals or the gear lever at that side. */
+    fun carSignalsOnTop(left: Boolean): Boolean = leverOnTop(left) || turnSignalsOnTop(left)
+
+    /** The docked bar can show the speed: from the GPS, or the car with [SpeedSource.OBD]. */
     val barHasSpeed: Boolean get() = bottomBar && BarView.SPEED in barViews
 
     /** The speed is measured by GPS, and the weather is the one where the car is. */
@@ -351,6 +389,8 @@ object BuiltinKeys {
     const val CLIMATE = "builtin/climate"
     const val EMBEDDED_MAP = "builtin/embedded_map"
     const val WEATHER = "builtin/weather"
+    const val TACHOMETER = "builtin/tachometer"
+    const val CAR_STATUS = "builtin/car_status"
 }
 
 /**

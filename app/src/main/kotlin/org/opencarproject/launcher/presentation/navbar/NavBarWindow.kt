@@ -100,6 +100,7 @@ internal class NavBarWindow(private val service: AccessibilityService) {
         scope = MainScope().apply {
             launch { LauncherNotificationListener.notifications.collect { all -> state.update { it.copy(unread = all.size) } } }
             launch { FloatingIsland.launcherVisible.collect { home -> state.update { it.copy(homeInFront = home) } } }
+            launch { StatusBarTouch.relay(service) }
             launch { ClimateOverlay.reservedPx.collect { probe?.let(::measure) } }
             launch { SettingsDataSource(service).settingsFlow.collect { settings.value = it } }
             launch {

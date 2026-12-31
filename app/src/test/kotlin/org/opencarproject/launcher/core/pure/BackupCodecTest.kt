@@ -1,5 +1,9 @@
 package org.opencarproject.launcher.core.pure
 
+import org.opencarproject.launcher.core.model.LeverPosition
+import org.opencarproject.launcher.core.model.TurnSignalsPosition
+import org.opencarproject.launcher.core.model.GearStyle
+import org.opencarproject.launcher.core.model.IslandPosition
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -26,6 +30,12 @@ class BackupCodecTest {
         reverseCameraId = "3",
         barViews = setOf(BarView.CLOCK),
         barClimateButtons = true,
+        barTurnSignals = true,
+        barGearLever = true,
+        leverPosition = LeverPosition.TOP_LEFT,
+        turnSignalsPosition = TurnSignalsPosition.WITH_LEVER,
+        gearStyle = GearStyle.ALL_GEARS,
+        islandPosition = IslandPosition.STATUS_BAR,
     )
     private val backup = Backup(LayoutDefinition.DEFAULT.copy(removedWidgetIds = listOf(7)), settings, "1.2.3", "Maker Unit", 1_000L)
 

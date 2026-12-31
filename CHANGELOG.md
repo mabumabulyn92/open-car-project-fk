@@ -6,6 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Speed from the car:** the speed source can now be a Bluetooth LE ELM327 adapter in the OBD port. The GPS takes over
+  while the adapter isn't connected. The default is still the GPS
+- **RPM module:** a tachometer for the home screen with the engine speed from the same adapter
+- **Car status module:** turn signals, hazard lights, brake pedal and gear lever. Read from a 2016 Kia Sportage; other
+  cars may not report them. P and N show as one position
+- **Turn signals and gear lever always in sight:** green arrows that blink like the dashboard's, and the lever's position.
+  They go at the bottom left or right, in the always-visible bar over every app, or at the top left or right of the home
+  screen, next to the weather and the speedometer. The arrows go around the lever or in a place of their own. The lever has
+  four styles: plate, outline, letter only and all gears.
+  Two new switches, off by default. The car is only asked for what is on screen
+- **Position of the notification pill:** at the top as until now, in the status bar (at the height of the navigation
+  buttons on some head units) or in the middle of the dock
+
+### Fixed
+
+- **Notification pill over the top bar:** with little room between the weather and the speedometer it covered part of them.
+  It now goes to the free side, or below the bar
+
 ## [0.45.6] - 2026-12-30
 
 ### Fixed

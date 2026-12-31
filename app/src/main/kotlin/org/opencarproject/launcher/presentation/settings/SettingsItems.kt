@@ -451,6 +451,8 @@ private fun SettingItems.bars(settings: LauncherSettings, nativeAcPopup: Boolean
             ) { v -> onChange { it.copy(barClimateButtons = v) } }
         }
     }
+    group { carSignals(settings, onChange) }
+    group { islandPlace(settings, onChange, work) }
     group { navigationBar(settings, onChange, work) }
 }
 
@@ -531,14 +533,31 @@ private fun SettingItems.speed(settings: LauncherSettings, actions: SettingsActi
         item(R.string.settings_rocket_from, titleArg = speedUnit, parent = R.string.settings_speed_scene, visible = scene) {
             SpeedThreshold(R.string.settings_rocket_from, settings.rocketKmh, settings.speedUnit, actions.onRocketKmhChange)
         }
-        choice(
+        val sources = listOf(
+            SpeedSource.GPS to R.string.speed_source_gps,
+            SpeedSource.SENSORS to R.string.speed_source_sensors,
+            SpeedSource.OBD to R.string.speed_source_obd,
+        )
+        item(
             R.string.settings_speed_source,
-            listOf(SpeedSource.GPS to R.string.speed_source_gps, SpeedSource.SENSORS to R.string.speed_source_sensors),
-            settings.speedSource,
+            about = listOf(R.string.speed_source_obd_desc),
+            options = sources.map { it.second },
             parent = R.string.settings_speed_dial,
             nested = false,
-            visible = scene || dial,
-        ) { v -> onChange { it.copy(speedSource = v) } }
+            visible = scene || dial || settings.barHasSpeed,
+        ) {
+            val obd = settings.speedSource == SpeedSource.OBD
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Choice(
+                    stringResource(R.string.settings_speed_source),
+                    sources.map { (source, name) -> source to stringResource(name) },
+                    settings.speedSource,
+                    { v -> onChange { it.copy(speedSource = v) } },
+                    if (obd) stringResource(R.string.speed_source_obd_desc) else null,
+                )
+                if (obd) ObdPermission()
+            }
+        }
     }
     group {
         val glow = settings.motionGlow
