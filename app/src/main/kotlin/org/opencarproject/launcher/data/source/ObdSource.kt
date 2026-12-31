@@ -26,12 +26,16 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withTimeoutOrNull
@@ -105,10 +109,16 @@ object ObdSource {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var shared: StateFlow<ObdReading?>? = null
 
+    private val fake = MutableStateFlow<ObdReading?>(null)
+
+    /** Debug builds only: a reading injected without an adapter, which isn't searched for meanwhile; null, the adapter again. */
+    internal fun debugReading(reading: ObdReading?) { fake.value = reading }
+
     /** Latest reading, or null while there is no adapter or the car doesn't answer. */
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Synchronized
     fun readings(context: Context): StateFlow<ObdReading?> = shared
-        ?: observe(context.applicationContext)
+        ?: fake.flatMapLatest { if (it != null) flowOf(it) else observe(context.applicationContext).onStart { emit(null) } }
             .stateIn(scope, SharingStarted.WhileSubscribed(stopTimeoutMillis = 20_000, replayExpirationMillis = 0), null)
             .also { shared = it }
 
