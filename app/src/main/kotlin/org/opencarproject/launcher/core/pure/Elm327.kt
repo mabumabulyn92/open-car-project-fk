@@ -15,6 +15,9 @@ object Elm327 {
     const val RPM = "010C"
     const val SPEED = "010D"
 
+    /** Both in one answer, in the time of one. Not every car takes two at once. */
+    const val RPM_AND_SPEED = "010C0D1"
+
     private const val RPM_STEP = 50
 
     fun isElm327(answer: String): Boolean = answer.contains("ELM327", ignoreCase = true)
@@ -27,8 +30,9 @@ object Elm327 {
         ((a * 256 + b) / 4f / RPM_STEP).let(Math::round) * RPM_STEP
     }
 
-    /** Vehicle speed in km/h, or null. */
+    /** Vehicle speed in km/h, alone or after the engine speed ([RPM_AND_SPEED]), or null. */
     fun kmh(answer: String): Int? = data(answer, "410D", 1)?.first()
+        ?: data(answer, "410C", 4)?.takeIf { it[2] == 0x0D }?.get(3)
 
     /** The [count] bytes after [header]. Several control units may answer, one per line: the first one counts. */
     private fun data(answer: String, header: String, count: Int): List<Int>? = answer.split('\r', '\n', '>')

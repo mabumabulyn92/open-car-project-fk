@@ -35,13 +35,16 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withTimeoutOrNull
 import org.opencarproject.launcher.core.pure.CarSignals
 import org.opencarproject.launcher.core.pure.Elm327
-import org.opencarproject.launcher.core.pure.GearLever
+import org.opencarproject.launcher.core.pure.HazardHold
 import org.opencarproject.launcher.core.pure.KiaSignals
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
 
-/** What the car reports through its OBD port: [rpm] and [signals] are null on cars that don't report them, and [signals] while nobody asks. */
-data class ObdReading(val kmh: Int, val rpm: Int?, val signals: CarSignals? = null)
+/**
+ * What the car reports through its OBD port. [rpm] is null on cars that don't report it; [signals]
+ * until they are read, while nobody asks for them, and for good if [signalsUnsupported].
+ */
+data class ObdReading(val kmh: Int, val rpm: Int?, val signals: CarSignals? = null, val signalsUnsupported: Boolean = false)
 
 /**
  * Speed and engine speed from a Bluetooth LE ELM327 adapter in the car's OBD port. One connection
@@ -67,20 +70,21 @@ object ObdSource {
     /** The first request waits for the adapter to find the car's protocol. */
     private const val CONNECT_MS = 12_000L
 
-    /** Without a speed for this long, the last one says nothing about now. */
-    private const val STALE_MS = 3_000L
+    /** Without a speed for this long, the last one says nothing about now. A slow adapter takes 4 s for a round with the gear. */
+    private const val STALE_MS = 5_000L
     private const val MAX_SILENT = 3
 
     /** This many rounds without any signal: another car, which keeps them somewhere else. */
     private const val MAX_SIGNAL_MISSES = 5
 
-    /** The lamps are caught lit only in some rounds: the hazard lights are on until this long without seeing them. */
-    private const val HAZARD_HOLD_MS = 4_000L
-    private const val GEAR_ROUNDS = 5
-    private const val GEAR_KMH = 10
+    /** This many times that only asking one by one works: a car that doesn't take two at once. */
+    private const val MAX_COMBINED_MISSES = 3
 
     /** Pause between readings: a few per second are enough, and each one is a redraw. */
     private const val POLL_MS = 100L
+
+    /** How often the time per round is logged: some adapters turn several times slower for no known reason. */
+    private const val LOG_POLLS = 50
 
     /** The car stopped answering (ignition off): asking all the time could keep its modules awake. */
     private const val IDLE_POLL_MS = 5_000L
@@ -184,11 +188,13 @@ object ObdSource {
         private var lost = false
         private var silent = 0
         private var signalMisses = 0
-        private var hazardAt: Long? = null
-        private var lever: GearLever? = null
-        private var lights: KiaSignals.Lights? = null
-        private var longAnswers = false
+        private var combinedMisses = 0
+        private var signals: CarSignals? = null
+        private var hazard = HazardHold()
         private var rounds = 0
+
+        /** The module set to send long answers ([KiaSignals.flowControl]); 0 if none is for sure. */
+        private var flow = 0
 
         private val callback = object : BluetoothGattCallback() {
             override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
@@ -236,61 +242,110 @@ object ObdSource {
             return elm
         }
 
-        /** Reads until the link is lost; null when the car stops answering. */
+        /**
+         * Reads until the link is lost; null when the car stops answering. Each value is reported as
+         * soon as it is read: an adapter may take a third of a second for every command.
+         */
         suspend fun poll(onReading: suspend (ObdReading?) -> Unit) {
             var rpm: Int? = null
             var rpmAt = 0L
             var speedAt = 0L
+            var polls = 0
+            var pollsAt = SystemClock.elapsedRealtime()
             while (!lost) {
                 if (speedAt == 0L && ask(Elm327.CONNECT, CONNECT_MS)?.let(Elm327::carAnswers) != true) {
                     delay(IDLE_POLL_MS)
                     // It may be asking another module (a lost command, another app): from scratch.
                     Elm327.SETUP.forEach { ask(it) }
-                    longAnswers = false
+                    flow = 0
                     continue
                 }
-                val kmh = ask(Elm327.SPEED)?.let(Elm327::kmh)
-                ask(Elm327.RPM)?.let(Elm327::rpm)?.let {
-                    rpm = it
-                    rpmAt = SystemClock.elapsedRealtime()
-                }
+                val withSignals = signalReaders.get() > 0 && signalMisses < MAX_SIGNAL_MISSES
+                if (signalReaders.get() == 0) forgetSignals()
+                val (kmh, newRpm) = speedAndRpm()
                 val now = SystemClock.elapsedRealtime()
+                if (newRpm != null) {
+                    rpm = newRpm
+                    rpmAt = now
+                }
                 if (kmh != null) {
                     speedAt = now
-                    val signals = if (signalReaders.get() > 0 && signalMisses < MAX_SIGNAL_MISSES) signals(kmh) else null
-                    onReading(ObdReading(kmh, rpm.takeIf { now - rpmAt < STALE_MS }, signals))
+                    val report = suspend {
+                        onReading(ObdReading(kmh, rpm.takeIf { now - rpmAt < STALE_MS }, signals, signalMisses >= MAX_SIGNAL_MISSES))
+                    }
+                    report()
+                    if (withSignals) readSignals(kmh, report)
                 } else if (now - speedAt > STALE_MS) {
                     // A lone NO DATA is normal; this long, the car is off.
                     speedAt = 0L
                     signalMisses = 0
+                    forgetSignals()
                     onReading(null)
                 }
-                delay(POLL_MS)
+                // Reading the signals is pause enough: most of its commands don't reach the car.
+                if (kmh == null || !withSignals) delay(POLL_MS)
+                if (++polls == LOG_POLLS) {
+                    Log.i(TAG, "${(SystemClock.elapsedRealtime() - pollsAt) / polls} ms per round")
+                    polls = 0
+                    pollsAt = SystemClock.elapsedRealtime()
+                }
             }
         }
 
-        private suspend fun signals(kmh: Int): CarSignals? {
-            KiaSignals.select(KiaSignals.LIGHTS_MODULE).forEach { ask(it) }
-            if (!longAnswers) {
-                KiaSignals.LONG_ANSWERS.forEach { ask(it) }
-                longAnswers = true
+        /** Both at once, or one by one if the car didn't answer that; for good, on cars that never do. */
+        private suspend fun speedAndRpm(): Pair<Int?, Int?> {
+            if (combinedMisses < MAX_COMBINED_MISSES) {
+                val both = ask(Elm327.RPM_AND_SPEED)
+                both?.let(Elm327::kmh)?.let {
+                    combinedMisses = 0
+                    return it to Elm327.rpm(both)
+                }
             }
+            // The command that goes back to the engine may have been lost.
+            if (flow != 0) KiaSignals.select(KiaSignals.ENGINE_MODULE).forEach { ask(it) }
+            val kmh = ask(Elm327.SPEED)?.let(Elm327::kmh)
+            if (kmh != null && combinedMisses < MAX_COMBINED_MISSES) combinedMisses++
+            return kmh to ask(Elm327.RPM)?.let(Elm327::rpm)
+        }
+
+        /** Updates [signals], with a [report] after each part. */
+        private suspend fun readSignals(kmh: Int, report: suspend () -> Unit) {
+            selectLongAnswers(KiaSignals.LIGHTS_MODULE)
             val read = ask(KiaSignals.LIGHTS)?.let(KiaSignals::lights)
             // An answer is garbled now and then: the last good one stays for a few rounds.
-            if (read == null) signalMisses++ else {
+            if (read == null) {
+                flow = 0
+                if (++signalMisses >= MAX_SIGNAL_MISSES) forgetSignals()
+            } else {
                 signalMisses = 0
-                lights = read
-                if (read.hazardLit) hazardAt = SystemClock.elapsedRealtime()
+                val on = hazard.update(read.hazardLit, SystemClock.elapsedRealtime())
+                signals = CarSignals(!on && read.left, !on && read.right, on, read.brake, signals?.lever)
             }
-            // The gear takes a second: often only when it may be changing, stopped with the brake on.
-            if (lever == null || rounds++ % GEAR_ROUNDS == 0 || lights?.brake == true && kmh < GEAR_KMH) {
-                KiaSignals.select(KiaSignals.ABS_MODULE).forEach { ask(it) }
-                ask(KiaSignals.GEAR)?.let(KiaSignals::lever)?.let { lever = it }
+            report()
+            signals?.let { known ->
+                if (KiaSignals.gearDue(rounds++, known.lever, kmh, known.brake)) {
+                    selectLongAnswers(KiaSignals.ABS_MODULE)
+                    ask(KiaSignals.GEAR)?.let(KiaSignals::lever)?.let { signals = known.copy(lever = it) }
+                    report()
+                }
             }
             KiaSignals.select(KiaSignals.ENGINE_MODULE).forEach { ask(it) }
-            val known = lights?.takeIf { signalMisses < MAX_SIGNAL_MISSES } ?: return null
-            val hazard = hazardAt?.let { SystemClock.elapsedRealtime() - it < HAZARD_HOLD_MS } == true
-            return CarSignals(!hazard && known.left, !hazard && known.right, hazard, known.brake, lever)
+        }
+
+        /** Talks to a [module] that answers in several frames. */
+        private suspend fun selectLongAnswers(module: Int) {
+            if (flow != module) {
+                val set = ask(KiaSignals.flowControl(module))?.contains("OK") == true
+                if (flow == 0) KiaSignals.LONG_ANSWERS.forEach { ask(it) }
+                flow = if (set) module else 0
+            }
+            KiaSignals.select(module).forEach { ask(it) }
+        }
+
+        private fun forgetSignals() {
+            signals = null
+            hazard = HazardHold()
+            rounds = 0
         }
 
         fun close() {

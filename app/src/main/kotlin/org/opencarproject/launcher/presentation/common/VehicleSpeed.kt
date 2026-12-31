@@ -61,7 +61,7 @@ fun rememberVehicleSpeed(source: SpeedSource): VehicleSpeed {
     val raw = remember(source, hasGps) { SpeedReader.speedKmh(context, source) }
         .collectAsStateWithLifecycle(0f)
     // The car answers several times a second and the GPS once: a longer glide would only lag behind.
-    val smooth = animateFloatAsState(raw.value, tween(if (source == SpeedSource.OBD) 300 else 900), label = "speed")
+    val smooth = animateFloatAsState(raw.value, tween(if (source == SpeedSource.OBD) 150 else 900), label = "speed")
     val reading = remember(source) { if (source == SpeedSource.OBD) ObdSource.readings(context) else flowOf(null) }
         .collectAsStateWithLifecycle(null)
     val fromCar by remember(reading) { derivedStateOf { reading.value != null } }

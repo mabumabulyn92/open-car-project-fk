@@ -33,6 +33,16 @@ class Elm327Test {
     }
 
     @Test
+    fun readsBothAtOnce() {
+        assertEquals(0, Elm327.kmh("410C00000D00\r\r>"))
+        assertEquals(0, Elm327.rpm("410C00000D00\r\r>"))
+        assertEquals(60, Elm327.kmh("410C0D880D3C\r\r>"))
+        assertEquals(850, Elm327.rpm("410C0D880D3C\r\r>"))
+        // Without the speed, or cut: the engine speed's own bytes must not pass for it.
+        for (answer in listOf("410C0D88\r\r>", "410C0D880D\r\r>", "410C00003C0D\r\r>", "7F0112\r\r>")) assertNull(answer, Elm327.kmh(answer))
+    }
+
+    @Test
     fun rejectsMessagesAndCutAnswers() {
         for (answer in listOf("", ">", "NO DATA\r\r>", "CAN ERROR\r>", "?\r>", "410C0\r>", "410CZZZZ\r>", "7F010C12\r>")) {
             assertNull(answer, Elm327.rpm(answer))

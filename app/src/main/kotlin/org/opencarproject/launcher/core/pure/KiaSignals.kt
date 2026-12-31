@@ -17,21 +17,34 @@ object KiaSignals {
     const val LIGHTS_MODULE = 0x771
     const val LIGHTS = "22BC05BC06"
 
-    /** ABS module, which knows the gear. It takes about a second to answer. */
+    /** ABS module, which knows the gear. It can take a second to answer: see [gearDue]. */
     const val ABS_MODULE = 0x7D1
     const val GEAR = "22C101"
 
     /** Engine: where the standard requests go once a module has been selected. */
     const val ENGINE_MODULE = 0x7E0
 
-    /** How the adapter asks a module for the rest of a long answer; once, after selecting the first one. */
+    private const val GEAR_ROUNDS_BRAKING = 2
+    private const val GEAR_ROUNDS_SLOW = 5
+    private const val GEAR_ROUNDS = 15
+    private const val GEAR_KMH = 10
+
+    /** How the adapter asks for the rest of a long answer; once, after [flowControl]. */
     val LONG_ANSWERS = listOf("ATFCSD300000", "ATFCSM1")
 
+    /** Whom the adapter asks for the rest of a long answer: it must be the module that is answering. */
+    fun flowControl(module: Int): String = "ATFCSH%03X".format(module)
+
     /** Talks to one [module] only, whose answers come from its number + 8. */
-    fun select(module: Int): List<String> {
-        val id = "%03X".format(module)
-        return listOf("ATFCSH$id", "ATSH$id", "ATCRA%03X".format(module + 8))
-    }
+    fun select(module: Int): List<String> = listOf("ATSH%03X".format(module), "ATCRA%03X".format(module + 8))
+
+    /** Whether to read the gear this [round]: often only when it may be changing, slow and braking, as it holds up the rest. */
+    fun gearDue(round: Int, lever: GearLever?, kmh: Int, brake: Boolean): Boolean = round % when {
+        lever == null || kmh < GEAR_KMH && brake -> GEAR_ROUNDS_BRAKING
+        // The brake may have been let go right after the change.
+        kmh < GEAR_KMH -> GEAR_ROUNDS_SLOW
+        else -> GEAR_ROUNDS
+    } == 0
 
     /** [hazardLit]: all four turn lamps lit at once, so false also between blinks. */
     data class Lights(val left: Boolean, val right: Boolean, val hazardLit: Boolean, val brake: Boolean)
@@ -67,5 +80,29 @@ object KiaSignals {
         val header = "62" + request.drop(2)
         if (hex.length < length * 2 || !hex.startsWith(header)) return null
         return hex.substring(header.length, length * 2).chunked(2).map { it.toIntOrNull(16) ?: return null }
+    }
+}
+
+/** The lamps blink, so they are caught lit only in some reads: the hazard lights are on until a while without seeing them. */
+class HazardHold {
+    private var litAt: Long? = null
+    private var unlit = 0
+
+    /** Whether the hazard lights are on, after a read at [now] (ms) that found the lamps [lit] or not. */
+    fun update(lit: Boolean, now: Long): Boolean {
+        if (lit) {
+            litAt = now
+            unlit = 0
+        } else {
+            unlit++
+            // Time alone isn't enough: with a slow adapter there may be a single read in it.
+            if (now - (litAt ?: return false) >= HOLD_MS && unlit >= UNLIT_READS) litAt = null
+        }
+        return litAt != null
+    }
+
+    private companion object {
+        const val HOLD_MS = 4_000L
+        const val UNLIT_READS = 3
     }
 }

@@ -64,7 +64,7 @@ fun TachometerCard(modifier: Modifier = Modifier) {
     val reading by remember { ObdSource.readings(context) }.collectAsStateWithLifecycle()
     val rpm = reading?.rpm ?: return ObdMessage(R.string.obd_searching, modifier)
     // Read only while drawing: the needle redraws without recomposing.
-    val shown = animateFloatAsState(rpm.toFloat(), tween(300), label = "rpm")
+    val shown = animateFloatAsState(rpm.toFloat(), tween(150), label = "rpm")
     val track = MaterialTheme.colorScheme.surfaceVariant
     val fill = MaterialTheme.colorScheme.primary
     val red = MaterialTheme.colorScheme.error
@@ -93,7 +93,7 @@ fun CarStatusCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val reading by remember { ObdSource.readings(context) }.collectAsStateWithLifecycle()
     val signals by remember { ObdSource.signals(context) }.collectAsStateWithLifecycle(null)
-    val now = signals ?: return ObdMessage(if (reading == null) R.string.obd_searching else R.string.car_status_unsupported, modifier)
+    val now = signals ?: return ObdMessage(if (reading?.signalsUnsupported == true) R.string.car_status_unsupported else R.string.obd_searching, modifier)
     val idle = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
     val hazard = if (now.hazard) R.string.car_status_hazard else null
     Row(modifier.fillMaxSize().padding(12.dp), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
