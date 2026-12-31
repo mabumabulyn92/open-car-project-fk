@@ -14,6 +14,8 @@ traducciones, documentación, módulos nuevos y correcciones son bienvenidos.
   respaldo en `values`). Para un idioma nuevo, agrega una carpeta `values-xx` y su entrada en
   `AppLanguage`. Las traducciones de la documentación van junto al archivo en inglés
   (`*.es.md`, `*.zh-CN.md`).
+- **Mapear tu auto**: encuentra dónde guarda tu modelo las puertas, las luces o la palanca de cambios,
+  con un asistente de IA y un adaptador barato: [docs/CAR_SIGNALS.es.md](docs/CAR_SIGNALS.es.md).
 - **Código**: elige un issue abierto o, para cambios más grandes, propón uno primero.
 
 ## ⚡ Preparar el entorno
@@ -176,6 +178,8 @@ revisar y probar todo lo que produzca un asistente.
 | 🎛️ | `debug-tools` | skill | pruebas la tarjeta multimedia, la isla de notificaciones, la escena de velocidad, el clima o la navegación con entradas falsas en lugar de apps reales o un auto |
 | 🧱 | `add-builtin-module` | skill | agregas una tarjeta/módulo/mosaico nuevo que se pueda colocar, mover y redimensionar en la cuadrícula |
 | ⚙️ | `add-setting` | skill | una función necesita un interruptor u opción, desde el modelo pasando por DataStore y el ViewModel hasta la pantalla de ajustes |
+| 🚗 | `map-car-signal` | skill | quieres más funciones de tu auto (puertas, llantas, luces…): encuentra, decodifica, prueba y agrega una señal, por OBD2 o adb ([guía](docs/CAR_SIGNALS.es.md)) |
+| 🩺 | `diagnose-car-data` | skill | la velocidad, las RPM, las direccionales, la palanca de cambios, las puertas o el aire acondicionado del auto no aparecen, llegan tarde o son incorrectos |
 | 🔍 | `android-reviewer` | agente · Read/Grep/Glob/Bash | después de implementar, antes de un PR: capas, errores de Compose/estado, fugas de ciclo de vida, interfaz para conducir, comentarios en inglés |
 | 👀 | `emulator-verifier` | agente · Read/Bash/Glob/Grep | verificas un cambio de interfaz de punta a punta: instala, ejecuta el escenario con adb, reporta capturas |
 | 🌐 | `docs-translator` | agente · Read/Write/Edit/Glob/Grep | cambió un documento en inglés (README, CONTRIBUTING, DEVELOPMENT) y las copias `.es.md`/`.zh-CN.md` deben ponerse al día |

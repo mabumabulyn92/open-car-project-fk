@@ -112,7 +112,7 @@ outside an item's lambda.
 | Weather missing | `data/source/WeatherSource.kt`; in the bottom bar also `WeatherSchedule.isCurrent` (too old) |
 | No speed in the bottom bar | Needs location, and Home shown once after the launcher starts; `DriverAssists.gpsReady`, `core/pure/FreshSpeed.kt` |
 | Speed always 0 | `data/source/SpeedReader.kt` |
-| Nothing from the OBD adapter | `data/source/ObdSource.kt` (log tag `OCP.Obd`); the signals of the car status module are those of one car, `core/pure/KiaSignals.kt` |
+| Nothing from the OBD adapter | `data/source/ObdSource.kt` (log tag `OCP.Obd`); the signals of the car status module are those of one car, `core/pure/KiaSignals.kt` (other cars: [CAR_SIGNALS.md](CAR_SIGNALS.md)) |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |
 | Driver assists silent | **Status** in Settings → Car says what they receive (GPS, sensor rate, learned places) and why the last place was silent. They need location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |

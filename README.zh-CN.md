@@ -77,6 +77,7 @@ adb shell cmd notification allow_listener \
 |---|---|
 | [docs/DEVELOPMENT.zh-CN.md](docs/DEVELOPMENT.zh-CN.md) | 构建、运行、调试和测试（模拟器、adb 用法、仅调试版工具） |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 分层、包结构、数据流，出问题时该看哪里 |
+| [docs/CAR_SIGNALS.zh-CN.md](docs/CAR_SIGNALS.zh-CN.md) | 借助 ELM327 适配器或车机，以及 AI 助手，添加来自你自己车辆的功能 |
 | [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md) | 如何贡献、代码风格、PR 检查清单 |
 | [docs/BUILD_NOTES.md](docs/BUILD_NOTES.md) | 工具链细节（Android 17 / API 37 平台命名） |
 | [docs/HOTSPOT.md](docs/HOTSPOT.md) | 显示热点客户端（需要作为系统应用安装） |

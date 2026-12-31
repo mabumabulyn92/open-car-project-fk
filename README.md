@@ -86,6 +86,7 @@ are in **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
 |---|---|
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, run, debug and test (emulator, adb recipes, debug-only tools) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, packages, data flow, where to look when something breaks |
+| [docs/CAR_SIGNALS.md](docs/CAR_SIGNALS.md) | Add functions from your own car, with an ELM327 adapter or the head unit, and an AI assistant |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, code style, PR checklist |
 | [docs/BUILD_NOTES.md](docs/BUILD_NOTES.md) | Toolchain details (Android 17 / API 37 platform naming) |
 | [docs/HOTSPOT.md](docs/HOTSPOT.md) | Showing hotspot clients (requires installing as a system app) |
