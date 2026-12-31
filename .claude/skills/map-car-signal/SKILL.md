@@ -145,7 +145,7 @@ state, modules, identifiers, refusals and sequence, so nobody repeats it. Don't 
 
 1. **JVM** (`run-tests`): real captured answers in `app/src/test/kotlin/org/opencarproject/launcher/core/pure/`, as in
    `KiaSignalsTest.kt`: each position, plus a cut answer, two mixed, `NO DATA`, `7F…` and empty.
-2. **Fake input** (`debug-tools`): doors, climate, radar and GPS have it. OBD doesn't yet: its cards need the adapter.
+2. **Fake input** (`debug-tools`): doors, climate, radar, GPS and OBD (`DEBUG_OBD`) have it. Real timing and reconnection still need the adapter.
 3. **On the head unit** (`run-on-emulator` for installing): move the control, compare the screen with the dashboard, then ignition
    off and on, and adapter out and in. A debug build doesn't install over the published one (another signature), and uninstalling loses the layout.
 4. **Report three lists**: tested on the JVM, seen on the car, not seen. Never write "works" for what wasn't seen.

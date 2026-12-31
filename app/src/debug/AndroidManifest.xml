@@ -13,6 +13,7 @@
                 <action android:name="org.opencarproject.launcher.DEBUG_RADAR" />
                 <action android:name="org.opencarproject.launcher.DEBUG_CLIMATE" />
                 <action android:name="org.opencarproject.launcher.DEBUG_DOORS" />
+                <action android:name="org.opencarproject.launcher.DEBUG_OBD" />
                 <action android:name="org.opencarproject.launcher.DEBUG_VOLUME" />
                 <action android:name="org.opencarproject.launcher.DEBUG_SETTING" />
                 <action android:name="org.opencarproject.launcher.DEBUG_ROUTE" />

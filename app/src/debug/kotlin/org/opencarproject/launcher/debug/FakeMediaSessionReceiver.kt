@@ -15,6 +15,10 @@ import org.opencarproject.launcher.core.model.ClimateTemp
 import org.opencarproject.launcher.core.model.ClimateToggle
 import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.DoorSource
+import org.opencarproject.launcher.data.source.ObdReading
+import org.opencarproject.launcher.data.source.ObdSource
+import org.opencarproject.launcher.core.pure.CarSignals
+import org.opencarproject.launcher.core.pure.GearLever
 import org.opencarproject.launcher.data.source.WeatherStore
 import org.opencarproject.launcher.core.pure.WeatherReport
 import org.opencarproject.launcher.presentation.widget.VolumeOverlay
@@ -61,6 +65,9 @@ import org.opencarproject.launcher.data.source.ReverseSource
  *
  * Fake doors (door alert): ... -a org.opencarproject.launcher.DEBUG_DOORS \
  *   --es open "fl,fr,rl,rr,trunk,hood" (any subset; "none" closes all) [--ez enable true]
+ *
+ * Fake reading of the OBD adapter (kept until `--ez clear true`): ... -a org.opencarproject.launcher.DEBUG_OBD \
+ *   [--ei kmh 40] [--ei rpm 2100] [--es on "left,right,hazard,brake"] [--es lever P|R|D] [--ez unsupported true]
  *
  * Launcher volume indicator on/off, or a fake change: ... -a org.opencarproject.launcher.DEBUG_VOLUME [--ez enable true] [--ei level 60]
  *
@@ -201,6 +208,28 @@ class FakeMediaSessionReceiver : BroadcastReceiver() {
             }
             val open = intent.getStringExtra("open").orEmpty().split(",").map { it.trim() }.toSet()
             DoorSource.debugDoors(DoorState("fl" in open, "fr" in open, "rl" in open, "rr" in open, "trunk" in open, "hood" in open))
+            return
+        }
+        if (intent.action == "org.opencarproject.launcher.DEBUG_OBD") {
+            // What isn't given is what a car that doesn't report it leaves out: no rpm, no lever.
+            val on = intent.getStringExtra("on").orEmpty().split(",").map { it.trim() }.toSet()
+            val hazard = "hazard" in on
+            val unsupported = intent.getBooleanExtra("unsupported", false)
+            ObdSource.debugReading(
+                if (intent.getBooleanExtra("clear", false)) null
+                else ObdReading(
+                    kmh = intent.getIntExtra("kmh", 0),
+                    rpm = if (intent.hasExtra("rpm")) intent.getIntExtra("rpm", 0) else null,
+                    signals = if (unsupported) null else CarSignals("left" in on && !hazard, "right" in on && !hazard, hazard, "brake" in on),
+                    lever = when (intent.getStringExtra("lever")) {
+                        "P", "N" -> GearLever.PARK_OR_NEUTRAL
+                        "R" -> GearLever.REVERSE
+                        "D" -> GearLever.DRIVE
+                        else -> null
+                    },
+                    signalsUnsupported = unsupported,
+                ),
+            )
             return
         }
         if (intent.action == "org.opencarproject.launcher.DEBUG_CLIMATE") {
