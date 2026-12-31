@@ -151,10 +151,14 @@ data class LauncherSettings(
     val barViews: Set<BarView> = setOf(BarView.CLIMATE),
     /** The docked bar's climate view has buttons for what the car accepts: defoggers, A/C, AUTO, recirculation. */
     val barClimateButtons: Boolean = false,
-    /** The docked bar has the turn signals at the sides of its centre, from the OBD adapter. */
+    /** Turn signals from the OBD adapter, at [carSignalsPlace]; in the docked bar, at the sides of its centre. */
     val barTurnSignals: Boolean = false,
-    /** The docked bar has the gear lever's position, from the OBD adapter. */
+    /** Gear lever's position from the OBD adapter, at [carSignalsPlace]. */
     val barGearLever: Boolean = false,
+    /** Chosen spot of both; read [carSignalsPlace] instead. */
+    val carSignalsPosition: CarSignalsPosition = CarSignalsPosition.BOTTOM_RIGHT,
+    val gearStyle: GearStyle = GearStyle.PLATE,
+    val islandPosition: IslandPosition = IslandPosition.TOP,
     /** A connected phone (Android Auto / CarPlay) also takes the top bar's place, which stops its weather and speed updates and the decorative animations. */
     val phoneCoversTopBar: Boolean = false,
     /** The user turned the stereo's own AC popup off here; the launcher keeps it off. */
@@ -236,6 +240,14 @@ data class LauncherSettings(
 ) {
     /** The bar docked over every app: it only exists as the climate bar floating over them. */
     val bottomBar: Boolean get() = climateBar && climateBarEverywhere && climateBarDocked
+
+    /** Without the docked bar, the same side of the top. */
+    val carSignalsPlace: CarSignalsPosition
+        get() = if (bottomBar) carSignalsPosition
+        else if (carSignalsPosition.left) CarSignalsPosition.TOP_LEFT else CarSignalsPosition.TOP_RIGHT
+
+    /** Home's top bar has the turn signals or the gear lever. */
+    val carSignalsOnTop: Boolean get() = (barTurnSignals || barGearLever) && carSignalsPlace.top
 
     /** The docked bar can show the speed: from the GPS, or the car with [SpeedSource.OBD]. */
     val barHasSpeed: Boolean get() = bottomBar && BarView.SPEED in barViews

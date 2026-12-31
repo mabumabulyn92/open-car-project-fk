@@ -24,6 +24,9 @@ import org.opencarproject.launcher.core.model.DriverAssist
 import org.opencarproject.launcher.core.model.GlowColor
 import org.opencarproject.launcher.core.model.ModuleShape
 import org.opencarproject.launcher.core.model.MotionSource
+import org.opencarproject.launcher.core.model.CarSignalsPosition
+import org.opencarproject.launcher.core.model.GearStyle
+import org.opencarproject.launcher.core.model.IslandPosition
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.NavExtraButton
 import org.opencarproject.launcher.core.model.NavBarAlign
@@ -110,6 +113,9 @@ class SettingsDataSource(private val context: Context) {
     private val barClimateButtonsKey = booleanPreferencesKey("bar_climate_buttons")
     private val barTurnSignalsKey = booleanPreferencesKey("bar_turn_signals")
     private val barGearLeverKey = booleanPreferencesKey("bar_gear_lever")
+    private val carSignalsPositionKey = stringPreferencesKey("car_signals_position")
+    private val gearStyleKey = stringPreferencesKey("gear_style")
+    private val islandPositionKey = stringPreferencesKey("island_position")
     private val phoneCoversTopBarKey = booleanPreferencesKey("phone_covers_top_bar")
     private val hideNativeAcPopupKey = booleanPreferencesKey("hide_native_ac_popup")
     private val launcherDoorAlertKey = booleanPreferencesKey("launcher_door_alert")
@@ -208,6 +214,9 @@ class SettingsDataSource(private val context: Context) {
             prefs[barClimateButtonsKey] = next.barClimateButtons
             prefs[barTurnSignalsKey] = next.barTurnSignals
             prefs[barGearLeverKey] = next.barGearLever
+            prefs[carSignalsPositionKey] = next.carSignalsPosition.name
+            prefs[gearStyleKey] = next.gearStyle.name
+            prefs[islandPositionKey] = next.islandPosition.name
             prefs[phoneCoversTopBarKey] = next.phoneCoversTopBar
             prefs[hideNativeAcPopupKey] = next.hideNativeAcPopup
             prefs[launcherDoorAlertKey] = next.launcherDoorAlert
@@ -306,6 +315,9 @@ class SettingsDataSource(private val context: Context) {
         barClimateButtons = this[barClimateButtonsKey] ?: false,
         barTurnSignals = this[barTurnSignalsKey] ?: false,
         barGearLever = this[barGearLeverKey] ?: false,
+        carSignalsPosition = enumOr(this[carSignalsPositionKey], CarSignalsPosition.BOTTOM_RIGHT),
+        gearStyle = enumOr(this[gearStyleKey], GearStyle.PLATE),
+        islandPosition = enumOr(this[islandPositionKey], IslandPosition.TOP),
         phoneCoversTopBar = this[phoneCoversTopBarKey] ?: false,
         hideNativeAcPopup = this[hideNativeAcPopupKey] ?: false,
         launcherDoorAlert = this[launcherDoorAlertKey] ?: false,

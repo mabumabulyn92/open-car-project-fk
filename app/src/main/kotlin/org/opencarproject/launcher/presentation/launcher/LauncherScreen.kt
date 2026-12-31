@@ -1,5 +1,14 @@
 package org.opencarproject.launcher.presentation.launcher
 
+import org.opencarproject.launcher.presentation.widget.bar.CarSignalsGroup
+import org.opencarproject.launcher.presentation.navbar.StatusBarTouch
+import org.opencarproject.launcher.core.model.IslandPosition
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.offset
+import android.graphics.Rect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.delay
@@ -138,6 +147,7 @@ import org.opencarproject.launcher.presentation.common.DockFavorites
 import org.opencarproject.launcher.presentation.common.slotWidth
 import org.opencarproject.launcher.presentation.common.HotspotIndicator
 import org.opencarproject.launcher.presentation.common.VehicleIndicators
+import org.opencarproject.launcher.presentation.common.rememberVehicleSignals
 import org.opencarproject.launcher.presentation.common.MatchSystemBarsInDialog
 import org.opencarproject.launcher.presentation.common.SignalIndicator
 import org.opencarproject.launcher.presentation.common.SpeedScene
@@ -315,7 +325,14 @@ fun LauncherScreen(
         var dockRight by remember { mutableIntStateOf(0) }
         // While the phone shows, the island takes the assistant's place in the dock whenever it has something.
         var islandShown by remember { mutableStateOf(false) }
-        val islandInDock = showPhone && islandShown
+        val statusBar = padding.calculateTopPadding()
+        // Behind the settings, which don't reach the status bar, it goes back to its usual place.
+        val islandInStatusBar = settings.islandPosition == IslandPosition.STATUS_BAR && statusBar > 0.dp && !settingsOpen &&
+            // Taller than the status bar, it would cover the top of the phone.
+            (!showPhone || statusBar >= IslandCompactHeight)
+        val islandAtBottom = !islandInStatusBar && (showPhone || settings.islandPosition == IslandPosition.BOTTOM)
+        val islandInDock = islandAtBottom && islandShown
+        if (islandInStatusBar) StatusBarTouchEffect(active = islandShown)
 
         Box(Modifier.fillMaxSize().padding(padding)) {
             Column(Modifier.fillMaxSize().padding(Dimens.ScreenPadding)) {
@@ -323,7 +340,7 @@ fun LauncherScreen(
                 // With no weather and not editing, the top bar would be empty: it collapses.
                 AnimatedVisibility(
                     visible = !phoneCoversTopBar &&
-                        (shown(DockElement.WEATHER) || settings.speedScene || settings.showSpeedDial || state.layoutMode == LayoutMode.EDIT),
+                        (shown(DockElement.WEATHER) || settings.speedScene || settings.showSpeedDial || settings.carSignalsOnTop || state.layoutMode == LayoutMode.EDIT),
                     // At once while the phone shows: each step would resize the embedded app.
                     enter = if (showPhone) EnterTransition.None else expandVertically() + fadeIn(),
                     exit = if (showPhone) ExitTransition.None else shrinkVertically() + fadeOut(),
@@ -385,7 +402,8 @@ fun LauncherScreen(
                 fun capacity(fixedPx: Int): Int = with(density) {
                     val centerReserve = maxOf(
                         if (shown(DockElement.ASSISTANT)) assistantWidth / 2f else 0f,
-                        if (islandInDock) IslandMinWidth.toPx() / 2f else 0f,
+                        // Always kept where the island is chosen to be, so that shortcuts don't come and go with it.
+                        if (islandInDock || settings.islandPosition == IslandPosition.BOTTOM) IslandMinWidth.toPx() / 2f else 0f,
                     ) + 16.dp.toPx()
                     val free = dockWidth / 2f - centerReserve - fixedPx - 16.dp.toPx()
                     (free / settings.dockIconSize.slotWidth().toPx()).toInt().coerceAtLeast(0)
@@ -399,8 +417,8 @@ fun LauncherScreen(
                             dockWidth = it.width
                             dockHeight = it.height
                         }
-                        // Keeps its height when the assistant leaves: a change would resize the phone's display.
-                        .heightIn(min = if (showPhone) with(density) { dockHeight.toDp() } else 0.dp),
+                        // Keeps its height when the assistant leaves: a change would resize the cards or the phone's display.
+                        .heightIn(min = if (islandAtBottom) with(density) { dockHeight.toDp() } else 0.dp),
                 ) {
                     Row(
                         Modifier.align(Alignment.CenterStart).onSizeChanged { dockLeft = it.width }.padding(start = 8.dp),
@@ -462,7 +480,11 @@ fun LauncherScreen(
                         Spacer(Modifier.width(8.dp))
                         Row(Modifier.onSizeChanged { rightFixed = it.width }, verticalAlignment = Alignment.CenterVertically) {
                         // With the bottom bar docked, the tell-tales live there instead.
-                        if (!settings.bottomBar) VehicleIndicators(Modifier.padding(end = 12.dp))
+                        if (!settings.bottomBar) {
+                            val vehicle = rememberVehicleSignals()
+                            // One R is enough.
+                            VehicleIndicators(Modifier.padding(end = 12.dp), vehicle.copy(reverse = vehicle.reverse && !settings.barGearLever))
+                        }
                         DockItem(shown(DockElement.HOTSPOT)) {
                             HotspotIndicator()
                             Spacer(Modifier.width(12.dp))
@@ -487,11 +509,20 @@ fun LauncherScreen(
                 }
             }
 
-            // Notification island at top center (above everything except the sheets). While the phone
-            // shows, in the middle of the dock instead, so it doesn't rest on the phone's own top edge.
+            // Notification island where chosen (above everything except the sheets). While the phone shows,
+            // never at the top: in the middle of the dock instead, so it doesn't rest on the phone's own top edge.
             val barShowsPlayer by ClimateOverlay.showsPlayer.collectAsStateWithLifecycle(false)
             NotificationIsland(
-                modifier = if (showPhone) {
+                modifier = if (islandInStatusBar) {
+                    val statusBarPx = with(density) { statusBar.toPx() }
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .offset(y = -statusBar + ((statusBar - IslandCompactHeight) / 2).coerceAtLeast(0.dp))
+                        .onGloballyPositioned {
+                            val b = it.boundsInWindow()
+                            StatusBarTouch.bounds.value = Rect(b.left.roundToInt(), b.top.roundToInt(), b.right.roundToInt(), minOf(b.bottom, statusBarPx).roundToInt())
+                        }
+                } else if (islandAtBottom) {
                     val centering = with(density) { (dockHeight.toDp() - IslandCompactHeight) / 2 }.coerceAtLeast(0.dp)
                     Modifier.align(Alignment.BottomCenter).padding(bottom = Dimens.ScreenPadding + centering)
                 } else {
@@ -500,16 +531,21 @@ fun LauncherScreen(
                         .padding(top = if (islandSpot.below) Dimens.ScreenPadding + SceneHeight + 8.dp else 8.dp)
                         .absoluteOffset { IntOffset(islandSpot.offset.roundToInt(), 0) }
                 },
-                maxWidth = if (showPhone) {
+                maxWidth = if (islandInStatusBar) {
+                    // The clock and the icons keep a quarter at each side.
+                    with(density) { (dockWidth / 2).toDp() }
+                } else if (islandAtBottom) {
                     with(density) { (dockWidth - 2 * maxOf(dockLeft, dockRight)).toDp() } - 16.dp
                 } else {
                     islandSpot.maxWidth?.let { with(density) { it.toDp() } } ?: Dp.Unspecified
                 },
-                atBottom = showPhone,
+                atBottom = islandAtBottom,
+                // There is little room left above it.
+                swipe = if (islandInStatusBar) 8.dp else 24.dp,
                 onShownChange = { islandShown = it },
                 weatherWarnings = settings.weatherWarnings,
                 // In the dock it would sit right above the same track.
-                ownMusic = !(showPhone && barShowsPlayer),
+                ownMusic = !(islandAtBottom && barShowsPlayer),
             )
 
             // What was just removed can be put back for a few seconds; each removal starts the wait again.
@@ -721,6 +757,25 @@ private fun TopBar(
         ) {
             WeatherIndicator(unit = temperatureUnit, showWarnings = settings.weatherWarnings)
         }
+        // Next to whatever is on its side. Unmeasured, its place is unknown: it waits a frame.
+        if (settings.carSignalsOnTop) {
+            var width by remember { mutableIntStateOf(0) }
+            CarSignalsGroup(
+                settings,
+                Modifier
+                    .align(Alignment.CenterStart)
+                    .offset {
+                        val others = sides.filterKeys { it != "car" }.values
+                        val margin = 8.dp.toPx()
+                        val room = bar.first + margin to bar.second - margin
+                        IntOffset((TopBarSides.beside(room, others, width.toFloat(), settings.carSignalsPlace.left, 2 * margin) - bar.first).roundToInt(), 0)
+                    }
+                    .onSizeChanged { width = it.width }
+                    .graphicsLayer { alpha = if (width == 0) 0f else 1f }
+                    .side("car"),
+            )
+            DisposableEffect(Unit) { onDispose { sides.remove("car") } }
+        }
         // Speed scene on the side opposite the weather (never when the weather is centered).
         val sceneOnRight = weatherPosition == WeatherPosition.LEFT
         val sceneEndPadding by animateDpAsState(
@@ -789,6 +844,19 @@ private fun TopBar(
                 }
             }
         }
+    }
+}
+
+/** Lets the island be touched in the status bar while Home is in front with nothing open over it. */
+@Composable
+private fun StatusBarTouchEffect(active: Boolean) {
+    val view = LocalView.current
+    val focused = LocalWindowInfo.current.isWindowFocused
+    DisposableEffect(view, active && focused) {
+        val root = view.rootView
+        if (active && focused) StatusBarTouch.target.value = root
+        // Only its own: after a restart, the new Home is already there when the old one goes.
+        onDispose { StatusBarTouch.target.compareAndSet(root, null) }
     }
 }
 

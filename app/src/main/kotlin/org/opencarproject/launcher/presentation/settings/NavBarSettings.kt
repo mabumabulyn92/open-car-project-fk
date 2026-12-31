@@ -138,7 +138,7 @@ private fun NavBarStatus(settings: LauncherSettings, work: SettingsWork) {
 
 /** One tap with root; otherwise the system's Accessibility screen. */
 @Composable
-private fun NavBarActivation(work: SettingsWork) {
+internal fun NavBarActivation(work: SettingsWork) {
     val context = LocalContext.current
     ButtonRow {
         SettingButton(stringResource(R.string.settings_nav_bar_root), work::enableNavBar, busy = work.enablingNavBar)

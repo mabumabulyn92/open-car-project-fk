@@ -19,8 +19,8 @@ object IslandGap {
             ?.let { (2 * (it - margin)).coerceAtLeast(0f) }
 
     /**
-     * Where the island goes: centered as in [width], unless the [speedometer] is in the middle.
-     * It must stay readable, so the island moves to the widest free stretch of the [bar] beside it
+     * Where the island goes: centered as in [width], unless the [speedometer] is in the middle or
+     * less than [minWidth] is left there. It must stay readable, so the island moves to the widest free stretch of the [bar] beside it
      * or, when none reaches [minWidth], below the bar.
      */
     fun spot(
@@ -32,7 +32,8 @@ object IslandGap {
     ): IslandSpot {
         val center = (bar.first + bar.second) / 2
         val inTheMiddle = speedometer != null && speedometer.first < center && speedometer.second > center
-        if (!inTheMiddle) return IslandSpot(maxWidth = width(center, sides, margin))
+        val centered = width(center, sides, margin)
+        if (!inTheMiddle && (centered == null || centered >= minWidth)) return IslandSpot(maxWidth = centered)
 
         var best = bar.first to bar.first
         var from = bar.first

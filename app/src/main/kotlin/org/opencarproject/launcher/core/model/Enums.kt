@@ -380,3 +380,34 @@ enum class NavBarAlign { START, CENTER, END, SPREAD }
 
 /** Optional fourth button of the navigation bar. */
 enum class NavExtraButton { NONE, NOTIFICATIONS, QUICK_SETTINGS, ASSISTANT }
+
+/** Where the turn signals and the gear lever go: the docked bar, over every app, or the top bar of Home. */
+enum class CarSignalsPosition(val top: Boolean, val left: Boolean) {
+    BOTTOM_LEFT(top = false, left = true),
+    BOTTOM_RIGHT(top = false, left = false),
+    TOP_LEFT(top = true, left = true),
+    TOP_RIGHT(top = true, left = false),
+}
+
+/** Look of the gear lever's position. */
+enum class GearStyle {
+    /** On a plate of the accent color. */
+    PLATE,
+    OUTLINE,
+    /** The letter alone. */
+    LETTER,
+    /** Every gear, with the current one lit, as on the dashboard. */
+    ALL_GEARS,
+}
+
+/** Where Home's notification island goes. */
+enum class IslandPosition {
+    /** In the top bar, below the status bar. */
+    TOP,
+
+    /** In the status bar, where some head units have their navigation buttons. */
+    STATUS_BAR,
+
+    /** In the middle of the dock, instead of the assistant while there is something to show. */
+    BOTTOM,
+}
