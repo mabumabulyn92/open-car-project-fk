@@ -38,6 +38,7 @@ import org.opencarproject.launcher.core.pure.SpeedUnits
 import org.opencarproject.launcher.core.pure.assist.JoltDetector
 import org.opencarproject.launcher.data.source.DriveReader
 import org.opencarproject.launcher.data.source.RoadMapSource
+import org.opencarproject.launcher.data.source.ObdSource
 import org.opencarproject.launcher.data.source.SpeedReader
 import org.opencarproject.launcher.presentation.assist.DriverAssists
 import java.time.LocalDate
@@ -74,7 +75,7 @@ internal fun SettingItems.driverAssists(settings: LauncherSettings, device: Sett
         if (assist == DriverAssist.SPEED) {
             // The same speed for both: the alert says it once, over any app; this one lasts while above it.
             val shown = settings.speedScene || settings.showSpeedDial || settings.barHasSpeed
-            val measured = settings.speedSource == SpeedSource.GPS || settings.barHasSpeed
+            val measured = settings.speedSource != SpeedSource.SENSORS || settings.barHasSpeed
             switch(
                 R.string.settings_speed_alert,
                 if (measured) R.string.settings_speed_alert_desc else R.string.settings_speed_alert_needs_gps,
@@ -215,6 +216,21 @@ private fun statusLines(status: AssistStatus, on: Set<DriverAssist>): List<Strin
 private const val STALE_FIX_MS = 5_000L
 
 private fun Context.toast(@StringRes text: Int) = Toast.makeText(this, getString(text), Toast.LENGTH_LONG).show()
+
+/** Asks for what the search for the OBD adapter needs while it is missing. */
+@Composable
+internal fun ObdPermission() {
+    val context = LocalContext.current
+    var granted by remember { mutableStateOf(ObdSource.hasPermission(context)) }
+    LifecycleResumeEffect(Unit) {
+        granted = ObdSource.hasPermission(context)
+        onPauseOrDispose { }
+    }
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        granted = ObdSource.hasPermission(context)
+    }
+    if (!granted) PermissionNeeded(stringResource(R.string.speed_source_obd_permission)) { request.launch(ObdSource.permissions) }
+}
 
 /** Asks for the location while it is missing. */
 @Composable

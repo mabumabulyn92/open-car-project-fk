@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Speed from the car:** the speed source can now be a Bluetooth LE ELM327 adapter in the OBD port. The GPS takes over
+  while the adapter isn't connected. The default is still the GPS
+- **RPM module:** a tachometer for the home screen with the engine speed from the same adapter
+- **Car status module:** turn signals, hazard lights, brake pedal and gear lever. Read from a 2016 Kia Sportage; other
+  cars may not report them. P and N show as one position
+
 ## [0.45.6] - 2026-12-30
 
 ### Fixed

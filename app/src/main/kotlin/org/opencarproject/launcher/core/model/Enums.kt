@@ -65,6 +65,12 @@ enum class CatalogItemKind {
 
     /** Weather outside, hour by hour ([CLIMATE] is the cabin's). */
     WEATHER,
+
+    /** Engine speed, from a Bluetooth OBD adapter. */
+    TACHOMETER,
+
+    /** Turn signals, brake and gear lever, from a Bluetooth OBD adapter. */
+    CAR_STATUS,
 }
 
 /** What the forecast warns about. */
@@ -240,6 +246,9 @@ enum class SpeedSource {
 
     /** Motion sensors: rough estimate (stopped / slow / fast). */
     SENSORS,
+
+    /** The car itself, through a Bluetooth OBD adapter; GPS while it isn't there. */
+    OBD,
 }
 
 /** Where the motion glow reads turns from. */

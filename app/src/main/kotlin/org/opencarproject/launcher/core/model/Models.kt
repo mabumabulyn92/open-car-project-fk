@@ -233,7 +233,7 @@ data class LauncherSettings(
     /** The bar docked over every app: it only exists as the climate bar floating over them. */
     val bottomBar: Boolean get() = climateBar && climateBarEverywhere && climateBarDocked
 
-    /** The docked bar can show the speed, which it always measures by GPS. */
+    /** The docked bar can show the speed: from the GPS, or the car with [SpeedSource.OBD]. */
     val barHasSpeed: Boolean get() = bottomBar && BarView.SPEED in barViews
 
     /** The speed is measured by GPS, and the weather is the one where the car is. */
@@ -351,6 +351,8 @@ object BuiltinKeys {
     const val CLIMATE = "builtin/climate"
     const val EMBEDDED_MAP = "builtin/embedded_map"
     const val WEATHER = "builtin/weather"
+    const val TACHOMETER = "builtin/tachometer"
+    const val CAR_STATUS = "builtin/car_status"
 }
 
 /**

@@ -4,6 +4,8 @@ import android.os.SystemClock
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.State
@@ -32,10 +34,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.SpeedSource
 import org.opencarproject.launcher.core.pure.SpeedAlert
+import org.opencarproject.launcher.data.source.ObdSource
 import org.opencarproject.launcher.data.source.SpeedReader
 import org.opencarproject.launcher.presentation.widget.rememberOnResume
 
@@ -56,9 +60,12 @@ fun rememberVehicleSpeed(source: SpeedSource): VehicleSpeed {
     // Lifecycle-aware: GPS / accelerometer stop while the launcher is in the background.
     val raw = remember(source, hasGps) { SpeedReader.speedKmh(context, source) }
         .collectAsStateWithLifecycle(0f)
-    // Visual smoothing so needles and scenes don't jerk.
-    val smooth = animateFloatAsState(raw.value, tween(900), label = "speed")
-    val needsGps = source == SpeedSource.GPS && !hasGps
+    // The car answers several times a second and the GPS once: a longer glide would only lag behind.
+    val smooth = animateFloatAsState(raw.value, tween(if (source == SpeedSource.OBD) 300 else 900), label = "speed")
+    val reading = remember(source) { if (source == SpeedSource.OBD) ObdSource.readings(context) else flowOf(null) }
+        .collectAsStateWithLifecycle(null)
+    val fromCar by remember(reading) { derivedStateOf { reading.value != null } }
+    val needsGps = source != SpeedSource.SENSORS && !hasGps && !fromCar
     // Remembered: callers key effects on it, so it must not be a new object every recomposition.
     return remember(smooth, raw, needsGps) { VehicleSpeed(smooth, raw, needsGps) }
 }
@@ -68,7 +75,7 @@ fun rememberVehicleSpeed(source: SpeedSource): VehicleSpeed {
  * sensors only tell slow from fast.
  */
 val LauncherSettings.activeSpeedAlertKmh: Int?
-    get() = assistSpeedLimitKmh.takeIf { speedAlert && speedSource == SpeedSource.GPS }
+    get() = assistSpeedLimitKmh.takeIf { speedAlert && speedSource != SpeedSource.SENSORS }
 
 /** Whether the driver is over [limitKmh] (see [SpeedAlert]); it watches nothing while slower or hidden. */
 @Composable

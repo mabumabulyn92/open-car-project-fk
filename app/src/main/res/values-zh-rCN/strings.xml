@@ -122,6 +122,9 @@
     <string name="settings_speed_source">速度来源</string>
     <string name="speed_source_gps">GPS（精确）</string>
     <string name="speed_source_sensors">传感器（近似）</string>
+    <string name="speed_source_obd">OBD 适配器（车辆）</string>
+    <string name="speed_source_obd_desc">通过蓝牙 ELM327 读取车速；未连接时使用 GPS。</string>
+    <string name="speed_source_obd_permission">允许访问，以便通过蓝牙查找 OBD 适配器</string>
     <string name="settings_speed_dial">速度表</string>
     <string name="settings_speed_dial_desc_scene">位于顶栏的速度场景中。</string>
     <string name="settings_speed_dial_desc">位于顶栏。</string>
@@ -312,6 +315,19 @@
     <string name="weather_chance">%1$d%%</string>
     <string name="weather_updated">%1$s · Open-Meteo</string>
     <string name="module_weather">天气</string>
+    <string name="module_tachometer">发动机转速</string>
+    <string name="module_car_status">车辆状态</string>
+    <string name="tachometer_unit">rpm</string>
+    <string name="obd_searching">正在查找 OBD 适配器…</string>
+    <string name="car_status_unsupported">此车不向适配器提供这些信号</string>
+    <string name="car_status_brake">制动</string>
+    <string name="car_status_left">左转向灯</string>
+    <string name="car_status_right">右转向灯</string>
+    <string name="car_status_hazard">危险警示灯</string>
+    <string name="lever_park_neutral">P · N</string>
+    <string name="lever_reverse">R</string>
+    <string name="lever_drive">D</string>
+    <string name="tachometer_reading">转速表：%1$d rpm</string>
 
     <string name="hotspot_active">热点已开启</string>
     <string name="vehicle_headlights_on">大灯已开启</string>

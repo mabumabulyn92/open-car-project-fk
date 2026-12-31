@@ -44,7 +44,7 @@ directly by composables; that is a deliberate simplification over a full reposit
 | `core.ui.theme` | Material 3 theme, accent colors | `Theme.kt`, `Dimens.kt` |
 | `domain.repository` | Contracts | `LayoutRepository`, `SettingsRepository`, `CatalogRepository`, `WidgetHostGateway` |
 | `domain.usecase` | One operation per class | `AddItem`, `MoveItem`, `ResizeItem`, `ChangeGridSize`, `UpdateSettings`, … |
-| `data.source` | System I/O and persistence | `LayoutDataSource`, `SettingsDataSource` (DataStore), `SystemCatalogSource`, `LauncherNotificationListener`, `MediaSessionSource`, `WeatherSource`, `SpeedReader`, `HotspotSource`, `DriveReader` (one sample per GPS fix), `AssistStore` (learned places, outside backups), `RoadMapSource` (downloads the OpenStreetMap road map and keeps the last good one) |
+| `data.source` | System I/O and persistence | `LayoutDataSource`, `SettingsDataSource` (DataStore), `SystemCatalogSource`, `LauncherNotificationListener`, `MediaSessionSource`, `WeatherSource`, `SpeedReader`, `ObdSource` (Bluetooth LE ELM327 adapter: speed, rpm and car signals), `HotspotSource`, `DriveReader` (one sample per GPS fix), `AssistStore` (learned places, outside backups), `RoadMapSource` (downloads the OpenStreetMap road map and keeps the last good one) |
 | `data.widget` | Widget host | `LauncherAppWidgetHost` |
 | `presentation.launcher` | Activity, ViewModel, root screen, bars | `LauncherActivity`, `LauncherViewModel`, `LauncherScreen` |
 | `presentation.grid` | Grid, cards, gestures, haptics | `WidgetGrid`, `PlacedItemCard`, `Haptics` |
@@ -112,6 +112,7 @@ outside an item's lambda.
 | Weather missing | `data/source/WeatherSource.kt`; in the bottom bar also `WeatherSchedule.isCurrent` (too old) |
 | No speed in the bottom bar | Needs location, and Home shown once after the launcher starts; `DriverAssists.gpsReady`, `core/pure/FreshSpeed.kt` |
 | Speed always 0 | `data/source/SpeedReader.kt` |
+| Nothing from the OBD adapter | `data/source/ObdSource.kt` (log tag `OCP.Obd`); the signals of the car status module are those of one car, `core/pure/KiaSignals.kt` |
 | Motion glow ignores turns | `core/pure/turn/TurnDetector.kt` (gyroscope once alive, else GPS bearing), fed by `data/source/MotionReader.kt` |
 | Assistant slow or doesn't open | `LauncherScreen` calls `Activity.showAssist` (system overlay, needs a default digital assistant); fallback intent in `WidgetHostGatewayImpl.launchAssistant` |
 | Driver assists silent | **Status** in Settings → Car says what they receive (GPS, sensor rate, learned places) and why the last place was silent. They need location and "display over other apps", and Home shown once after boot. `logcat -s OCP.Assist`; `presentation/assist/DriverAssists.kt`, then `core/pure/assist/` (the simulated drives are in `AssistSimulationTest`) |

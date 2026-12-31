@@ -122,6 +122,9 @@
     <string name="settings_speed_source">Fonte de velocidade</string>
     <string name="speed_source_gps">GPS (preciso)</string>
     <string name="speed_source_sensors">Sensores (aproximado)</string>
+    <string name="speed_source_obd">Adaptador OBD (carro)</string>
+    <string name="speed_source_obd_desc">Velocidade com um ELM327 Bluetooth; GPS enquanto não estiver conectado.</string>
+    <string name="speed_source_obd_permission">Permita o acesso para procurar o adaptador OBD por Bluetooth</string>
     <string name="settings_speed_dial">Velocímetro</string>
     <string name="settings_speed_dial_desc_scene">Na barra superior, dentro da cena de velocidade.</string>
     <string name="settings_speed_dial_desc">Na barra superior.</string>
@@ -314,6 +317,19 @@
     <string name="weather_chance">%1$d %%</string>
     <string name="weather_updated">%1$s · Open-Meteo</string>
     <string name="module_weather">Tempo</string>
+    <string name="module_tachometer">RPM</string>
+    <string name="module_car_status">Estado do carro</string>
+    <string name="tachometer_unit">rpm</string>
+    <string name="obd_searching">Procurando o adaptador OBD…</string>
+    <string name="car_status_unsupported">Este carro não fornece estes sinais ao adaptador</string>
+    <string name="car_status_brake">Freio</string>
+    <string name="car_status_left">Seta esquerda</string>
+    <string name="car_status_right">Seta direita</string>
+    <string name="car_status_hazard">Pisca-alerta</string>
+    <string name="lever_park_neutral">P · N</string>
+    <string name="lever_reverse">R</string>
+    <string name="lever_drive">D</string>
+    <string name="tachometer_reading">Conta-giros: %1$d rpm</string>
 
     <string name="hotspot_active">Hotspot ativo</string>
     <string name="vehicle_headlights_on">Faróis acesos</string>
