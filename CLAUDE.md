@@ -53,5 +53,6 @@ delivered as a tap and silently change a setting.
 ## Skills and agents
 
 - Skills (`.claude/skills/`): `git-workflow`, `run-on-emulator`, `debug-tools`, `run-tests`,
-  `add-builtin-module`, `add-setting`.
+  `add-builtin-module`, `add-setting`, `map-car-signal` (find and add data of another car, adapter or head unit),
+  `diagnose-car-data` (car data missing, late or wrong).
 - Agents (`.claude/agents/`): `android-reviewer`, `emulator-verifier`, `docs-translator`.

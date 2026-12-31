@@ -90,6 +90,7 @@ multimedia/GPS/notificaciones simulados, pruebas) están en
 |---|---|
 | [docs/DEVELOPMENT.es.md](docs/DEVELOPMENT.es.md) | Compilar, ejecutar, depurar y probar (emulador, recetas de adb, herramientas solo de depuración) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Capas, paquetes, flujo de datos, dónde buscar cuando algo falla (en inglés) |
+| [docs/CAR_SIGNALS.es.md](docs/CAR_SIGNALS.es.md) | Agregar funciones de tu propio auto, con un adaptador ELM327 o el estéreo, y un asistente de IA |
 | [CONTRIBUTING.es.md](CONTRIBUTING.es.md) | Cómo contribuir, estilo de código, lista de verificación para PR |
 | [docs/BUILD_NOTES.md](docs/BUILD_NOTES.md) | Detalles de la cadena de herramientas (nomenclatura de la plataforma Android 17 / API 37) (en inglés) |
 | [docs/HOTSPOT.md](docs/HOTSPOT.md) | Mostrar los clientes del hotspot (requiere instalarlo como app del sistema) (en inglés) |
