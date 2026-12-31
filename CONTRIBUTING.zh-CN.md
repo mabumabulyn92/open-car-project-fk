@@ -12,6 +12,8 @@
 - **翻译**——界面字符串位于 `res/values*/strings.xml`（英语是 `values` 中的默认语言）。
   要添加新语言，请新建 `values-xx` 文件夹并添加对应的 `AppLanguage` 条目。
   文档翻译与英文文件放在一起（`*.es.md`、`*.zh-CN.md`）。
+- **映射你的车辆**——借助 AI 助手和一个便宜的适配器，找出你的车型把车门、车灯或挡位数据存放在哪里：
+  [docs/CAR_SIGNALS.zh-CN.md](docs/CAR_SIGNALS.zh-CN.md)。
 - **代码**——挑选一个未关闭的 issue；较大的改动请先提出 issue。
 
 ## ⚡ 环境准备
@@ -151,6 +153,8 @@ git config core.hooksPath .githooks
 | 🎛️ | `debug-tools` | 技能 | 用模拟输入代替真实应用或汽车，测试媒体卡片、通知岛、速度场景、天气或导航 |
 | 🧱 | `add-builtin-module` | 技能 | 添加用户可以在网格上放置、移动和调整大小的新卡片/模块/磁贴 |
 | ⚙️ | `add-setting` | 技能 | 某个功能需要开关或选项，从模型经 DataStore 和 ViewModel 一直到设置界面 |
+| 🚗 | `map-car-signal` | 技能 | 你想从车辆获得更多功能（车门、轮胎、车灯……）：通过 OBD2 或 adb 查找、解码、测试并添加信号（[指南](docs/CAR_SIGNALS.zh-CN.md)） |
+| 🩺 | `diagnose-car-data` | 技能 | 来自车辆的车速、转速、转向灯、挡位、车门或空调数据缺失、延迟或错误 |
 | 🔍 | `android-reviewer` | 代理 · Read/Grep/Glob/Bash | 实现之后、发起 PR 之前：分层、Compose/状态错误、生命周期泄漏、驾驶界面、英文注释 |
 | 👀 | `emulator-verifier` | 代理 · Read/Bash/Glob/Grep | 端到端验证界面改动：安装、通过 adb 运行场景、报告截图 |
 | 🌐 | `docs-translator` | 代理 · Read/Write/Edit/Glob/Grep | 英文文档（README、CONTRIBUTING、DEVELOPMENT）有改动，需要同步 `.es.md`/`.zh-CN.md` 副本 |

@@ -13,6 +13,8 @@ modules and fixes are all welcome.
 - **Translate** — UI strings live in `res/values*/strings.xml` (English is the `values`
   fallback). Add a `values-xx` folder and a matching `AppLanguage` entry for a new language.
   Docs translations live next to the English file (`*.es.md`, `*.zh-CN.md`).
+- **Map your car** — find where your model keeps the doors, lights or gear, with an AI assistant and a
+  cheap adapter: [docs/CAR_SIGNALS.md](docs/CAR_SIGNALS.md).
 - **Code** — pick an open issue or propose one first for larger changes.
 
 ## ⚡ Getting set up
@@ -164,6 +166,8 @@ anything an assistant produces.
 | 🎛️ | `debug-tools` | skill | testing the media card, notification island, speed scene, weather or navigation with fake input instead of real apps or a car |
 | 🧱 | `add-builtin-module` | skill | adding a new card/module/tile that users can place, move and resize on the grid |
 | ⚙️ | `add-setting` | skill | a feature needs a toggle or option, from model through DataStore and ViewModel to the settings screen |
+| 🚗 | `map-car-signal` | skill | you want more functions from your car (doors, tires, lights…): finds, decodes, tests and adds a signal, over OBD2 or adb ([guide](docs/CAR_SIGNALS.md)) |
+| 🩺 | `diagnose-car-data` | skill | speed, rpm, turn signals, gear, doors or climate from the car are missing, late or wrong |
 | 🔍 | `android-reviewer` | agent · Read/Grep/Glob/Bash | after implementing, before a PR: layering, Compose/state bugs, lifecycle leaks, driving UI, English comments |
 | 👀 | `emulator-verifier` | agent · Read/Bash/Glob/Grep | verifying a UI change end to end: installs, runs the scenario via adb, reports screenshots |
 | 🌐 | `docs-translator` | agent · Read/Write/Edit/Glob/Grep | an English doc (README, CONTRIBUTING, DEVELOPMENT) changed and the `.es.md`/`.zh-CN.md` copies must catch up |
