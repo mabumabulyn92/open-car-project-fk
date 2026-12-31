@@ -244,6 +244,9 @@ object ObdSource {
             while (!lost) {
                 if (speedAt == 0L && ask(Elm327.CONNECT, CONNECT_MS)?.let(Elm327::carAnswers) != true) {
                     delay(IDLE_POLL_MS)
+                    // It may be asking another module (a lost command, another app): from scratch.
+                    Elm327.SETUP.forEach { ask(it) }
+                    longAnswers = false
                     continue
                 }
                 val kmh = ask(Elm327.SPEED)?.let(Elm327::kmh)
