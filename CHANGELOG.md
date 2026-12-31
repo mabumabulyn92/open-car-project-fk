@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Project website:** it shows what was added since 0.13.2 (always-visible bar, driver assists, Android Auto / CarPlay,
+  data from the car, speedometer styles and startup), with new screenshots, and links to the changelog and to the guide to
+  add functions from your car
+
 ## [0.46.1] - 2026-12-31
 
 Nothing changes in the launcher itself: this version is for those who want to add functions from their own car.
