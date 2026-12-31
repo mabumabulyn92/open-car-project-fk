@@ -21,10 +21,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Card
@@ -131,6 +133,8 @@ private fun CatalogTile(item: CatalogItem, onClick: () -> Unit) {
         CatalogItemKind.CLIMATE -> stringResource(R.string.module_climate)
         CatalogItemKind.EMBEDDED_MAP -> stringResource(R.string.module_embedded_map)
         CatalogItemKind.WEATHER -> stringResource(R.string.module_weather)
+        CatalogItemKind.TACHOMETER -> stringResource(R.string.module_tachometer)
+        CatalogItemKind.CAR_STATUS -> stringResource(R.string.module_car_status)
         else -> item.title
     }
     val appIcon = if (item.kind == CatalogItemKind.APP) rememberAppIcon(item.key) else null
@@ -162,6 +166,8 @@ private fun CatalogTile(item: CatalogItem, onClick: () -> Unit) {
                         CatalogItemKind.CLIMATE -> Icons.Rounded.AcUnit
                         CatalogItemKind.EMBEDDED_MAP -> Icons.Rounded.Map
                         CatalogItemKind.WEATHER -> Icons.Rounded.WbSunny
+                        CatalogItemKind.TACHOMETER -> Icons.Rounded.Speed
+                        CatalogItemKind.CAR_STATUS -> Icons.Rounded.DirectionsCar
                         CatalogItemKind.WIDGET -> Icons.Rounded.Widgets
                         else -> Icons.Rounded.Apps
                     },

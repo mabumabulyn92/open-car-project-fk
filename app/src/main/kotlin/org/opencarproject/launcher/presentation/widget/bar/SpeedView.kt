@@ -48,13 +48,13 @@ internal class BarSpeed(kmh: State<Float?>, over: State<Boolean>) {
 internal fun rememberBarSpeed(settings: LauncherSettings): BarSpeed {
     val context = LocalContext.current
     val chosen = BarView.SPEED in settings.barViews
-    val kmh = produceState<Float?>(null, chosen) {
+    val kmh = produceState<Float?>(null, chosen, settings.speedSource) {
         value = null
         if (!chosen) return@produceState
         // Nothing tells when the permission is granted: it is looked at again when Home comes or goes, or the service starts.
         combine(DriveReader.screenOn(context), FloatingIsland.launcherVisible, DriverAssists.gpsReady) { on, _, _ -> on && SpeedReader.hasGpsPermission(context) }
             .distinctUntilChanged()
-            .flatMapLatest { if (it) SpeedReader.freshKmh(context) else flowOf(null) }
+            .flatMapLatest { if (it) SpeedReader.freshKmh(context, settings.speedSource) else flowOf(null) }
             .collect { value = it }
     }
     val measured = remember(kmh) { derivedStateOf { kmh.value ?: 0f } }

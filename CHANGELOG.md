@@ -6,6 +6,46 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-31
+
+### Added
+
+- **Speed from the car:** the speed source can now be a Bluetooth LE ELM327 adapter in the OBD port. The GPS takes over
+  while the adapter isn't connected. The default is still the GPS
+- **RPM module:** a tachometer for the home screen with the engine speed from the same adapter
+- **Car status module:** turn signals, hazard lights, brake pedal and gear lever. Read from a 2016 Kia Sportage; other
+  cars may not report them. P and N show as one position
+- **Turn signals and gear lever always in sight:** green arrows that blink like the dashboard's, and the lever's position.
+  They go at the bottom left or right, in the always-visible bar over every app, or at the top left or right of the home
+  screen, next to the weather and the speedometer. The arrows go around the lever or in a place of their own. The lever has
+  four styles: plate, outline, letter only and all gears.
+  Two new switches, off by default. The car is only asked for what is on screen
+- **Position of the notification pill:** at the top as until now, in the status bar (at the height of the navigation
+  buttons on some head units) or in the middle of the dock
+
+### Fixed
+
+- **Notification pill over the top bar:** with little room between the weather and the speedometer it covered part of them.
+  It now goes to the free side, or below the bar
+
+### Screenshots
+
+**Turn signals and gear lever:** the arrows go next to the lever, at the top of the home screen or at the bottom, and the
+lever has four styles.
+
+![Settings with the places of the turn signals and the styles of the gear lever](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.46.0/turn-signals.png)
+
+In the top bar of the home screen, with every gear, and in the always-visible bar, on a plate. The car was in P with the
+turn signals off.
+
+![Turn signals around the gears in the top bar](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.46.0/top-bar.png)
+
+![Turn signals around the gear lever in the always-visible bar](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.46.0/bottom-bar.png)
+
+**Position of the notification pill:** at the top, in the status bar or in the dock, each with a drawing of where it goes.
+
+![Settings with the places of the gear lever and of the notification pill](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.46.0/places.png)
+
 ## [0.45.6] - 2026-12-30
 
 ### Fixed
@@ -1478,7 +1518,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.45.6...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.46.0...develop
+[0.46.0]: https://github.com/maldos23/open-car-project/compare/v0.45.6...v0.46.0
 [0.45.6]: https://github.com/maldos23/open-car-project/compare/v0.45.5...v0.45.6
 [0.45.5]: https://github.com/maldos23/open-car-project/compare/v0.45.4...v0.45.5
 [0.45.4]: https://github.com/maldos23/open-car-project/compare/v0.45.3...v0.45.4

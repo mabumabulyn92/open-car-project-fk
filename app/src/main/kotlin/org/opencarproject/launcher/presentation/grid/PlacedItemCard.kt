@@ -88,7 +88,9 @@ import org.opencarproject.launcher.presentation.widget.NavigationCard
 import org.opencarproject.launcher.presentation.widget.EmbeddedMapCard
 import org.opencarproject.launcher.presentation.widget.NotificationsCard
 import org.opencarproject.launcher.presentation.widget.WeatherCard
+import org.opencarproject.launcher.presentation.widget.CarStatusCard
 import org.opencarproject.launcher.presentation.widget.ClimateCard
+import org.opencarproject.launcher.presentation.widget.TachometerCard
 import kotlinx.coroutines.launch
 
 /**
@@ -251,6 +253,8 @@ fun PlacedItemCard(
                 CatalogItemKind.MEDIA -> MediaPlayerCard()
                 CatalogItemKind.NOTIFICATIONS -> NotificationsCard()
                 CatalogItemKind.CLIMATE -> ClimateCard()
+                CatalogItemKind.TACHOMETER -> TachometerCard()
+                CatalogItemKind.CAR_STATUS -> CarStatusCard()
                 CatalogItemKind.WEATHER -> {
                     val settings by viewModel.settings.collectAsStateWithLifecycle()
                     WeatherCard(settings.temperatureUnit, settings.timeFormat)

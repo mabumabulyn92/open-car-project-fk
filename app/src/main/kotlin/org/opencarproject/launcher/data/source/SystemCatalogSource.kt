@@ -62,6 +62,8 @@ class SystemCatalogSource(
         builtin(CatalogItemKind.MEDIA, BuiltinKeys.MEDIA, "Reproductor", "Controla la música en curso"),
         builtin(CatalogItemKind.NOTIFICATIONS, BuiltinKeys.NOTIFICATIONS, "Notificaciones", "Notificaciones activas"),
         builtin(CatalogItemKind.WEATHER, BuiltinKeys.WEATHER, "Tiempo", "Pronóstico de las próximas horas"),
+        builtin(CatalogItemKind.TACHOMETER, BuiltinKeys.TACHOMETER, "RPM", "Revoluciones del motor, con un adaptador OBD Bluetooth"),
+        builtin(CatalogItemKind.CAR_STATUS, BuiltinKeys.CAR_STATUS, "Estado del auto", "Direccionales, freno y palanca, con un adaptador OBD Bluetooth"),
         builtin(CatalogItemKind.CLIMATE, BuiltinKeys.CLIMATE, "Clima", "Temperatura y modos del aire acondicionado")
             .takeIf { ClimateSource.isAvailable(context) },
         builtin(CatalogItemKind.EMBEDDED_MAP, BuiltinKeys.EMBEDDED_MAP, "Mapa integrado", "Google Maps dentro de la tarjeta (requiere adb root)"),

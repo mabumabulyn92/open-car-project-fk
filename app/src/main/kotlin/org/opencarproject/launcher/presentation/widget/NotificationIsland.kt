@@ -152,6 +152,8 @@ fun NotificationIsland(
     onShownChange: (Boolean) -> Unit = {},
     weatherWarnings: Boolean = false,
     ownMusic: Boolean = true,
+    /** How far a swipe goes to dismiss it. */
+    swipe: Dp = 24.dp,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -317,10 +319,10 @@ fun NotificationIsland(
                 clip = true
             }
             .background(Color.Black, RoundedCornerShape(corner))
-            .pointerInput(content.id, detail, atBottom) {
+            .pointerInput(content.id, detail, atBottom, swipe) {
                 detectVerticalDragGestures(
                     onDragEnd = {
-                        if ((if (atBottom) dragY else -dragY) > 24.dp.toPx()) {
+                        if ((if (atBottom) dragY else -dragY) > swipe.toPx()) {
                             // Swiping a preview only closes it; swiping the pill hides it.
                             if (detail) detailKey = null else swipedAwayIds = (swipedAwayIds + content.id).toList().takeLast(MAX_SWIPED).toSet()
                             dismissed.complete(Unit)

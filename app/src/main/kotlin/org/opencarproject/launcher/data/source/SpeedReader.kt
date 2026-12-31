@@ -27,9 +27,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
@@ -98,17 +103,35 @@ object SpeedReader {
 
     private const val NO_FIX_TIMEOUT_MS = 4_000L
 
+    /** Taking over from the car, which may be moving: the GPS gets this long before it reads 0. */
+    private const val GPS_WAIT_MS = 2_000L
+
     fun hasGpsPermission(context: Context): Boolean =
         context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     fun speedKmh(context: Context, source: SpeedSource): Flow<Float> = when (source) {
         SpeedSource.GPS -> gps(context)
         SpeedSource.SENSORS -> sensors(context)
+        SpeedSource.OBD -> obdOr(context, gps(context, zeroAfterMs = GPS_WAIT_MS))
     }
 
-    /** km/h by GPS, for a figure to be read: null as soon as there is no recent fix ([FreshSpeed]). */
+    /** km/h from the car, and from [fallback] while no adapter answers. */
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun freshKmh(context: Context): Flow<Float?> {
+    private fun <T : Float?> obdOr(context: Context, fallback: Flow<T>): Flow<T> = ObdSource.readings(context)
+        .map { it?.kmh?.toFloat() }
+        .distinctUntilChanged()
+        .flatMapLatest { kmh ->
+            @Suppress("UNCHECKED_CAST") // a Float is a T, whether T is nullable or not
+            if (kmh == null) fallback else flowOf(kmh as T)
+        }
+
+    /** km/h for a figure to be read, never estimated: from the car if [source] says so, else by GPS. */
+    fun freshKmh(context: Context, source: SpeedSource): Flow<Float?> =
+        if (source == SpeedSource.OBD) obdOr(context, freshGps(context).onStart { emit(null) }) else freshGps(context)
+
+    /** km/h by GPS: null as soon as there is no recent fix ([FreshSpeed]). */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun freshGps(context: Context): Flow<Float?> {
         val speed = FreshSpeed()
         return fixSpeeds(context).filterNotNull().transformLatest { kmh ->
             speed.measured(kmh, SystemClock.elapsedRealtime())
@@ -135,10 +158,13 @@ object SpeedReader {
     }
 
     /** GPS, for the scenes: with no signal for a few seconds, it decays to 0. */
-    private fun gps(context: Context): Flow<Float> = callbackFlow {
-        trySend(0f)
+    private fun gps(context: Context, zeroAfterMs: Long = 0): Flow<Float> = callbackFlow {
         var smoothed = 0f
         var lastFixAt = 0L
+        launch {
+            delay(zeroAfterMs)
+            if (lastFixAt == 0L) trySend(0f)
+        }
         // No readings (tunnel, or stopped without changing position): speed decays to 0.
         launch {
             while (true) {

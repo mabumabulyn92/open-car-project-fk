@@ -48,6 +48,11 @@ class IslandGapTest {
         assertEquals(IslandSpot(below = true), spot(dial, min = 500f))
     }
 
+    @Test fun aNarrowMiddleSendsItToTheWidestFreeSide() {
+        assertEquals(IslandSpot(offset = 200f, maxWidth = 600f), spot(0f to 390f, speedometer = null))
+        assertEquals(IslandSpot(below = true), spot(0f to 390f, 610f to 1000f, speedometer = null))
+    }
+
     @Test fun neverOverlapsAnything() {
         for (w in 0..400 step 20) for (e in 600..1000 step 20) {
             val sides = listOf(0f to w.toFloat(), dial, e.toFloat() to 1000f)
