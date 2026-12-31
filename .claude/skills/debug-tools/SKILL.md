@@ -1,6 +1,6 @@
 ---
 name: debug-tools
-description: Feed fake input to Open Car Project for debugging — fake media session, notifications, GPS location/speed, navigation guidance, wallpaper — and read logs or saved state. Use when testing the media card, notification island, speed scene, weather or navigation module without real apps or a car.
+description: Feed fake input to Open Car Project for debugging — fake media session, notifications, GPS location/speed, OBD adapter (rpm, turn signals, gear), navigation guidance, wallpaper — and read logs or saved state. Use when testing the media card, notification island, speed scene, weather or navigation module without real apps or a car.
 ---
 
 # Debug tools
@@ -65,6 +65,17 @@ Door alert (`--ez enable true` turns the launcher's alert on; needs "display ove
 ```bash
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_DOORS --ez enable true --es open "fl,trunk"
 adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_DOORS --es open none   # all closed
+```
+
+OBD adapter: speed, rpm, turn signals, brake and lever, for the RPM and Car status modules and the bars. Each command replaces
+the whole reading, which stays until `clear`; the real adapter isn't searched for meanwhile:
+
+```bash
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_OBD --ei kmh 40 --ei rpm 2100 --es on "left,brake" --es lever D
+# on: left, right, hazard, brake; lever: P|R|D; --ez unsupported true: a car whose signals can't be read
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_OBD --ez clear true
+# in the bars, and as the speed source:
+adb shell am broadcast -n $P/.debug.FakeMediaSessionReceiver -a $P.DEBUG_SETTING --es set "barTurnSignals=true,barGearLever=true,speedSource=OBD"
 ```
 
 Launcher volume indicator (recent Android no longer broadcasts volume changes, so fake one with `level`):

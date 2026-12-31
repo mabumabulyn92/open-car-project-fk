@@ -6,6 +6,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.46.1] - 2026-12-31
+
+Nothing changes in the launcher itself: this version is for those who want to add functions from their own car.
+
+### Added
+
+- **Guide to add functions from your car:** how to find where your model keeps the doors, lights or gear lever with an AI
+  assistant, an ELM327 adapter or the head unit, sending only reads to the car. In
+  [English](https://github.com/maldos23/open-car-project/blob/main/docs/CAR_SIGNALS.md),
+  [Spanish](https://github.com/maldos23/open-car-project/blob/main/docs/CAR_SIGNALS.es.md) and
+  [Chinese](https://github.com/maldos23/open-car-project/blob/main/docs/CAR_SIGNALS.zh-CN.md). With it come the
+  `map-car-signal` and `diagnose-car-data` skills. Not tried yet on another car
+- **Fake OBD readings in debug builds:** speed, rpm, turn signals, brake and gear lever without an adapter, to work on their
+  modules and bars
+
+### Screenshots
+
+**Fake OBD readings:** the RPM and Car status modules on an emulator, without a car: 2100 rpm, left turn signal, brake and D.
+
+![RPM and Car status modules with fake readings](https://raw.githubusercontent.com/maldos23/open-car-project/main/docs/screenshots/releases/0.46.1/fake-obd.png)
+
 ## [0.46.0] - 2026-12-31
 
 ### Added
@@ -1518,7 +1539,8 @@ First public release.
 - Docs in English, Spanish and Simplified Chinese; CI, gitflow/commit checks and signed release
   builds.
 
-[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.46.0...develop
+[Unreleased]: https://github.com/maldos23/open-car-project/compare/v0.46.1...develop
+[0.46.1]: https://github.com/maldos23/open-car-project/compare/v0.46.0...v0.46.1
 [0.46.0]: https://github.com/maldos23/open-car-project/compare/v0.45.6...v0.46.0
 [0.45.6]: https://github.com/maldos23/open-car-project/compare/v0.45.5...v0.45.6
 [0.45.5]: https://github.com/maldos23/open-car-project/compare/v0.45.4...v0.45.5
