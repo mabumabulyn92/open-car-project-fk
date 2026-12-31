@@ -46,8 +46,10 @@ import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.MediaSessionSource
 import org.opencarproject.launcher.data.source.NowPlaying
 import org.opencarproject.launcher.data.source.ObdSource
+import org.opencarproject.launcher.presentation.common.GearBadge
 import org.opencarproject.launcher.presentation.common.TurnSignal
 import org.opencarproject.launcher.presentation.common.VehicleIndicators
+import org.opencarproject.launcher.presentation.common.label
 import org.opencarproject.launcher.presentation.common.rememberVehicleSignals
 import org.opencarproject.launcher.presentation.widget.ClimateOverlay
 import org.opencarproject.launcher.presentation.widget.FloatingIsland
@@ -189,7 +191,10 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
             }
         }
         Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
-            lever?.let { GearLeverView(it) }
+            lever?.let {
+                val position = stringResource(it.label)
+                GearBadge(position, stringResource(R.string.lever_reading, position))
+            }
             if (signals.hasClimate) TempWithBars(signals.climate.rightTemp, signals.climate.power, Modifier.padding(start = 32.dp))
         }
     }
