@@ -103,13 +103,16 @@ object SpeedReader {
 
     private const val NO_FIX_TIMEOUT_MS = 4_000L
 
+    /** Taking over from the car, which may be moving: the GPS gets this long before it reads 0. */
+    private const val GPS_WAIT_MS = 2_000L
+
     fun hasGpsPermission(context: Context): Boolean =
         context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     fun speedKmh(context: Context, source: SpeedSource): Flow<Float> = when (source) {
         SpeedSource.GPS -> gps(context)
         SpeedSource.SENSORS -> sensors(context)
-        SpeedSource.OBD -> obdOr(context, gps(context))
+        SpeedSource.OBD -> obdOr(context, gps(context, zeroAfterMs = GPS_WAIT_MS))
     }
 
     /** km/h from the car, and from [fallback] while no adapter answers. */
@@ -155,10 +158,13 @@ object SpeedReader {
     }
 
     /** GPS, for the scenes: with no signal for a few seconds, it decays to 0. */
-    private fun gps(context: Context): Flow<Float> = callbackFlow {
-        trySend(0f)
+    private fun gps(context: Context, zeroAfterMs: Long = 0): Flow<Float> = callbackFlow {
         var smoothed = 0f
         var lastFixAt = 0L
+        launch {
+            delay(zeroAfterMs)
+            if (lastFixAt == 0L) trySend(0f)
+        }
         // No readings (tunnel, or stopped without changing position): speed decays to 0.
         launch {
             while (true) {

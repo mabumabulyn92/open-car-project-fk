@@ -4,7 +4,9 @@ package org.opencarproject.launcher.core.pure
 enum class GearLever { PARK_OR_NEUTRAL, REVERSE, DRIVE }
 
 /** What the driver is doing with the car; with [hazard] on, neither [left] nor [right] is. */
-data class CarSignals(val left: Boolean, val right: Boolean, val hazard: Boolean, val brake: Boolean, val lever: GearLever?)
+data class CarSignals(val left: Boolean, val right: Boolean, val hazard: Boolean, val brake: Boolean, val lever: GearLever?) {
+    val turning: Boolean get() = left || right || hazard
+}
 
 /**
  * Turn signals, brake and gear lever of a 2016 Kia Sportage, read with the diagnostic request "read
@@ -26,8 +28,12 @@ object KiaSignals {
 
     private const val GEAR_ROUNDS_BRAKING = 2
     private const val GEAR_ROUNDS_SLOW = 5
-    private const val GEAR_ROUNDS = 15
+
+    /** The most rounds the gear waits. */
+    const val GEAR_ROUNDS = 15
+    private const val GEAR_RETRIES = 5
     private const val GEAR_KMH = 10
+    private const val BURST_MS = 1_000L
 
     /** How the adapter asks for the rest of a long answer; once, after [flowControl]. */
     val LONG_ANSWERS = listOf("ATFCSD300000", "ATFCSM1")
@@ -38,13 +44,27 @@ object KiaSignals {
     /** Talks to one [module] only, whose answers come from its number + 8. */
     fun select(module: Int): List<String> = listOf("ATSH%03X".format(module), "ATCRA%03X".format(module + 8))
 
-    /** Whether to read the gear this [round]: often only when it may be changing, slow and braking, as it holds up the rest. */
-    fun gearDue(round: Int, lever: GearLever?, kmh: Int, brake: Boolean): Boolean = round % when {
-        lever == null || kmh < GEAR_KMH && brake -> GEAR_ROUNDS_BRAKING
-        // The brake may have been let go right after the change.
+    /**
+     * Whether to read the gear, [roundsSince] the last try. It holds up the rest, so often only when it
+     * may be changing: slow, and [brakeSeen] since that try. After [misses] tries in a row without an
+     * answer it stops hurrying: this car may not have it.
+     */
+    fun gearDue(roundsSince: Int, lever: GearLever?, kmh: Int, brakeSeen: Boolean, misses: Int): Boolean = roundsSince >= when {
+        (lever == null || misses > 0) && misses < GEAR_RETRIES -> GEAR_ROUNDS_BRAKING
+        kmh < GEAR_KMH && brakeSeen -> GEAR_ROUNDS_BRAKING
         kmh < GEAR_KMH -> GEAR_ROUNDS_SLOW
         else -> GEAR_ROUNDS
-    } == 0
+    }
+
+    /** The ignition may be on with the engine off. A stopped engine while moving is a start-stop system; null, a car that doesn't say. */
+    fun engineOff(kmh: Int, rpm: Int?): Boolean = rpm == 0 && kmh == 0
+
+    /**
+     * Whether to read the lights again before going back to the speed: when they matter more, turning
+     * or with the [engineOff]. It saves changing modules, but never lets the speed get old.
+     */
+    fun lightsAgain(signals: CarSignals, engineOff: Boolean, speedAgeMs: Long): Boolean =
+        speedAgeMs < BURST_MS && (engineOff || signals.turning)
 
     /** [hazardLit]: all four turn lamps lit at once, so false also between blinks. */
     data class Lights(val left: Boolean, val right: Boolean, val hazardLit: Boolean, val brake: Boolean)

@@ -50,12 +50,38 @@ class KiaSignalsTest {
     }
 
     @Test
-    fun readsGearOftenOnlyAtLowSpeed() {
-        fun due(lever: GearLever?, kmh: Int, brake: Boolean) = (0..30).filter { KiaSignals.gearDue(it, lever, kmh, brake) }
-        assertEquals((0..30 step 2).toList(), due(GearLever.DRIVE, 9, brake = true))
-        assertEquals((0..30 step 5).toList(), due(GearLever.DRIVE, 9, brake = false))
-        assertEquals((0..30 step 2).toList(), due(null, 80, brake = false))
-        assertEquals(listOf(0, 15, 30), due(GearLever.DRIVE, 10, brake = true))
+    fun readsGearOftenOnlyWhenItMayChange() {
+        fun wait(lever: GearLever? = GearLever.DRIVE, kmh: Int = 0, brakeSeen: Boolean = false, misses: Int = 0) =
+            (0..30).first { KiaSignals.gearDue(it, lever, kmh, brakeSeen, misses) }
+        assertEquals(2, wait(kmh = 9, brakeSeen = true))
+        assertEquals(5, wait(kmh = 9))
+        assertEquals(15, wait(kmh = 10, brakeSeen = true))
+        // Unknown, or the last try failed: soon again, but not forever.
+        assertEquals(2, wait(lever = null, kmh = 80))
+        assertEquals(2, wait(kmh = 80, misses = 1))
+        assertEquals(2, wait(lever = null, kmh = 80, misses = 4))
+        assertEquals(15, wait(lever = null, kmh = 80, misses = 5))
+        assertTrue(KiaSignals.gearDue(KiaSignals.GEAR_ROUNDS, null, 80, false, 0))
+    }
+
+    @Test
+    fun knowsEngineOff() {
+        assertTrue(KiaSignals.engineOff(0, 0))
+        assertFalse(KiaSignals.engineOff(0, 750))
+        assertFalse(KiaSignals.engineOff(30, 0)) // start-stop system, still rolling
+        assertFalse(KiaSignals.engineOff(0, null))
+    }
+
+    @Test
+    fun repeatsLightsWhileTheyMatterMore() {
+        val none = CarSignals(left = false, right = false, hazard = false, brake = false, lever = null)
+        for (turning in listOf(none.copy(left = true), none.copy(right = true), none.copy(hazard = true))) {
+            assertTrue(KiaSignals.lightsAgain(turning, engineOff = false, speedAgeMs = 999))
+            assertFalse(KiaSignals.lightsAgain(turning, engineOff = false, speedAgeMs = 1_000))
+        }
+        assertFalse(KiaSignals.lightsAgain(none.copy(brake = true), engineOff = false, speedAgeMs = 0))
+        assertTrue(KiaSignals.lightsAgain(none, engineOff = true, speedAgeMs = 0))
+        assertFalse(KiaSignals.lightsAgain(none, engineOff = true, speedAgeMs = 1_000))
     }
 
     @Test
