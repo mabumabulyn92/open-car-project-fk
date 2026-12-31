@@ -1,6 +1,7 @@
 package org.opencarproject.launcher.core.pure
 
-import org.opencarproject.launcher.core.model.CarSignalsPosition
+import org.opencarproject.launcher.core.model.LeverPosition
+import org.opencarproject.launcher.core.model.TurnSignalsPosition
 import org.opencarproject.launcher.core.model.GearStyle
 import org.opencarproject.launcher.core.model.IslandPosition
 import org.junit.Assert.assertEquals
@@ -31,7 +32,8 @@ class BackupCodecTest {
         barClimateButtons = true,
         barTurnSignals = true,
         barGearLever = true,
-        carSignalsPosition = CarSignalsPosition.TOP_LEFT,
+        leverPosition = LeverPosition.TOP_LEFT,
+        turnSignalsPosition = TurnSignalsPosition.WITH_LEVER,
         gearStyle = GearStyle.ALL_GEARS,
         islandPosition = IslandPosition.STATUS_BAR,
     )

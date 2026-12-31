@@ -4,7 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import org.opencarproject.launcher.core.model.CarSignalsPosition
+import org.opencarproject.launcher.core.model.LeverPosition
+import org.opencarproject.launcher.core.model.TurnSignalsPosition
 import org.opencarproject.launcher.core.model.LauncherSettings
 import org.opencarproject.launcher.core.model.WeatherPosition
 import org.opencarproject.launcher.core.model.WeatherPosition.CENTER
@@ -62,11 +63,32 @@ class TopBarSidesTest {
 
     @Test
     fun carSignals_withoutTheDockedBar_goToTheTop() {
-        val off = LauncherSettings(barGearLever = true, carSignalsPosition = CarSignalsPosition.BOTTOM_LEFT)
-        assertEquals(CarSignalsPosition.TOP_LEFT, off.carSignalsPlace)
+        val off = LauncherSettings(barGearLever = true, leverPosition = LeverPosition.BOTTOM_LEFT)
+        assertEquals(LeverPosition.TOP_LEFT, off.leverPlace)
         val docked = off.copy(climateBar = true, climateBarEverywhere = true, climateBarDocked = true)
-        assertEquals(CarSignalsPosition.BOTTOM_LEFT, docked.carSignalsPlace)
-        assertEquals(false, docked.carSignalsOnTop)
-        assertEquals(false, LauncherSettings().carSignalsOnTop)
+        assertEquals(LeverPosition.BOTTOM_LEFT, docked.leverPlace)
+        assertEquals(false, docked.carSignalsOnTop(left = true))
+        assertEquals(false, LauncherSettings().carSignalsOnTop(left = false))
+    }
+
+    @Test
+    fun turnSignals_goWithTheLeverOrOnTheirOwn() {
+        val docked = LauncherSettings(
+            barTurnSignals = true, barGearLever = true, leverPosition = LeverPosition.TOP_LEFT,
+            climateBar = true, climateBarEverywhere = true, climateBarDocked = true,
+        )
+        assertEquals(TurnSignalsPosition.BOTTOM, docked.turnSignalsPlace)
+        assertEquals(false, docked.turnSignalsOnTop(left = true))
+        val together = docked.copy(turnSignalsPosition = TurnSignalsPosition.WITH_LEVER)
+        assertEquals(true, together.turnSignalsOnTop(left = true))
+        assertEquals(false, together.turnSignalsOnTop(left = false))
+        // Without a lever, on their own.
+        assertEquals(TurnSignalsPosition.BOTTOM, together.copy(barGearLever = false).turnSignalsPlace)
+        val apart = docked.copy(turnSignalsPosition = TurnSignalsPosition.TOP_RIGHT)
+        assertEquals(true, apart.turnSignalsOnTop(left = false) && !apart.leverOnTop(left = false) && apart.leverOnTop(left = true))
+        // Without the docked bar, nothing is left at the bottom.
+        val off = docked.copy(climateBarDocked = false)
+        assertEquals(TurnSignalsPosition.WITH_LEVER, off.turnSignalsPlace)
+        assertEquals(TurnSignalsPosition.TOP_RIGHT, off.copy(barGearLever = false).turnSignalsPlace)
     }
 }

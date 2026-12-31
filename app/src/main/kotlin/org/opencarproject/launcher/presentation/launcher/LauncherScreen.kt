@@ -102,6 +102,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -340,7 +341,7 @@ fun LauncherScreen(
                 // With no weather and not editing, the top bar would be empty: it collapses.
                 AnimatedVisibility(
                     visible = !phoneCoversTopBar &&
-                        (shown(DockElement.WEATHER) || settings.speedScene || settings.showSpeedDial || settings.carSignalsOnTop || state.layoutMode == LayoutMode.EDIT),
+                        (shown(DockElement.WEATHER) || settings.speedScene || settings.showSpeedDial || settings.carSignalsOnTop(left = true) || settings.carSignalsOnTop(left = false) || state.layoutMode == LayoutMode.EDIT),
                     // At once while the phone shows: each step would resize the embedded app.
                     enter = if (showPhone) EnterTransition.None else expandVertically() + fadeIn(),
                     exit = if (showPhone) ExitTransition.None else shrinkVertically() + fadeOut(),
@@ -758,23 +759,26 @@ private fun TopBar(
             WeatherIndicator(unit = temperatureUnit, showWarnings = settings.weatherWarnings)
         }
         // Next to whatever is on its side. Unmeasured, its place is unknown: it waits a frame.
-        if (settings.carSignalsOnTop) {
+        for (left in listOf(true, false)) if (settings.carSignalsOnTop(left)) key(left) {
             var width by remember { mutableIntStateOf(0) }
+            val name = if (left) "car left" else "car right"
             CarSignalsGroup(
                 settings,
+                left,
                 Modifier
                     .align(Alignment.CenterStart)
                     .offset {
-                        val others = sides.filterKeys { it != "car" }.values
+                        // The right one makes way for the left one, never both for each other.
+                        val others = sides.filterKeys { it != name && (!left || it != "car right") }.values
                         val margin = 8.dp.toPx()
                         val room = bar.first + margin to bar.second - margin
-                        IntOffset((TopBarSides.beside(room, others, width.toFloat(), settings.carSignalsPlace.left, 2 * margin) - bar.first).roundToInt(), 0)
+                        IntOffset((TopBarSides.beside(room, others, width.toFloat(), left, 2 * margin) - bar.first).roundToInt(), 0)
                     }
                     .onSizeChanged { width = it.width }
                     .graphicsLayer { alpha = if (width == 0) 0f else 1f }
-                    .side("car"),
+                    .side(name),
             )
-            DisposableEffect(Unit) { onDispose { sides.remove("car") } }
+            DisposableEffect(Unit) { onDispose { sides.remove(name) } }
         }
         // Speed scene on the side opposite the weather (never when the weather is centered).
         val sceneOnRight = weatherPosition == WeatherPosition.LEFT

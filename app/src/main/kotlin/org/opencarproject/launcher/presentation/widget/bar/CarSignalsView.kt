@@ -11,13 +11,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import org.opencarproject.launcher.core.model.GearStyle
 import org.opencarproject.launcher.core.model.LauncherSettings
+import org.opencarproject.launcher.core.pure.CarSignals
 import org.opencarproject.launcher.core.pure.GearLever
 import org.opencarproject.launcher.data.source.DriveReader
 import org.opencarproject.launcher.data.source.ObdSource
@@ -36,25 +39,29 @@ internal fun <T> rememberCarValue(chosen: Boolean, values: () -> Flow<T?>): Stat
     }
 }
 
-/** Turn signals with the gear lever between them, for Home's top bar. The car is only asked while Home shows. */
+/** What there is at one side ([left] or right) of Home's top bar. The car is only asked while Home shows. */
 @Composable
-fun CarSignalsGroup(settings: LauncherSettings, modifier: Modifier = Modifier) {
+fun CarSignalsGroup(settings: LauncherSettings, left: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val signals by remember(settings.barTurnSignals) {
-        if (settings.barTurnSignals) ObdSource.signals(context) else flowOf(null)
-    }.collectAsStateWithLifecycle(null)
-    val lever by remember(settings.barGearLever) {
-        if (settings.barGearLever) ObdSource.lever(context) else flowOf(null)
-    }.collectAsStateWithLifecycle(null)
+    val arrows = settings.turnSignalsOnTop(left)
+    val hasLever = settings.leverOnTop(left)
+    val signals by remember(arrows) { if (arrows) ObdSource.signals(context) else flowOf(null) }.collectAsStateWithLifecycle(null)
+    val lever by remember(hasLever) { if (hasLever) ObdSource.lever(context) else flowOf(null) }.collectAsStateWithLifecycle(null)
     val reverse = rememberVehicleSignals().reverse
+    CarSignalsRow(signals.takeIf { arrows }, shownLever(hasLever, reverse, lever), settings.gearStyle, arrows, modifier)
+}
+
+/** The gear [lever], if known, between the turn signals if there are [arrows]: dimmed while off, to look like one piece. */
+@Composable
+internal fun CarSignalsRow(signals: CarSignals?, lever: GearLever?, style: GearStyle, arrows: Boolean, modifier: Modifier = Modifier, arrowSize: Dp = 40.dp) {
     val idle = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
     Row(modifier, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        if (settings.barTurnSignals) TurnSignal(signals, right = false, idle = idle)
-        shownLever(settings, reverse, lever)?.let { GearIndicator(it, settings.gearStyle) }
-        if (settings.barTurnSignals) TurnSignal(signals, right = true, idle = idle)
+        if (arrows) TurnSignal(signals, right = false, size = arrowSize, idle = idle)
+        if (lever != null) GearIndicator(lever, style)
+        if (arrows) TurnSignal(signals, right = true, size = arrowSize, idle = idle)
     }
 }
 
 /** The reverse wire tells at once; the adapter, a few seconds later. */
-internal fun shownLever(settings: LauncherSettings, reverse: Boolean, fromCar: GearLever?): GearLever? =
-    if (settings.barGearLever && reverse) GearLever.REVERSE else fromCar
+internal fun shownLever(chosen: Boolean, reverse: Boolean, fromCar: GearLever?): GearLever? =
+    if (!chosen) null else if (reverse) GearLever.REVERSE else fromCar

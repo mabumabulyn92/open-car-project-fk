@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -24,10 +23,12 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.opencarproject.launcher.R
-import org.opencarproject.launcher.core.model.CarSignalsPosition
+import org.opencarproject.launcher.core.model.LeverPosition
+import org.opencarproject.launcher.core.model.TurnSignalsPosition
 import org.opencarproject.launcher.core.model.GearStyle
 import org.opencarproject.launcher.core.model.IslandPosition
 import org.opencarproject.launcher.core.model.LauncherSettings
@@ -39,11 +40,41 @@ import org.opencarproject.launcher.presentation.navbar.NavBarService
 /** Turn signals and gear lever: whether they show, where and how. */
 internal fun SettingItems.carSignals(settings: LauncherSettings, onChange: ((LauncherSettings) -> LauncherSettings) -> Unit) {
     val lever = settings.barGearLever
-    val any = settings.barTurnSignals || lever
     switch(
         R.string.settings_bar_turn_signals, R.string.settings_bar_turn_signals_desc, settings.barTurnSignals,
         below = if (settings.barTurnSignals) { { ObdPermission() } } else null,
     ) { v -> onChange { it.copy(barTurnSignals = v) } }
+    val arrowPlaces = TURN_SIGNALS_PLACES.filter { (place) ->
+        when (place) {
+            TurnSignalsPosition.WITH_LEVER -> lever
+            TurnSignalsPosition.BOTTOM -> settings.bottomBar
+            else -> true
+        }
+    }
+    item(
+        R.string.settings_turn_signals_position,
+        about = listOf(R.string.settings_lever_position_desc),
+        options = arrowPlaces.map { it.second },
+        parent = R.string.settings_bar_turn_signals,
+        visible = settings.barTurnSignals,
+    ) {
+        Catalog(
+            stringResource(R.string.settings_turn_signals_position),
+            arrowPlaces.named(),
+            settings.turnSignalsPlace,
+            onSelect = { v -> onChange { it.copy(turnSignalsPosition = v) } },
+            description = stringResource(R.string.settings_lever_position_desc),
+        ) { place, preview ->
+            ScreenSketch(preview) {
+                when (place) {
+                    TurnSignalsPosition.WITH_LEVER -> SketchSignals(leverCorner(settings.leverPlace), arrows = true, lever = true)
+                    TurnSignalsPosition.BOTTOM -> SketchSignals(Modifier.align(Alignment.BottomCenter), arrows = true, lever = false, gap = 26.dp)
+                    TurnSignalsPosition.TOP_LEFT -> SketchSignals(leverCorner(LeverPosition.TOP_LEFT), arrows = true, lever = false)
+                    TurnSignalsPosition.TOP_RIGHT -> SketchSignals(leverCorner(LeverPosition.TOP_RIGHT), arrows = true, lever = false)
+                }
+            }
+        }
+    }
     switch(
         R.string.settings_bar_gear_lever, R.string.settings_bar_gear_lever_desc, lever,
         below = if (lever && !settings.barTurnSignals) { { ObdPermission() } } else null,
@@ -66,42 +97,24 @@ internal fun SettingItems.carSignals(settings: LauncherSettings, onChange: ((Lau
         }
     }
     // Without the always-visible bar only the top is left.
-    val places = CAR_SIGNALS_PLACES.filter { (place) -> place.top || settings.bottomBar }
+    val places = LEVER_PLACES.filter { (place) -> place.top || settings.bottomBar }
     item(
-        R.string.settings_car_signals_position,
-        about = listOf(R.string.settings_car_signals_position_desc),
+        R.string.settings_lever_position,
+        about = listOf(R.string.settings_lever_position_desc),
         options = places.map { it.second },
         parent = R.string.settings_bar_gear_lever,
-        nested = false,
-        visible = any,
+        visible = lever,
     ) {
         Catalog(
-            stringResource(R.string.settings_car_signals_position),
+            stringResource(R.string.settings_lever_position),
             places.named(),
-            settings.carSignalsPlace,
-            onSelect = { v -> onChange { it.copy(carSignalsPosition = v) } },
-            description = stringResource(R.string.settings_car_signals_position_desc),
+            settings.leverPlace,
+            onSelect = { v -> onChange { it.copy(leverPosition = v) } },
+            description = stringResource(R.string.settings_lever_position_desc),
         ) { place, preview ->
             ScreenSketch(preview) {
-                val vertical = if (place.top) Modifier.padding(top = 9.dp) else Modifier
-                val corner = when {
-                    place.top && place.left -> Alignment.TopStart
-                    place.top -> Alignment.TopEnd
-                    place.left -> Alignment.BottomStart
-                    else -> Alignment.BottomEnd
-                }
-                // At the bottom the arrows stay at the sides of the centre.
-                Row(Modifier.align(corner).then(vertical), Arrangement.spacedBy(2.dp), Alignment.CenterVertically) {
-                    if (settings.barTurnSignals && place.top) SketchArrow(right = false)
-                    if (lever) SketchPlate()
-                    if (settings.barTurnSignals && place.top) SketchArrow(right = true)
-                }
-                if (settings.barTurnSignals && !place.top) {
-                    Row(Modifier.align(Alignment.BottomCenter).width(48.dp), Arrangement.SpaceBetween) {
-                        SketchArrow(right = false)
-                        SketchArrow(right = true)
-                    }
-                }
+                val together = settings.barTurnSignals && settings.turnSignalsPlace == TurnSignalsPosition.WITH_LEVER
+                SketchSignals(leverCorner(place), arrows = together, lever = true)
             }
         }
     }
@@ -154,11 +167,18 @@ internal fun SettingItems.islandPlace(settings: LauncherSettings, onChange: ((La
     }
 }
 
-private val CAR_SIGNALS_PLACES = listOf(
-    CarSignalsPosition.TOP_LEFT to R.string.car_signals_top_left,
-    CarSignalsPosition.TOP_RIGHT to R.string.car_signals_top_right,
-    CarSignalsPosition.BOTTOM_LEFT to R.string.car_signals_bottom_left,
-    CarSignalsPosition.BOTTOM_RIGHT to R.string.car_signals_bottom_right,
+private val TURN_SIGNALS_PLACES = listOf(
+    TurnSignalsPosition.WITH_LEVER to R.string.turn_signals_with_lever,
+    TurnSignalsPosition.TOP_LEFT to R.string.place_top_left,
+    TurnSignalsPosition.TOP_RIGHT to R.string.place_top_right,
+    TurnSignalsPosition.BOTTOM to R.string.turn_signals_bottom,
+)
+
+private val LEVER_PLACES = listOf(
+    LeverPosition.TOP_LEFT to R.string.place_top_left,
+    LeverPosition.TOP_RIGHT to R.string.place_top_right,
+    LeverPosition.BOTTOM_LEFT to R.string.place_bottom_left,
+    LeverPosition.BOTTOM_RIGHT to R.string.place_bottom_right,
 )
 
 /** The screen in miniature: status bar with its buttons, two cards and the bar at the bottom. [mark] is what the option moves. */
@@ -179,6 +199,27 @@ private fun ScreenSketch(modifier: Modifier, mark: @Composable BoxScope.() -> Un
 
 @Composable
 private fun SketchBlock(color: Color, modifier: Modifier) = Box(modifier.background(color, RoundedCornerShape(2.dp)))
+
+private fun BoxScope.leverCorner(place: LeverPosition): Modifier = Modifier
+    .align(
+        when (place) {
+            LeverPosition.TOP_LEFT -> Alignment.TopStart
+            LeverPosition.TOP_RIGHT -> Alignment.TopEnd
+            LeverPosition.BOTTOM_LEFT -> Alignment.BottomStart
+            LeverPosition.BOTTOM_RIGHT -> Alignment.BottomEnd
+        },
+    )
+    // Below the status bar.
+    .padding(top = if (place.top) 9.dp else 0.dp)
+
+@Composable
+private fun SketchSignals(modifier: Modifier, arrows: Boolean, lever: Boolean, gap: Dp = 2.dp) {
+    Row(modifier, Arrangement.spacedBy(gap), Alignment.CenterVertically) {
+        if (arrows) SketchArrow(right = false)
+        if (lever) SketchPlate()
+        if (arrows) SketchArrow(right = true)
+    }
+}
 
 @Composable
 private fun SketchPlate() = SketchBlock(MaterialTheme.colorScheme.primary, Modifier.size(14.dp, 8.dp))

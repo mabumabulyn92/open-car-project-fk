@@ -42,12 +42,12 @@ import org.opencarproject.launcher.core.model.ClimateStatus
 import org.opencarproject.launcher.core.model.ClimateTemp
 import org.opencarproject.launcher.core.model.GearStyle
 import org.opencarproject.launcher.core.model.LauncherSettings
+import org.opencarproject.launcher.core.model.TurnSignalsPosition
 import org.opencarproject.launcher.core.pure.BarViewPicker
 import org.opencarproject.launcher.data.source.ClimateSource
 import org.opencarproject.launcher.data.source.MediaSessionSource
 import org.opencarproject.launcher.data.source.NowPlaying
 import org.opencarproject.launcher.data.source.ObdSource
-import org.opencarproject.launcher.presentation.common.GearIndicator
 import org.opencarproject.launcher.presentation.common.TurnSignal
 import org.opencarproject.launcher.presentation.common.VehicleIndicators
 import org.opencarproject.launcher.presentation.common.rememberVehicleSignals
@@ -64,6 +64,9 @@ private val EDGE_WIDTH = 220.dp
 /** Room for a turn signal at each side of the centre. */
 private val SIGNAL_WIDTH = 60.dp
 
+/** The turn signals next to the lever, smaller to leave room for the centre. */
+private val LEVER_ARROW = 28.dp
+
 /** Room for a temperature with its gap, and for the headlights. */
 private val TEMP_WIDTH = 142.dp
 private val HEADLIGHTS_WIDTH = 44.dp
@@ -72,9 +75,10 @@ private val HEADLIGHTS_WIDTH = 44.dp
 private const val WIDE_BAR_DP = 1_100
 
 /** The most each edge takes, with the gear lever at one of them: the centre leaves that much at both. */
-private fun edgeWidth(climate: Boolean, lever: Boolean, left: Boolean, style: GearStyle): Dp {
+private fun edgeWidth(climate: Boolean, lever: Boolean, arrows: Boolean, left: Boolean, style: GearStyle): Dp {
     val gear = if (!lever) 0.dp else if (style == GearStyle.ALL_GEARS) 150.dp else 76.dp
-    return maxOf(EDGE_WIDTH, (if (climate) TEMP_WIDTH else 0.dp) + gear + if (left) HEADLIGHTS_WIDTH else 0.dp)
+    val around = if (arrows) (LEVER_ARROW + 8.dp) * 2 else 0.dp
+    return maxOf(EDGE_WIDTH, (if (climate) TEMP_WIDTH else 0.dp) + gear + around + if (left) HEADLIGHTS_WIDTH else 0.dp)
 }
 
 /**
@@ -134,16 +138,17 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
     }
 
     val context = LocalContext.current
-    val place = settings.carSignalsPlace
-    val hasTurnSignals = settings.barTurnSignals && !place.top
+    val place = settings.leverPlace
+    val arrowsAtCentre = settings.barTurnSignals && settings.turnSignalsPlace == TurnSignalsPosition.BOTTOM
+    val arrowsWithLever = settings.barTurnSignals && settings.turnSignalsPlace == TurnSignalsPosition.WITH_LEVER && !place.top
     val hasLever = settings.barGearLever && !place.top
-    val turnSignals by rememberCarValue(hasTurnSignals) { ObdSource.signals(context) }
+    val turnSignals by rememberCarValue(arrowsAtCentre || arrowsWithLever) { ObdSource.signals(context) }
     val obdLever by rememberCarValue(hasLever) { ObdSource.lever(context) }
     val vehicle = rememberVehicleSignals()
     // Every gear at once would leave a narrow bar without its centre.
     val gearStyle = settings.gearStyle.takeUnless { it == GearStyle.ALL_GEARS && LocalConfiguration.current.screenWidthDp < WIDE_BAR_DP } ?: GearStyle.PLATE
-    val lever = if (hasLever) shownLever(settings, vehicle.reverse, obdLever) else null
-    val edge = edgeWidth(signals.hasClimate, hasLever, place.left, gearStyle) + if (hasTurnSignals) SIGNAL_WIDTH else 0.dp
+    val lever = shownLever(hasLever, vehicle.reverse, obdLever)
+    val edge = edgeWidth(signals.hasClimate, hasLever, arrowsWithLever, place.left, gearStyle) + if (arrowsAtCentre) SIGNAL_WIDTH else 0.dp
 
     Box(
         Modifier
@@ -198,18 +203,18 @@ private fun BoxScope.BarContent(settings: LauncherSettings) {
         }
         Row(Modifier.align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
             if (signals.hasClimate) TempWithBars(signals.climate.leftTemp, signals.climate.power, Modifier.padding(end = 32.dp))
-            if (place.left) lever?.let { GearIndicator(it, gearStyle, Modifier.padding(end = 12.dp)) }
+            if (hasLever && place.left) CarSignalsRow(turnSignals, lever, gearStyle, arrowsWithLever, Modifier.padding(end = 12.dp), LEVER_ARROW)
             // One R is enough.
             VehicleIndicators(state = vehicle.copy(reverse = vehicle.reverse && lever == null))
         }
-        if (hasTurnSignals) {
+        if (arrowsAtCentre) {
             Row(Modifier.centre(edge, extra = SIGNAL_WIDTH), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 TurnSignal(turnSignals, right = false)
                 TurnSignal(turnSignals, right = true)
             }
         }
         Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
-            if (!place.left) lever?.let { GearIndicator(it, gearStyle) }
+            if (hasLever && !place.left) CarSignalsRow(turnSignals, lever, gearStyle, arrowsWithLever, arrowSize = LEVER_ARROW)
             if (signals.hasClimate) TempWithBars(signals.climate.rightTemp, signals.climate.power, Modifier.padding(start = 32.dp))
         }
     }

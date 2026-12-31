@@ -15,7 +15,8 @@ All notable changes to this project are documented here. The format follows
   cars may not report them. P and N show as one position
 - **Turn signals and gear lever always in sight:** green arrows that blink like the dashboard's, and the lever's position.
   They go at the bottom left or right, in the always-visible bar over every app, or at the top left or right of the home
-  screen, next to the weather and the speedometer. The lever has four styles: plate, outline, letter only and all gears.
+  screen, next to the weather and the speedometer. The arrows go around the lever or in a place of their own. The lever has
+  four styles: plate, outline, letter only and all gears.
   Two new switches, off by default. The car is only asked for what is on screen
 - **Position of the notification pill:** at the top as until now, in the status bar (at the height of the navigation
   buttons on some head units) or in the middle of the dock

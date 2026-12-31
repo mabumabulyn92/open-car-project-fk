@@ -381,12 +381,23 @@ enum class NavBarAlign { START, CENTER, END, SPREAD }
 /** Optional fourth button of the navigation bar. */
 enum class NavExtraButton { NONE, NOTIFICATIONS, QUICK_SETTINGS, ASSISTANT }
 
-/** Where the turn signals and the gear lever go: the docked bar, over every app, or the top bar of Home. */
-enum class CarSignalsPosition(val top: Boolean, val left: Boolean) {
+/** Where the gear lever goes: the docked bar, over every app, or the top bar of Home. */
+enum class LeverPosition(val top: Boolean, val left: Boolean) {
     BOTTOM_LEFT(top = false, left = true),
     BOTTOM_RIGHT(top = false, left = false),
     TOP_LEFT(top = true, left = true),
     TOP_RIGHT(top = true, left = false),
+}
+
+/** Where the turn signals go. */
+enum class TurnSignalsPosition {
+    /** One at each side of the gear lever, wherever it is. */
+    WITH_LEVER,
+
+    /** In the docked bar, at the sides of its centre. */
+    BOTTOM,
+    TOP_LEFT,
+    TOP_RIGHT,
 }
 
 /** Look of the gear lever's position. */
